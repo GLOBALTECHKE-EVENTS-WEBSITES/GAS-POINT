@@ -2,275 +2,227 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GAS POINT SHOP</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:linear-gradient(135deg,#a855f7,#22c55e,#ec4899,#3b82f6,#fff);background-attachment:fixed}
-header{background:linear-gradient(90deg,#7c3aed,#059669,#db2777,#2563eb);color:#fff;padding:14px;position:sticky;top:0;z-index:9;box-shadow:0 8px 20px #0003;border-radius:0 0 20px 20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.logo{display:flex;gap:10px;align-items:center}.logo img{width:52px;height:52px;border-radius:14px;background:#fff;object-fit:cover;box-shadow:0 4px 10px #0004}
-h1{margin:0;font-size:22px;text-shadow:0 3px 0 #0003}small{opacity:.9}
-document.getElementById('branchLabel').innerTe.btn{border:0;padding:12px 16px;border-radius:16px;font-weight:900;cursor:pointer;background:#fff;color:#4c1d95;border:2px solid #4c1d95;box-shadow:0 4px 0 #4c1d95}
-.btn2{background:#16a34a;color:#fff;border:2px solid #052e16;box-shadow:0 4px 0 #052e16}
-.btn3{background:#db2777;color:#fff;border:2px solid #500724;box-shadow:0 4px 0 #500724}
-.btn4{background:#2563eb;color:#fff;border:2px solid #172554;box-shadow:0 4px 0 #172554}
-.pill{background:#fff;color:#111827;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;border:1px solid #111827}
-header .btn, header select{color:#111827 !important;background:#fff !important;min-width:90px}xt='Pick Point: '+branch.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6d28d9}
-.btn2{background:linear-gradient(145deg,#22c55e,#a7f3d0);box-shadow:0 6px 0 #14532d,0 10px 15px #0003;color:#052e16}.btn3{background:linear-gradient(145deg,#ec4899,#fbcfe8);box-shadow:0 6px 0 #9d174d,0 10px 15px #0003;color:#500724}.btn4{background:linear-gradient(145deg,#60a5fa,#dbeafe);box-shadow:0 6px 0 #1e40af,0 10px 15px #0003;color:#172554}
-.card{background:#fffc;backdrop-filter:blur(6px);border-radius:22px;padding:14px;margin:12px;box-shadow:0 10px 25px #0002, inset 0 1px 0 #fff;border:1px solid #fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.prod{background:#fff;border-radius:20px;padding:12px;box-shadow:0 8px 0 #ddd,0 12px 20px #0002;text-align:center}.prod img{width:100%;height:150px;object-fit:cover;border-radius:14px}.prod h3{margin:8px 0 4px}.price{font-size:20px;font-weight:900;color:#16a34a}.old{text-decoration:line-through;color:#999}.badge{background:#f472b6;color:#fff;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
-input,select,textarea{width:100%;padding:12px;border-radius:14px;border:2px solid #e9d5ff;margin:6px 0;background:#fff}label{font-weight:700;font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1}.hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}th{background:#f3e8ff}
-.wa{position:fixed;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 20px #0004;z-index:99;cursor:pointer;border:3px solid #fff}
-.cartbar{position:fixed;left:12px;right:12px;bottom:12px;background:#111827;color:#fff;padding:12px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;z-index:90;box-shadow:0 10px 25px #0005}
-.lang{position:fixed;top:90px;right:12px;z-index:99}
-.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1}
-.pill{background:#dcfce7;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800}
-@media print{header,.wa,.cartbar,.no-print{display:none!important}}
-header .btn, header select{
-  min-width:130px !important;
-  padding:12px 10px !important;
-  font-size:13px !important;
-  font-weight:900 !important;
-  border-radius:14px !important;
-  background:#fff !important;
-  color:#4c1d95 !important;
-  border:2px solid #4c1d95 !important;
-  box-shadow:0 4px 0 #4c1d95 !important;
-  text-align:center;
-}
-header .btn2{color:#052e16 !important;border-color:#052e16 !important;box-shadow:0 4px 0 #052e16 !important}
-header .btn3{color:#500724 !important;border-color:#500724 !important;box-shadow:0 4px 0 #500724 !important}
-header .btn4{color:#172554 !important;border-color:#172554 !important;box-shadow:0 4px 0 #172554 !important}
-</style></head>
-<body>
-<header><div class="top"><div class="logo"><img id="logoImg" src="https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400"><div><h1 id="shopName">GAS POINT SHOP 🔥</h1><small data-en="Free Delivery • Installation • All Gas Types" data-sw="Delivery Bure • Ufungaji • Mitungi Yote">Free Delivery • Installation • All Gas Types</small></div></div>
-<div class="flex" style="max-width:420px">
-<select id="branchSel" onchange="setBranch()" style="min-width:150px"><option value="" disabled selected>Delivery Points</option></select><select id="langSel" onchange="setLang(this.value)"><option value="en">English</option><option value="sw">Kiswahili</option></select><button class="btn" onclick="show('shop')">Shop</button><button class="btn btn2" onclick="show('cart')">🛒 Cart <span id="cartCount">0</span></button><button class="btn btn3" onclick="showLogin('admin')">Admin Login</button>
-<button class="btn btn4" onclick="showLogin('team')">Team Login</button></div></div>
-<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill">STK Push: <span id="stkState">OFF</span></span><span class="pill">eTIMs: <span id="etimsState">OFF</span></span><span class="pill" id="branchLabel">Branch: Meru Town</span><span class="pill">WhatsApp Orders: ON</span></div></header>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#fff;color:#111;padding-bottom:90px}
+header{background:#064e3b;color:#fff;padding:16px;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;gap:12px;align-items:center}.logo img{width:52px;height:52px;border-radius:8px;background:#fff;object-fit:cover}
+h1{margin:0;font-size:22px;letter-spacing:.5px}small{color:#d1fae5}
+.btn{width:150px;height:44px;padding:0 10px;border-radius:8px;border:1px solid #064e3b;background:#fff;color:#064e3b;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{background:#ecfdf5}.btn-primary{background:#064e3b;color:#fff}.btn-primary:hover{background:#065f46;color:#fff}
+.btn-danger{background:#fff;color:#b91c1c;border-color:#b91c1c}.btn-small{width:110px;height:38px;font-size:13px}
+select.btn{appearance:none;text-align:center}
+.pill{background:#fff;color:#064e3b;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #a7f3d0}
+.card{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.prod{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:14px;height:340px;display:flex;flex-direction:column;text-align:center}
+.prod img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#f3f4f6}
+.prod h3{margin:10px 0 6px;font-size:16px;min-height:38px}.price{font-size:20px;font-weight:800;color:#064e3b;margin-top:auto}
+.old{text-decoration:line-through;color:#6b7280;font-size:14px}.badge{background:#064e3b;color:#fff;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:700}
+.prod .btn{width:100%;margin-top:10px}
+input,select,textarea{width:100%;height:44px;padding:10px;border-radius:8px;border:1px solid #9ca3af;margin:6px 0;background:#fff;font-size:14px}
+textarea{height:80px}label{font-size:13px;font-weight:700;color:#374151}
+.hidden{display:none!important}.flex{display:flex;gap:10px;flex-wrap:wrap}.flex>*{flex:1;min-width:160px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar .btn{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left}th{background:#064e3b;color:#fff}
+.stat{border:1px solid #d1d5db;border-radius:12px;padding:16px;height:110px;background:#fff}.stat b{font-size:22px;color:#064e3b;display:block;margin-top:8px}
+.branch-card{border:1px solid #d1d5db;border-radius:12px;padding:16px;height:260px;display:flex;flex-direction:column;background:#fff}
+.branch-card .btn{width:100%;margin-top:6px}
+.wa{position:fixed;right:16px;bottom:86px;width:58px;height:58px;border-radius:50%;background:#064e3b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}
+.cartbar{position:fixed;left:14px;right:14px;bottom:14px;background:#064e3b;color:#fff;padding:16px;border-radius:10px;display:flex;justify-content:space-between;cursor:pointer;font-weight:700}
+@media print{header,.wa,.cartbar{display:none!important}}
+</style></head><body>
+
+<header><div class="top">
+<div class="logo"><img id="logoImg" src="https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400"><div><h1 id="shopName">GAS POINT SHOP</h1><small data-en="Free Delivery • Installation • All Gas Types" data-sw="Usafirishaji Bure • Ufungaji • Aina Zote za Gesi">Free Delivery • Installation • All Gas Types</small></div></div>
+<div class="toolbar">
+<select id="branchSel" class="btn" onchange="setBranch()"></select>
+<select id="langSel" class="btn" onchange="setLang(this.value)"><option value="en">English</option><option value="sw">Kiswahili</option></select>
+<button class="btn" onclick="show('shop')" data-en="Shop" data-sw="Duka">Shop</button>
+<button class="btn" onclick="show('cart')">Cart (<span id="cartCount">0</span>)</button>
+<button class="btn" onclick="showLogin('admin')" data-en="Admin Login" data-sw="Admin Ingia">Admin Login</button>
+<button class="btn" onclick="showLogin('team')" data-en="Team Login" data-sw="Timu Ingia">Team Login</button>
+</div></div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill">STK: <span id="stkState">OFF</span></span><span class="pill">eTIMs: <span id="etimsState">OFF</span></span><span class="pill" id="branchLabel">Branch: Meru Town</span></div>
+</header>
 
 <div id="shopPage">
-<div class="card"><h2 data-en="🔥 Gas Cylinders - All Types" data-sw="🔥 Mitungi ya Gas - Aina Zote">🔥 Gas Cylinders - All Types</h2><div class="grid" id="gasGrid"></div></div>
-<div class="card"><h2 data-en="🧰 Gas Accessories" data-sw="🧰 Vifaa vya Gas">🧰 Gas Accessories</h2><div class="grid" id="accGrid"></div></div>
-<div class="card"><h2 data-en="🛠️ Services - Free Delivery & Installation" data-sw="🛠️ Huduma - Delivery Bure & Ufungaji">🛠️ Services - Free Delivery & Installation</h2><div class="grid" id="servGrid"></div></div>
-<div class="card"><h2 data-en="⭐ Customer Reviews" data-sw="⭐ Maoni ya Wateja">⭐ Customer Reviews</h2><div id="reviewsList"></div><input id="revName" placeholder="Your Name / Jina"><textarea id="revText" placeholder="Your Review / Maoni"></textarea><button class="btn btn2" onclick="addReview()">Post Review</button></div>
-<div class="card"><h2>📦 Track / Debt Check</h2><input id="trackPhone" placeholder="Enter Phone to check Debt / Weka Namba kuangalia Deni"><button class="btn btn4" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
+<div class="card"><h2 data-en="Gas Cylinders" data-sw="Mitungi ya Gesi">Gas Cylinders</h2><div class="grid" id="gasGrid"></div></div>
+<div class="card"><h2 data-en="Accessories" data-sw="Vifaa">Accessories</h2><div class="grid" id="accGrid"></div></div>
+<div class="card"><h2 data-en="Services" data-sw="Huduma">Services</h2><div class="grid" id="servGrid"></div></div>
+<div class="card"><h2 data-en="Customer Reviews" data-sw="Maoni ya Wateja">Customer Reviews</h2><div id="reviewsList"></div><input id="revName" placeholder="Name / Jina"><textarea id="revText" placeholder="Review / Maoni"></textarea><button class="btn btn-primary" onclick="addReview()">Post</button></div>
+<div class="card"><h2 data-en="Check Debt" data-sw="Angalia Deni">Check Debt</h2><input id="trackPhone" placeholder="Name / Jina"><button class="btn btn-primary" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
 </div>
 
-<div id="cartPage" class="hidden"><div class="card"><h2>🛒 Cart / Add to Cart</h2><div id="cartList"></div><h3>Total: Ksh <span id="cartTotal">0</span></h3><label>Payment Method</label><select id="payMethod"><option>M-Pesa (STK Push)</option><option>M-Pesa Till</option><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Debt / Deni</option></select><input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone e.g 0792485344"><input id="custLoc" placeholder="Location / Delivery Address"><button class="btn btn2" onclick="checkout()">✅ Order via WhatsApp + STK Push</button><button class="btn" onclick="printReceipt()">🧾 Print Coloured PDF Receipt / Bluetooth Print</button><div id="receiptArea"></div></div></div>
+<div id="cartPage" class="hidden"><div class="card"><h2>Cart</h2><div id="cartList"></div><h3>Total: Ksh <span id="cartTotal">0</span></h3>
+<select id="payMethod"><option>M-Pesa STK Push</option><option>M-Pesa Till</option><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Debt / Deni</option></select>
+<input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone"><input id="custLoc" placeholder="Delivery Location">
+<button class="btn btn-primary" onclick="checkout()">Order via WhatsApp</button> <button class="btn" onclick="printReceipt()">Receipt</button><div id="receiptArea"></div></div></div>
 
-<div id="loginPage" class="hidden"><div class="card"><h2>🔐 Admin / Team Login</h2><input id="lgUser" placeholder="Username"><div style="position:relative"><input id="lgPass" type="password" placeholder="Password"><button class="btn" style="position:absolute;right:4px;top:8px;padding:6px 10px" onclick="togglePass('lgPass',this)">Show</button></div><label><input type="checkbox" id="rememberMe" style="width:auto"> Remember Me</label><br><button class="btn btn2" onclick="doLogin()">Login</button> <button class="btn btn3" onclick="forgotPass()">Forgot Password?</button><p id="loginMsg"></p></div></div>
+<div id="loginPage" class="hidden"><div class="card"><h2 id="loginTitle">Login</h2><input id="lgUser" placeholder="Username"><input id="lgPass" type="password" placeholder="Password"><button class="btn" onclick="lgPass.type=lgPass.type=='password'?'text':'password'">Show / Hide</button> <button class="btn btn-primary" onclick="doLogin()">Login</button><p id="loginMsg"></p></div></div>
 
 <div id="adminPage" class="hidden">
-<div class="card tabs"><button class="btn" onclick="aTab('dash')">Dashboard</button><button class="btn btn2" onclick="aTab('products')">Products / Services</button><button class="btn btn3" onclick="aTab('orders')">Orders</button><button class="btn btn4" onclick="aTab('debts')">Debts & Creditors</button><button class="btn" onclick="aTab('team')">Team / Branches</button><button class="btn btn2" onclick="aTab('reports')">Reports</button><button class="btn btn3" onclick="aTab('audit')">Audit Logs</button><button class="btn btn4" onclick="aTab('settings')">Settings</button><button class="btn" onclick="logout()">Logout</button></div>
-<div id="aDash" class="card"><h2>📊 Dashboard</h2><div class="flex"><div class="card">Today Sales<br><b id="dToday">Ksh 0</b></div><div class="card">Total Orders<br><b id="dOrders">0</b></div><div class="card">Debts<br><b id="dDebts">Ksh 0</b></div><div class="card">Expenses<br><b id="dExp">Ksh 0</b></div><div class="card">Profit<br><b id="dProfit">Ksh 0</b></div></div><h3>Follow-up Message (Admin can edit)</h3><textarea id="followMsg">Asante sana kwa kununua Gas Point Shop! Tunathamini sana. Ukipata shida yoyote tuambie WhatsApp. Karibu tena!</textarea><button class="btn btn2" onclick="saveFollow()">Save Follow-up</button><button class="btn" onclick="sendFollow()">Send Follow-up via WhatsApp to Last Customer</button></div>
-<div id="aProducts" class="card hidden"><h2>Add Product / Service / Accessory</h2><input id="pName" placeholder="Name"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"><input id="pImg" placeholder="Photo URL (or leave blank)"><select id="pCat"><option>Cylinder</option><option>Accessory</option><option>Service</option></select><input id="pDisc" type="number" placeholder="Discount % e.g 10"><button class="btn btn2" onclick="addProduct()">Add Product</button><div id="prodManage"></div></div>
+<div class="card toolbar">
+<button class="btn" onclick="aTab('Dash')">Dashboard</button><button class="btn" onclick="aTab('Branches')">Branches</button>
+<button class="btn" onclick="aTab('Products')">Products</button><button class="btn" onclick="aTab('Orders')">Orders</button>
+<button class="btn" onclick="aTab('Debts')">Debts</button><button class="btn" onclick="aTab('Reports')">Reports</button>
+<button class="btn" onclick="aTab('Audit')">Audit</button><button class="btn" onclick="aTab('Settings')">Settings</button>
+<button class="btn btn-danger" onclick="logout()">Logout</button></div>
+
+<div id="aDash" class="card"><h2>Dashboard - All Branches</h2><div class="flex">
+<div class="stat">Sales<b id="dToday">Ksh 0</b></div><div class="stat">Orders<b id="dOrders">0</b></div>
+<div class="stat">Debts<b id="dDebts">Ksh 0</b></div><div class="stat">Expenses<b id="dExp">Ksh 0</b></div><div class="stat">Profit<b id="dProfit">Ksh 0</b></div></div>
+<h3>Follow-up Message</h3><textarea id="followMsg"></textarea><button class="btn btn-primary" onclick="DB.follow=followMsg.value;save();alert('Saved')">Save</button></div>
+
+<div id="aBranches" class="card hidden"><h2>Branches</h2>
+<div id="branchForm">
+<input type="hidden" id="bId">
+<div class="flex"><div><label>Branch Name *</label><input id="bName" placeholder="e.g. Nkubu Branch"></div>
+<div><label>Location / Town</label><input id="bLoc" placeholder="e.g. Nkubu Town, near Market"></div></div>
+<div class="flex"><div><label>Branch Phone</label><input id="bPhone" placeholder="07..."></div>
+<div><label>Manager Name</label><input id="bManager" placeholder="Manager"></div></div>
+<div class="flex"><div><label>M-Pesa Till</label><input id="bTill" placeholder="Till Number"></div>
+<div><label>Opening Hours</label><input id="bHours" placeholder="7:00 AM - 9:00 PM"></div></div>
+<label>Branch Address / Notes</label><textarea id="bNotes" placeholder="Full address, landmark..."></textarea>
+<h3>Staff in this Branch</h3>
+<div class="flex"><input id="sName" placeholder="Staff Name"><input id="sRole" placeholder="Role e.g. Cashier / Rider"></div>
+<div class="flex"><input id="sPhone" placeholder="Staff Phone"><input id="sUser" placeholder="Login Username"><input id="sPass" placeholder="Login Password"></div>
+<button class="btn" onclick="addStaffToForm()">+ Add Staff</button>
+<div id="staffFormList"></div><br>
+<button class="btn btn-primary" onclick="saveBranch()">Save Branch</button>
+<button class="btn" onclick="clearBranchForm()">Clear / New</button>
+</div><hr><div class="grid" id="branchGrid"></div></div>
+
+<div id="aBranchDetail" class="card hidden">
+<button class="btn" onclick="aTab('Branches')">← Back to Branches</button>
+<h2 id="bdTitle"></h2><p id="bdInfo"></p>
+<div class="flex"><div class="stat">Branch Sales<b id="bdSales">Ksh 0</b></div><div class="stat">Branch Expenses<b id="bdExp">Ksh 0</b></div><div class="stat">Branch Profit<b id="bdProfit">Ksh 0</b></div><div class="stat">Stock Value<b id="bdStockVal">Ksh 0</b></div></div>
+<h3>Staff</h3><div id="bdStaff"></div>
+<h3>Stock in this Branch</h3>
+<div class="flex"><select id="stockProduct"></select><input id="stockQty" type="number" placeholder="Quantity"></div>
+<button class="btn btn-primary" onclick="addStock()">Add / Update Stock</button>
+<div id="bdStock"></div>
+<h3>Expenses in this Branch</h3>
+<div class="flex"><input id="bExpName" placeholder="Expense e.g. Fuel, Rent"><input id="bExpAmt" type="number" placeholder="Amount"></div>
+<button class="btn btn-primary" onclick="addBranchExpense()">Add Expense</button>
+<div id="bdExpenses"></div>
+<h3>Orders in this Branch</h3><div id="bdOrders"></div>
+</div>
+
+<div id="aProducts" class="card hidden"><h2>Products / Services</h2>
+<input id="pName" placeholder="Name"><div class="flex"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"></div>
+<input id="pImg" placeholder="Photo URL"><div class="flex"><select id="pCat"><option>Cylinder</option><option>Accessory</option><option>Service</option></select><input id="pDisc" type="number" placeholder="Discount %"></div>
+<button class="btn btn-primary" onclick="addProduct()">Add Product</button><div id="prodManage"></div></div>
+
 <div id="aOrders" class="card hidden"><h2>Orders</h2><div id="ordersList"></div></div>
-<div id="aDebts" class="card hidden"><h2>Debts & Creditors</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Amount"><select id="debtType"><option>Debtor - Ananidai</option><option>Creditor - Namdai</option></select><button class="btn btn2" onclick="addDebt()">Add</button><div id="debtList"></div><h3>Reply to Creditor / Debtor</h3><textarea id="debtReply" placeholder="Message to debtor/creditor..."></textarea><button class="btn" onclick="alert('Message ready to send via WhatsApp: '+document.getElementById('debtReply').value)">Send via WhatsApp</button></div>
-<div id="aTeam" class="card hidden"><h2>Team & Branches</h2><input id="teamName" placeholder="Team Name"><input id="teamUser" placeholder="Username"><input id="teamPass" placeholder="Password"><button class="btn btn2" onclick="addTeam()">Add Team</button><div id="teamList"></div><hr><input id="branchName" placeholder="New Branch e.g Nkubu"><button class="btn" onclick="addBranch()">Add Branch</button><div id="branchList"></div></div>
-<div id="aReports" class="card hidden"><h2>Reports - Daily / Weekly / Monthly</h2><div class="flex"><button class="btn" onclick="report('daily')">Daily</button><button class="btn btn2" onclick="report('weekly')">Weekly</button><button class="btn btn3" onclick="report('monthly')">Monthly</button></div><div id="reportOut"></div><h3>Expenses</h3><input id="expName" placeholder="Expense e.g Fuel"><input id="expAmt" type="number" placeholder="Amount"><button class="btn" onclick="addExpense()">Add Expense</button><div id="expList"></div></div>
+<div id="aDebts" class="card hidden"><h2>Debts & Creditors</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Amount"><select id="debtType"><option>Debtor</option><option>Creditor</option></select><button class="btn btn-primary" onclick="addDebt()">Add</button><div id="debtList"></div></div>
+<div id="aReports" class="card hidden"><h2>Reports</h2><button class="btn btn-primary" onclick="report()">Generate Report</button><div id="reportOut"></div></div>
 <div id="aAudit" class="card hidden"><h2>Audit Logs</h2><div id="auditList"></div></div>
-<div id="aSettings" class="card hidden"><h2>Settings</h2><label>Upload Logo (URL)</label><input id="logoUrl" placeholder="Paste Logo URL"><button class="btn" onclick="setLogo()">Upload Logo</button><label>Shop WhatsApp Number</label><input id="waNum" value="254792485344"><label><input type="checkbox" id="stkToggle" onchange="toggleSTK()"> Enable STK Push (only if client wants)</label><br><label><input type="checkbox" id="etimsToggle" onchange="toggleETIMS()"> Enable eTIMs (only if client wants)</label><br><label>Shop Name</label><input id="shopNameInput" value="GAS POINT SHOP"><button class="btn btn2" onclick="saveShop()">Save Settings</button></div>
+
+<div id="aSettings" class="card hidden"><h2>Settings</h2>
+<h3>Upload Product Photo</h3><select id="photoProduct"></select><input type="file" id="photoUpload" accept="image/*"><button class="btn btn-primary" onclick="uploadPhoto()">Upload</button><div id="photoList"></div>
+<h3>Shop</h3><label>WhatsApp Number</label><input id="waNum"><label>Shop Name</label><input id="shopNameInput"><label>Logo URL</label><input id="logoUrl"><button class="btn btn-primary" onclick="saveShop()">Save Shop</button>
+<h3>Change Admin Password</h3><input id="oldPass" type="password" placeholder="Old Password"><input id="newPass" type="password" placeholder="New Password"><button class="btn" onclick="changeAdminPass()">Change</button><br><br>
+<label><input type="checkbox" id="stkToggle" style="width:auto;height:auto" onchange="DB.stk=this.checked;save();renderAll()"> Enable STK Push</label><br>
+<label><input type="checkbox" id="etimsToggle" style="width:auto;height:auto" onchange="DB.etims=this.checked;save();renderAll()"> Enable eTIMs</label>
+</div>
 </div>
 
 <div class="wa" onclick="openWA()">💬</div>
-<div class="cartbar no-print" onclick="show('cart')">🛒 <span id="cartBarText">Cart: 0 items - Ksh 0</span> <b>View →</b></div>
+<div class="cartbar" onclick="show('cart')"><span id="cartBarText">Cart: 0 items - Ksh 0</span><span>View →</span></div>
 
 <script>
 const FALLBACK='https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400';
-let DB=JSON.parse(localStorage.getItem('gasDB')||'null')||{products:[
-{id:1,cat:'Cylinder',name:'Pro Gas 6kg (Full)',buy:950,sell:1350,img:'https://www.pexels.com/photo/red-gas-cylinder-with-cooking-pot-outdoors-33058285/',disc:0},
-{id:2,cat:'Cylinder',name:'Pro Gas 13kg (Full)',buy:2400,sell:3200,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:10},
-{id:3,cat:'Cylinder',name:'Total Gas 6kg',buy:900,sell:1300,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-{id:4,cat:'Cylinder',name:'Total Gas 13kg',buy:2300,sell:3100,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:0},
-{id:5,cat:'Cylinder',name:'Hashi Gas 6kg',buy:900,sell:1280,img:'https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400',disc:0},
-{id:6,cat:'Cylinder',name:'Hashi Gas 13kg',buy:2350,sell:3150,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:5},
-{id:7,cat:'Cylinder',name:'Sea Gas 6kg',buy:880,sell:1250,img:'https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400',disc:0},
-{id:8,cat:'Cylinder',name:'Sea Gas 13kg',buy:2250,sell:3050,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:0},
-{id:9,cat:'Cylinder',name:'Ola Gas 6kg',buy:900,sell:1300,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-{id:10,cat:'Cylinder',name:'Ola Gas 13kg',buy:2350,sell:3200,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:0},
-{id:11,cat:'Cylinder',name:'Afrigas 6kg',buy:920,sell:1320,img:'https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400',disc:0},
-{id:12,cat:'Cylinder',name:'Afrigas 13kg',buy:2400,sell:3250,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:0},
-{id:13,cat:'Cylinder',name:'Lake Gas 6kg',buy:850,sell:1200,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-{id:14,cat:'Cylinder',name:'Lake Gas 13kg',buy:2200,sell:3000,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:0},
-],acc:[
-{id:101,cat:'Accessory',name:'Regulator (High Quality)',buy:400,sell:650,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-{id:102,cat:'Accessory',name:'Gas Pipe / Hose 2M',buy:200,sell:350,img:'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400',disc:0},
-{id:103,cat:'Accessory',name:'Burner - 2 Plate',buy:1200,sell:1800,img:'https://m.media-amazon.com/images/I/71-+rp2tFmL.jpg?w=400',disc:10},
-{id:104,cat:'Accessory',name:'Burner - 1 Plate',buy:600,sell:950,img:'https://m.media-amazon.com/images/I/71-+rp2tFmL.jpg?w=400',disc:0},
-{id:105,cat:'Accessory',name:'Gas Lighter',buy:80,sell:150,img:'https://img.oneshop.co.za/d0c19693a811eb363d566b53137649ed.jpg?w=400',disc:0},
-{id:106,cat:'Accessory',name:'Clips + Clamps Set',buy:100,sell:200,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-],serv:[
-{id:201,cat:'Service',name:'FREE Delivery (Within Town)',buy:0,sell:0,img:'https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400',disc:0},
-{id:202,cat:'Service',name:'FREE Installation - New Customer',buy:0,sell:0,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-{id:203,cat:'Service',name:'Gas Leakage Check & Repair',buy:200,sell:500,img:'https://m.media-amazon.com/images/I/71-+rp2tFmL.jpg?w=400',disc:0},
-{id:204,cat:'Service',name:'Regulator Replacement Service',buy:0,sell:300,img:'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400',disc:0},
-],orders:[],debts:[],expenses:[],team:[{name:'Team Demo',user:'team',pass:'1234'}],branches:['Meru Town','Nkubu','Maua','Gakoromone'],audit:[],reviews:[{name:'Mama Njoroge',text:'Gas ilifika haraka, delivery bure kabisa!'}],stk:false,etims:false,wa:'254792485344',follow:'Asante sana kwa kununua Gas Point Shop! Tunathamini sana. Ukipata shida yoyote tuambie WhatsApp. Karibu tena!'};
-// FIX: if old saved data has old Unsplash images, replace them with working gas images
-if(DB.products && DB.products[0] && DB.products[0].img.indexOf('unsplash')>-1){DB.products.forEach((p,i)=>{p.img=i%3==0?'https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400':i%3==1?'https://netrinoimages.s3.eu-west-2.amazonaws.com/2014/08/04/377194/340687/gas_cylinders_collection_3d_model_c4d_max_obj_fbx_ma_lwo_3ds_3dm_stl_3566738_o.jpg?w=400':'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400'});DB.acc.forEach((p,i)=>{p.img=i%2==0?'https://preview.free3d.com/img/2014/10/2162618284057298369/zrf2o7l4.jpg?w=400':'https://m.media-amazon.com/images/I/71-+rp2tFmL.jpg?w=400'});save();}
-let cart=[],currentUser=null,branch='Meru Town',loginMode='admin';
-function showLogin(mode){loginMode=mode;document.querySelector('#loginPage h2').innerText=mode=='admin'?'🔐 Admin Login':'🔐 Team Login';show('login');}
-function save(){localStorage.setItem('gasDB',JSON.stringify(DB))}
-function log(a){DB.audit.unshift(new Date().toLocaleString()+' - '+a);save();renderAudit()}
-function show(p){['shopPage','cartPage','loginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');window.scrollTo(0,0)}
-function renderProducts(){let g=document.getElementById('gasGrid'),a=document.getElementById('accGrid'),s=document.getElementById('servGrid');g.innerHTML='';a.innerHTML='';s.innerHTML='';[...DB.products,...DB.acc,...DB.serv].forEach(pr=>{let final=pr.sell*(1-pr.disc/100);let h=`<div class="prod"><img src="${pr.img}" onerror="this.onerror=null;this.src='${FALLBACK}'"><h3>${pr.name}</h3>${pr.disc?`<span class="badge">-${pr.disc}% DISCOUNT</span>`:''}<div>${pr.disc?`<span class="old">Ksh ${pr.sell}</span> `:''}<span class="price">Ksh ${Math.round(final)}</span></div><button class="btn btn2" onclick="addCart(${pr.id})">Add to Cart 🛒</button></div>`;if(pr.cat=='Cylinder')g.innerHTML+=h;else if(pr.cat=='Accessory')a.innerHTML+=h;else s.innerHTML+=h});document.getElementById('stkState').innerText=DB.stk?'ON':'OFF';document.getElementById('etimsState').innerText=DB.etims?'ON':'OFF'}
-function addCart(id){let pr=[...DB.products,...DB.acc,...DB.serv].find(x=>x.id==id);cart.push(pr);updateCart();alert(pr.name+' added to cart')}
-function updateCart(){let t=cart.reduce((s,x)=>s+x.sell*(1-x.disc/100),0);document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=Math.round(t);document.getElementById('cartBarText').innerText=`Cart: ${cart.length} items - Ksh ${Math.round(t)}`;document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-c.disc/100))} <button onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
-function checkout(){let name=document.getElementById('custName').value||'Customer',phone=document.getElementById('custPhone').value||'',loc=document.getElementById('custLoc').value||'',pay=document.getElementById('payMethod').value;if(!cart.length)return alert('Cart empty');let total=cart.reduce((s,x)=>s+x.sell*(1-x.disc/100),0);let items=cart.map(c=>c.name).join(', ');DB.orders.push({date:new Date().toLocaleString(),name,phone,loc,pay,items,total,branch});if(pay.includes('Debt'))DB.debts.push({name,amt:total,type:'Debtor - Ananidai'});save();log('New Order '+name+' Ksh '+Math.round(total));let msg=`NEW ORDER - GAS POINT SHOP%0ABranch: ${branch}%0AName: ${name}%0APhone: ${phone}%0ALocation: ${loc}%0AItems: ${items}%0ATotal: Ksh ${Math.round(total)}%0APayment: ${pay}%0A${DB.stk?'STK Push Requested':''} ${DB.etims?'eTIMs Receipt':''}`;window.open(`https://wa.me/${DB.wa}?text=${msg}`);if(DB.stk)alert('STK Push sent to '+phone+' - Ask customer to enter M-Pesa PIN');alert('Order sent via WhatsApp Auto Alert!');cart=[];updateCart();renderAll()}
-function printReceipt(){let total=cart.reduce((s,x)=>s+x.sell*(1-x.disc/100),0);let html=`<div style="border:3px solid #a855f7;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fdf4ff,#dcfce7,#fce7f3,#dbeafe)"><h2>GAS POINT SHOP - RECEIPT</h2><p>Branch: ${branch} | Date: ${new Date().toLocaleString()}</p><p>Items: ${cart.map(c=>c.name).join(', ')}</p><h3>Total: Ksh ${Math.round(total)}</h3><p>${DB.etims?'eTIMs: KRA Receipt Included':''} | Payment: ${document.getElementById('payMethod').value}</p><p>Asante sana! Karibu tena!</p></div>`;document.getElementById('receiptArea').innerHTML=html+'<button class="btn" onclick="window.print()">Print / Bluetooth Print</button><button class="btn btn2" onclick="openWA()">Send Receipt via WhatsApp</button>'}
-function addReview(){let n=document.getElementById('revName').value||'Customer',t=document.getElementById('revText').value;if(!t)return;DB.reviews.push({name:n,text:t});save();renderReviews();log('New Review by '+n)}
-function renderReviews(){document.getElementById('reviewsList').innerHTML=DB.reviews.map((r,i)=>`<p><b>${r.name}:</b> ${r.text} ${currentUser?`<button onclick="replyReview(${i})">Reply</button>`:''}</p>`).join('')}
-function replyReview(i){let m=prompt('Reply to review:');if(m){alert('Reply sent via WhatsApp: '+m);log('Replied to review '+DB.reviews[i].name)}}
-function checkDebt(){let q=document.getElementById('trackPhone').value.toLowerCase().trim();if(!q){document.getElementById('debtOut').innerText='Weka jina au namba kwanza';return}let d=DB.debts.filter(x=>x.name.toLowerCase().includes(q));document.getElementById('debtOut').innerText=d.length?d.map(x=>x.name+' - Ksh '+x.amt+' - '+x.type).join(' | '):'No debt found / Hakuna deni'}
-function togglePass(id,btn){let e=document.getElementById(id);e.type=e.type=='password'?'text':'password';btn.innerText=e.type=='password'?'Show':'Hide'}
-function doLogin(){let u=document.getElementById('lgUser').value,p=document.getElementById('lgPass').value;if(loginMode=='admin'&&u=='admin'&&p=='1234'){/* Admin only */}
-else if(loginMode=='team'&&DB.team.find(t=>t.user==u&&t.pass==p)){/* Team only */}
-else{ document.getElementById('loginMsg').innerText='Wrong username/password for '+loginMode; return; }
-if(true){currentUser=u;if(document.getElementById('rememberMe').checked)localStorage.setItem('gasRemember',u);show('admin');renderAll();log('Login '+u);alert('Welcome '+u)}else document.getElementById('loginMsg').innerText='Wrong username/password'}
-function forgotPass(){let u=prompt('Enter username');alert('Reset link sent via WhatsApp to Admin for user: '+u)}
-function logout(){currentUser=null;show('shop')}
-function aTab(t){['dash','products','orders','debts','team','reports','audit','settings'].forEach(x=>document.getElementById('a'+x.charAt(0).toUpperCase()+x.slice(1)).classList.add('hidden'));document.getElementById('a'+t.charAt(0).toUpperCase()+t.slice(1)).classList.remove('hidden')}
-function addProduct(){let pr={id:Date.now(),cat:document.getElementById('pCat').value,name:document.getElementById('pName').value,buy:+document.getElementById('pBuy').value,sell:+document.getElementById('pSell').value,img:document.getElementById('pImg').value||FALLBACK,disc:+document.getElementById('pDisc').value||0};if(pr.cat=='Cylinder')DB.products.push(pr);else if(pr.cat=='Accessory')DB.acc.push(pr);else DB.serv.push(pr);save();log('Added product '+pr.name);renderAll();alert('Product Added - Now in Shop')}
-function addDebt(){DB.debts.push({name:document.getElementById('debtName').value,amt:+document.getElementById('debtAmt').value,type:document.getElementById('debtType').value});save();renderAll()}
-function addTeam(){DB.team.push({name:document.getElementById('teamName').value,user:document.getElementById('teamUser').value,pass:document.getElementById('teamPass').value});save();log('Added team');renderAll()}
-function addBranch(){let b=document.getElementById('branchName').value;if(b){DB.branches.push(b);save();renderBranches()}}
-function setBranch(){let v=document.getElementById('branchSel').value;if(!v)return;branch=v;document.getElementById('branchLabel').innerText='Pick Point: '+branch}
-function renderBranches(){ document.getElementById('branchSel').innerHTML='<option value="" enabled>Delivery Points</option>'+DB.branches.map(b=>`<option>${b}</option>`).join('');document.getElementById('branchList').innerHTML=DB.branches.mapinnerHTML='<option value="" enabled>Delivery Points</option>'+DB.branches.map(b=>`<p>${b}</p>`).join('')}
-function addExpense(){DB.expenses.push({name:document.getElementById('expName').value,amt:+document.getElementById('expAmt').value});save();renderAll()}
-function report(per){let total=DB.orders.reduce((s,o)=>s+o.total,0);let exp=DB.expenses.reduce((s,e)=>s+e.amt,0);document.getElementById('reportOut').innerHTML=`<h3>${per.toUpperCase()} Report</h3><p>Sales: Ksh ${Math.round(total)}</p><p>Expenses: Ksh ${exp}</p><p>Profit: Ksh ${Math.round(total-exp)}</p><p>Orders: ${DB.orders.length}</p>`}
-function renderAudit(){document.getElementById('auditList').innerHTML=DB.audit.map(a=>`<p>${a}</p>`).join('')}
-function renderAll(){renderProducts();renderReviews();renderBranches();document.getElementById('ordersList').innerHTML=DB.orders.map(o=>`<p>${o.date} - ${o.name} - ${o.items} - Ksh ${Math.round(o.total)} - ${o.pay} - ${o.branch}</p>`).join('')||'No orders';document.getElementById('debtList').innerHTML=DB.debts.map(d=>`<p>${d.name} - Ksh ${d.amt} - ${d.type}</p>`).join('');document.getElementById('teamList').innerHTML=DB.team.map((t,i)=>`<p>${t.name} (${t.user}) <button onclick="DB.team.splice(${i},1);save();renderAll()">Remove Team</button></p>`).join('');document.getElementById('expList').innerHTML=DB.expenses.map(e=>`<p>${e.name} - Ksh ${e.amt}</p>`).join('');document.getElementById('prodManage').innerHTML=[...DB.products,...DB.acc,...DB.serv].map(p=>`<div style="border:1px solid #e9d5ff;border-radius:12px;padding:8px;margin:6px 0"><img src="${p.img}" onerror="this.src='${FALLBACK}'" style="width:60px;height:60px;object-fit:cover;border-radius:8px"><b> ${p.name}</b><br>Buy: <input type="number" id="buy${p.id}" value="${p.buy}" style="width:80px"> Sell: <input type="number" id="sell${p.id}" value="${p.sell}" style="width:80px"> Photo: <input id="img${p.id}" value="${p.img}"><button class="btn btn2" onclick="saveProductEdit(${p.id})">Save - Update Shop</button> <button class="btn btn3" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('');let today=DB.orders.reduce((s,o)=>s+o.total,0);document.getElementById('dToday').innerText='Ksh '+Math.round(today);document.getElementById('dOrders').innerText=DB.orders.length;document.getElementById('dDebts').innerText='Ksh '+DB.debts.reduce((s,d)=>s+d.amt,0);document.getElementById('dExp').innerText='Ksh '+DB.expenses.reduce((s,e)=>s+e.amt,0);document.getElementById('dProfit').innerText='Ksh '+Math.round(today-DB.expenses.reduce((s,e)=>s+e.amt,0));renderAudit()}
-function editPrice(id){let pr=[...DB.products,...DB.acc,...DB.serv].find(x=>x.id==id);let ns=prompt('New Selling Price for '+pr.name,pr.sell);if(ns){pr.sell=+ns;save();renderAll()}}
-function saveProductEdit(id){let pr=[...DB.products,...DB.acc,...DB.serv].find(x=>x.id==id);pr.buy=+document.getElementById('buy'+id).value;pr.sell=+document.getElementById('sell'+id).value;pr.img=document.getElementById('img'+id).value;save();renderAll();alert('Saved - Shop updated')}
-function deleteProduct(id){if(!confirm('Delete this product from Shop?'))return;DB.products=DB.products.filter(x=>x.id!=id);DB.acc=DB.acc.filter(x=>x.id!=id);DB.serv=DB.serv.filter(x=>x.id!=id);save();renderAll()}
-function saveFollow(){DB.follow=document.getElementById('followMsg').value;save();alert('Follow-up saved')}
-function sendFollow(){let last=DB.orders[DB.orders.length-1];if(last)window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent(DB.follow)}`);else alert('No customer yet')}
-function toggleSTK(){DB.stk=document.getElementById('stkToggle').checked;save();renderProducts()}
-function toggleETIMS(){DB.etims=document.getElementById('etimsToggle').checked;save();renderProducts()}
-function setLogo(){let u=document.getElementById('logoUrl').value;if(u)document.getElementById('logoImg').src=u;save()}
-function saveShop(){document.getElementById('shopName').innerText=document.getElementById('shopNameInput').value;DB.wa=document.getElementById('waNum').value;save();alert('Saved')}
-function openWA(){window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('Hello GAS POINT SHOP, nataka kuorder gas')}`)}
-function setLang(l){document.querySelectorAll('[data-en]').forEach(e=>{e.innerText=l=='sw'?e.dataset.sw:e.dataset.en})}
+let DB=JSON.parse(localStorage.getItem('gasDB2')||'null');
+if(!DB){DB={
+products:[
+{id:1,cat:'Cylinder',name:'Pro Gas 6kg',buy:950,sell:1350,img:FALLBACK,disc:0},{id:2,cat:'Cylinder',name:'Pro Gas 13kg',buy:2400,sell:3200,img:FALLBACK,disc:10},
+{id:3,cat:'Cylinder',name:'Total Gas 6kg',buy:900,sell:1300,img:FALLBACK,disc:0},{id:4,cat:'Cylinder',name:'Total Gas 13kg',buy:2300,sell:3100,img:FALLBACK,disc:0},
+{id:5,cat:'Cylinder',name:'Hashi Gas 6kg',buy:900,sell:1280,img:FALLBACK,disc:0},{id:6,cat:'Cylinder',name:'Sea Gas 13kg',buy:2250,sell:3050,img:FALLBACK,disc:0},
+{id:101,cat:'Accessory',name:'Regulator',buy:400,sell:650,img:FALLBACK,disc:0},{id:102,cat:'Accessory',name:'Gas Pipe 2M',buy:200,sell:350,img:FALLBACK,disc:0},
+{id:103,cat:'Accessory',name:'Burner 2 Plate',buy:1200,sell:1800,img:FALLBACK,disc:10},
+{id:201,cat:'Service',name:'Free Delivery',buy:0,sell:0,img:FALLBACK,disc:0},{id:202,cat:'Service',name:'Free Installation',buy:0,sell:0,img:FALLBACK,disc:0}],
+branches:[
+{id:1,name:'Meru Town',loc:'Meru Town Centre',phone:'0792485344',manager:'Admin',till:'',hours:'7AM - 9PM',notes:'Main branch',staff:[{name:'Team Demo',role:'Cashier',phone:'',user:'team',pass:'1234'}],stock:[{pid:1,qty:20},{pid:2,qty:10}],expenses:[]},
+{id:2,name:'Nkubu',loc:'Nkubu Town',phone:'',manager:'',till:'',hours:'7AM - 9PM',notes:'',staff:[],stock:[],expenses:[]}],
+orders:[],debts:[],audit:[],reviews:[{name:'Mama Njoroge',text:'Delivery was fast.'}],
+stk:false,etims:false,wa:'254792485344',adminPass:'1234',follow:'Thank you for buying from Gas Point Shop. Karibu tena!'};save();}
+let cart=[],branchId=DB.branches[0].id,loginMode='admin',currentBranchId=null,tempStaff=[];
+function save(){localStorage.setItem('gasDB2',JSON.stringify(DB))}
+function log(a){DB.audit.unshift(new Date().toLocaleString()+' - '+a);save()}
+function branchName(id){let b=DB.branches.find(x=>x.id==id);return b?b.name:'-'}
+function show(p){['shopPage','cartPage','loginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');scrollTo(0,0)}
+function showLogin(m){loginMode=m;loginTitle.innerText=m=='admin'?'Admin Login':'Team Login';show('login')}
+function doLogin(){let u=lgUser.value,p=lgPass.value;
+let staffOk=DB.branches.some(b=>b.staff.some(s=>s.user==u&&s.pass==p));
+let ok=(loginMode=='admin'&&u=='admin'&&p==DB.adminPass)||(loginMode=='team'&&staffOk);
+if(!ok)return loginMsg.innerText='Wrong username / password';
+show('admin');aTab('Dash');log('Login '+u)}
+function logout(){show('shop')}
+function aTab(t){['Dash','Branches','BranchDetail','Products','Orders','Debts','Reports','Audit','Settings'].forEach(x=>document.getElementById('a'+x).classList.add('hidden'));document.getElementById('a'+t).classList.remove('hidden');renderAll()}
+function setLang(l){document.querySelectorAll('[data-en]').forEach(e=>e.innerText=l=='sw'?e.dataset.sw:e.dataset.en)}
+function setBranch(){branchId=+branchSel.value;branchLabel.innerText='Branch: '+branchName(branchId)}
+function renderBranchesSelect(){branchSel.innerHTML=DB.branches.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');branchSel.value=branchId;branchLabel.innerText='Branch: '+branchName(branchId)}
+/* BRANCH CRUD */
+function addStaffToForm(){if(!sName.value)return alert('Enter staff name');tempStaff.push({name:sName.value,role:sRole.value,phone:sPhone.value,user:sUser.value,pass:sPass.value});sName.value=sRole.value=sPhone.value=sUser.value=sPass.value='';renderTempStaff()}
+function renderTempStaff(){staffFormList.innerHTML=tempStaff.map((s,i)=>`<p>${s.name} - ${s.role} - ${s.phone} (${s.user}) <button class="btn btn-small btn-danger" onclick="tempStaff.splice(${i},1);renderTempStaff()">Remove</button></p>`).join('')}
+function clearBranchForm(){bId.value=bName.value=bLoc.value=bPhone.value=bManager.value=bTill.value=bHours.value=bNotes.value='';tempStaff=[];renderTempStaff()}
+function saveBranch(){if(!bName.value)return alert('Branch name is required');
+if(bId.value){let b=DB.branches.find(x=>x.id==bId.value);Object.assign(b,{name:bName.value,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff});log('Edited branch '+b.name)}
+else{DB.branches.push({id:Date.now(),name:bName.value,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff,stock:[],expenses:[]});log('Added branch '+bName.value)}
+save();clearBranchForm();renderAll();alert('Branch saved')}
+function editBranch(id){let b=DB.branches.find(x=>x.id==id);bId.value=b.id;bName.value=b.name;bLoc.value=b.loc;bPhone.value=b.phone;bManager.value=b.manager;bTill.value=b.till;bHours.value=b.hours;bNotes.value=b.notes;tempStaff=JSON.parse(JSON.stringify(b.staff));renderTempStaff();scrollTo(0,0)}
+function deleteBranch(id){if(DB.branches.length==1)return alert('You must keep at least 1 branch');if(confirm('Delete this branch?')){DB.branches=DB.branches.filter(x=>x.id!=id);branchId=DB.branches[0].id;save();renderAll()}}
+function openBranch(id){currentBranchId=id;aTab('BranchDetail')}
+function branchSales(id){return DB.orders.filter(o=>o.branchId==id).reduce((s,o)=>s+o.total,0)}
+function branchExp(id){let b=DB.branches.find(x=>x.id==id);return b.expenses.reduce((s,e)=>s+e.amt,0)}
+function renderBranchDetail(){let b=DB.branches.find(x=>x.id==currentBranchId);if(!b)return;
+bdTitle.innerText=b.name;bdInfo.innerHTML=`Location: ${b.loc||'-'}<br>Phone: ${b.phone||'-'} | Manager: ${b.manager||'-'}<br>Till: ${b.till||'-'} | Hours: ${b.hours||'-'}<br>${b.notes||''}`;
+let sales=branchSales(b.id),exp=branchExp(b.id);bdSales.innerText='Ksh '+Math.round(sales);bdExp.innerText='Ksh '+exp;bdProfit.innerText='Ksh '+Math.round(sales-exp);
+let stockVal=0;bdStock.innerHTML='<table><tr><th>Product</th><th>Qty</th><th>Buy</th><th>Sell</th><th>Value</th><th></th></tr>'+b.stock.map((s,i)=>{let p=DB.products.find(x=>x.id==s.pid);if(!p)return '';stockVal+=p.buy*s.qty;return `<tr><td>${p.name}</td><td>${s.qty}</td><td>${p.buy}</td><td>${p.sell}</td><td>Ksh ${p.buy*s.qty}</td><td><button class="btn btn-small btn-danger" onclick="removeStock(${i})">Remove</button></td></tr>`}).join('')+'</table>';
+bdStockVal.innerText='Ksh '+stockVal;
+bdStaff.innerHTML=b.staff.length?'<table><tr><th>Name</th><th>Role</th><th>Phone</th><th>Username</th></tr>'+b.staff.map(s=>`<tr><td>${s.name}</td><td>${s.role}</td><td>${s.phone}</td><td>${s.user}</td></tr>`).join('')+'</table>':'No staff yet';
+bdExpenses.innerHTML=b.expenses.map(e=>`<p>${e.date} - ${e.name} - Ksh ${e.amt}</p>`).join('')||'No expenses';
+bdOrders.innerHTML=DB.orders.filter(o=>o.branchId==b.id).map(o=>`<p>${o.date} - ${o.name} - ${o.items} - Ksh ${Math.round(o.total)}</p>`).join('')||'No orders in this branch';
+stockProduct.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
+function addStock(){let b=DB.branches.find(x=>x.id==currentBranchId);let pid=+stockProduct.value,qty=+stockQty.value;let ex=b.stock.find(s=>s.pid==pid);if(ex)ex.qty=qty;else b.stock.push({pid,qty});save();renderAll()}
+function removeStock(i){DB.branches.find(x=>x.id==currentBranchId).stock.splice(i,1);save();renderAll()}
+function addBranchExpense(){let b=DB.branches.find(x=>x.id==currentBranchId);b.expenses.push({date:new Date().toLocaleDateString(),name:bExpName.value,amt:+bExpAmt.value});save();renderAll()}
+/* SHOP */
+function renderProducts(){gasGrid.innerHTML=accGrid.innerHTML=servGrid.innerHTML='';
+DB.products.forEach(pr=>{let f=Math.round(pr.sell*(1-(pr.disc||0)/100));
+let h=`<div class="prod"><img src="${pr.img}" onerror="this.src='${FALLBACK}'"><h3>${pr.name}</h3>${pr.disc?`<span class="badge">-${pr.disc}%</span>`:''}<div class="price">${pr.disc?`<span class="old">Ksh ${pr.sell}</span> `:''}Ksh ${f}</div><button class="btn btn-primary" onclick="addCart(${pr.id})">Add to Cart</button></div>`;
+if(pr.cat=='Cylinder')gasGrid.innerHTML+=h;else if(pr.cat=='Accessory')accGrid.innerHTML+=h;else servGrid.innerHTML+=h});
+stkState.innerText=DB.stk?'ON':'OFF';etimsState.innerText=DB.etims?'ON':'OFF'}
+function addCart(id){cart.push(DB.products.find(x=>x.id==id));updateCart()}
+function updateCart(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);cartCount.innerText=cart.length;cartTotal.innerText=Math.round(t);cartBarText.innerText=`Cart: ${cart.length} items - Ksh ${Math.round(t)}`;cartList.innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-(c.disc||0)/100))} <button class="btn btn-small" onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
+function checkout(){if(!cart.length)return alert('Cart empty');let total=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);
+let o={date:new Date().toLocaleString(),name:custName.value||'Customer',phone:custPhone.value,loc:custLoc.value,pay:payMethod.value,items:cart.map(c=>c.name).join(', '),total,branchId};
+DB.orders.push(o);if(o.pay.includes('Debt'))DB.debts.push({name:o.name,amt:Math.round(total),type:'Debtor'});save();log('Order '+o.name+' '+branchName(branchId));
+window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('NEW ORDER - '+branchName(branchId)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nLocation: '+o.loc+'\nItems: '+o.items+'\nTotal: Ksh '+Math.round(total)+'\nPayment: '+o.pay)}`);cart=[];updateCart();renderAll()}
+function printReceipt(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);receiptArea.innerHTML=`<div class="card"><h2>GAS POINT SHOP</h2><p>${branchName(branchId)} | ${new Date().toLocaleString()}</p><p>${cart.map(c=>c.name).join(', ')}</p><h3>Ksh ${Math.round(t)}</h3></div><button class="btn" onclick="window.print()">Print</button>`}
+function addReview(){if(revText.value){DB.reviews.push({name:revName.value||'Customer',text:revText.value});save();renderAll()}}
+function checkDebt(){let q=trackPhone.value.toLowerCase();let d=DB.debts.filter(x=>x.name.toLowerCase().includes(q));debtOut.innerText=d.length?d.map(x=>x.name+' Ksh '+x.amt).join(' | '):'No debt / Hakuna deni'}
+function addProduct(){DB.products.push({id:Date.now(),cat:pCat.value,name:pName.value,buy:+pBuy.value,sell:+pSell.value,img:pImg.value||FALLBACK,disc:+pDisc.value||0});save();renderAll();alert('Product added')}
+function addDebt(){DB.debts.push({name:debtName.value,amt:+debtAmt.value,type:debtType.value});save();renderAll()}
+function report(){reportOut.innerHTML='<table><tr><th>Branch</th><th>Sales</th><th>Expenses</th><th>Profit</th></tr>'+DB.branches.map(b=>`<tr><td>${b.name}</td><td>Ksh ${Math.round(branchSales(b.id))}</td><td>Ksh ${branchExp(b.id)}</td><td>Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</td></tr>`).join('')+'</table>'}
+function uploadPhoto(){let f=photoUpload.files[0];if(!f)return alert('Choose photo');let r=new FileReader();r.onload=e=>{DB.products.find(x=>x.id==photoProduct.value).img=e.target.result;save();renderAll()};r.readAsDataURL(f)}
+function changeAdminPass(){if(oldPass.value!==DB.adminPass)return alert('Old password wrong');DB.adminPass=newPass.value;save();alert('Changed')}
+function saveShop(){shopName.innerText=shopNameInput.value;DB.wa=waNum.value;if(logoUrl.value)logoImg.src=logoUrl.value;save();alert('Saved')}
+function openWA(){window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('Hello GAS POINT SHOP, I want gas / Nataka gesi')}`)}
+function delProd(id){if(confirm('Delete product?')){DB.products=DB.products.filter(x=>x.id!=id);save();renderAll()}}
+function saveEdit(id){let p=DB.products.find(x=>x.id==id);p.buy=+document.getElementById('buy'+id).value;p.sell=+document.getElementById('sell'+id).value;p.img=document.getElementById('img'+id).value;save();renderAll()}
+function renderAll(){renderProducts();renderBranchesSelect();followMsg.value=DB.follow;waNum.value=DB.wa;shopNameInput.value=shopName.innerText;stkToggle.checked=DB.stk;etimsToggle.checked=DB.etims;
+branchGrid.innerHTML=DB.branches.map(b=>`<div class="branch-card"><h3>${b.name}</h3><p>${b.loc||''}<br>Manager: ${b.manager||'-'}<br>Staff: ${b.staff.length} | Stock items: ${b.stock.length}<br>Sales: Ksh ${Math.round(branchSales(b.id))} | Profit: Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</p><button class="btn btn-primary" onclick="openBranch(${b.id})">Open Branch</button><button class="btn" onclick="editBranch(${b.id})">Edit Branch</button><button class="btn btn-danger" onclick="deleteBranch(${b.id})">Delete Branch</button></div>`).join('');
+renderBranchDetail();
+reviewsList.innerHTML=DB.reviews.map(r=>`<p><b>${r.name}:</b> ${r.text}</p>`).join('');
+ordersList.innerHTML=DB.orders.map(o=>`<p>${o.date} - ${branchName(o.branchId)} - ${o.name} - ${o.items} - Ksh ${Math.round(o.total)}</p>`).join('')||'No orders';
+debtList.innerHTML=DB.debts.map(d=>`<p>${d.name} - Ksh ${d.amt} - ${d.type}</p>`).join('');
+auditList.innerHTML=DB.audit.map(a=>`<p>${a}</p>`).join('');
+photoProduct.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+photoList.innerHTML=DB.products.map(p=>`<p>${p.name} <img src="${p.img}" width="50"></p>`).join('');
+prodManage.innerHTML=DB.products.map(p=>`<div class="card"><b>${p.name}</b> (${p.cat})<div class="flex"><input id="buy${p.id}" type="number" value="${p.buy}"><input id="sell${p.id}" type="number" value="${p.sell}"></div><input id="img${p.id}" value="${p.img}"><button class="btn btn-primary" onclick="saveEdit(${p.id})">Save</button> <button class="btn btn-danger" onclick="delProd(${p.id})">Delete</button></div>`).join('');
+let sales=DB.orders.reduce((s,o)=>s+o.total,0),exp=DB.branches.reduce((s,b)=>s+branchExp(b.id),0);
+dToday.innerText='Ksh '+Math.round(sales);dOrders.innerText=DB.orders.length;dDebts.innerText='Ksh '+DB.debts.reduce((s,d)=>s+d.amt,0);dExp.innerText='Ksh '+exp;dProfit.innerText='Ksh '+Math.round(sales-exp)}
 renderAll();updateCart();
-// ===== ADMIN SETTINGS - ALL JS =====
-function saveDB2(){ localStorage.setItem('mureko', JSON.stringify(DB)); if(typeof renderProducts==='function') renderProducts(); }
-
-// PHOTOS - Upload / Remove
-function fillPhotoSelect(){
-  let sel=document.getElementById('photoProduct'); if(!sel) return;
-  sel.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
-}
-function uploadPhoto(){
-  let f=document.getElementById('photoUpload').files[0];
-  if(!f) return alert('Chagua picha kwanza');
-  let r=new FileReader();
-  r.onload=function(e){
-    let p=DB.products.find(x=>x.id==document.getElementById('photoProduct').value);
-    p.img=e.target.result; saveDB2(); listPhotos(); alert('Picha imewekwa!');
-  };
-  r.readAsDataURL(f);
-}
-function listPhotos(){
-  let d=document.getElementById('photoList'); if(!d) return;
-  d.innerHTML=DB.products.map(p=>`<div>${p.name} <img src="${p.img}" width="50"> <button onclick="removePhoto(${p.id})">Remove</button></div>`).join('');
-}
-function removePhoto(id){
-  let p=DB.products.find(x=>x.id==id);
-  p.img='https://via.placeholder.com/300x300?text=No+Photo';
-  saveDB2(); listPhotos();
-}
-
-// SERVICES
-function listServices(){
-  let d=document.getElementById('serviceList'); if(!d) return;
-  let svcs=DB.products.filter(p=>p.cat=='Service'||p.cat=='Services');
-  d.innerHTML=svcs.map(p=>`<div>${p.name} - Ksh ${p.sell||p.price||0} <input value="${p.name}" id="eName${p.id}"> <input value="${p.sell||p.price||0}" type="number" id="ePrice${p.id}"> <button onclick="editService(${p.id})">Save</button> <button onclick="removeService(${p.id})">Remove</button></div>`).join('')||'Hakuna service';
-}
-function addService(){
-  if(!srvName.value) return alert('Weka jina');
-  DB.products.push({id:Date.now(),cat:'Service',name:srvName.value,buy:0,sell:Number(srvPrice.value||0),desc:'',img:'https://via.placeholder.com/300x300?text=Service'});
-  saveDB2(); listServices(); srvName.value=''; srvPrice.value='';
-}
-function editService(id){
-  let p=DB.products.find(x=>x.id==id);
-  p.name=document.getElementById('eName'+id).value;
-  p.sell=Number(document.getElementById('ePrice'+id).value);
-  saveDB2(); listServices();
-}
-function removeService(id){
-  if(!confirm('Futa hii service?')) return;
-  DB.products=DB.products.filter(x=>x.id!=id); saveDB2(); listServices();
-}
-
-// TEAM
-let TEAM=JSON.parse(localStorage.getItem('team')||'[]');
-function addTeam(){
-  TEAM.push({name:teamName.value,pass:teamPass.value,phone:''});
-  localStorage.setItem('team',JSON.stringify(TEAM)); listTeam();
-}
-function listTeam(){
-  let d=document.getElementById('teamList'); if(!d) return;
-  d.innerHTML=TEAM.map((t,i)=>`${t.name} <button onclick="removeTeam(${i})">Remove</button><br>`).join('');
-}
-function removeTeam(i){ TEAM.splice(i,1); localStorage.setItem('team',JSON.stringify(TEAM)); listTeam(); }
-
-// PASSWORD
-function changeAdminPass(){
-  let old=localStorage.getItem('adminPass')||'admin123';
-  if(oldPass.value!==old) return alert('Old password si sahihi');
-  localStorage.setItem('adminPass',newPass.value); alert('Admin password imebadilishwa!');
-}
-
-// WHATSAPP + PERMISSIONS
-function saveWhatsApp(){
-  let n=waNumber.value;
-  document.getElementById('waGreenBtn').href=`https://wa.me/${n}?text=Hi%20GAS%20POINT%20SHOP`;
-  localStorage.setItem('waNumber',n); alert('WhatsApp imesavewa!');
-}
-function savePerms(){
-  localStorage.setItem('teamPerms',JSON.stringify({photos:pPhotos.checked,sales:pSales.checked,logo:pLogo.checked,reviews:pReviews.checked}));
-  alert('Permissions zimesavewa!');
-}
-
-fillPhotoSelect(); listPhotos(); listServices(); listTeam();
-</script>
-<!-- ADMIN SETTINGS - MPYA -->
-<div id="adminSettings" style="display:none;background:#fff;padding:15px;border-radius:12px;margin:15px">
-<h2>⚙️ Admin Settings</h2>
-
-<h4>📸 Photos - Upload</h4>
-<input type="file" id="photoUpload" accept="image/*">
-<select id="photoProduct"></select>
-<button onclick="uploadPhoto()">Upload Photo</button>
-<div id="photoList"></div>
-
-<h4>🛠️ Services</h4>
-<input id="srvName" placeholder="Service Name">
-<input id="srvPrice" type="number" placeholder="Price">
-<button onclick="addService()">Add Service</button>
-<div id="serviceList"></div>
-
-<h4>👥 Team</h4>
-<input id="teamName" placeholder="Team Name">
-<input id="teamPass" placeholder="Team Password">
-<button onclick="addTeam()">Add Team</button>
-<div id="teamList"></div>
-
-<h4>🔑 Password</h4>
-<input id="oldPass" type="password" placeholder="Old Password">
-<input id="newPass" type="password" placeholder="New Password">
-<button onclick="changeAdminPass()">Change Admin Password</button>
-
-<h4>💬 WhatsApp Green Button</h4>
-<input id="waNumber" value="254792485344">
-<button onclick="saveWhatsApp()">Save WhatsApp</button><br>
-<a id="waGreenBtn" href="https://wa.me/254792485344" target="_blank" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:50px;font-weight:800;text-decoration:none;display:inline-block;margin-top:10px">💬 WhatsApp Us</a>
-
-<h4>⚙️ Team Permissions</h4>
-<label><input type="checkbox" id="pPhotos"> Edit Photos</label><br>
-<label><input type="checkbox" id="pSales"> View Sales</label><br>
-<label><input type="checkbox" id="pLogo"> Add Logo</label><br>
-<label><input type="checkbox" id="pReviews"> Reply to Reviews</label><br>
-<button onclick="savePerms()">Save Permissions</button>
-</div>
-</body></html>
+</script></body></html>
