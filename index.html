@@ -568,4 +568,296 @@ let sales=DB.orders.filter(o=>o.status!='Cancelled').reduce((s,o)=>s+o.total,0),
 dToday.innerText='Ksh '+Math.round(sales);dOrders.innerText=DB.orders.length;dPending.innerText=DB.orders.filter(o=>o.status=='Pending').length;
 dFull.innerText=full;dEmpty.innerText=empty;dProfit.innerText='Ksh '+Math.round(sales-exp)}
 renderAll();updateCart();
-</script></body></html>
+
+</script> <style>
+#cats{max-width:1200px;margin:16px auto;padding:0 14px}
+#cats .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#cats .card{background:#fff;border:2px solid;border-radius:16px;padding:18px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+#cats .icon{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 14px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.5)}
+#cats h3{margin:10px 0 4px}#cats p{margin:0;color:#555}
+</style>
+<section id="cats"><h2>What do you need today?</h2><div class="grid">
+<div class="card" style="border-color:#059669" onclick="goTo('products')"><div class="icon" style="background:linear-gradient(145deg,#059669,#111827)"><i data-lucide="cylinder"></i></div><h3 style="color:#059669">Buy Gas Cylinders</h3><p>New full cylinders, all types and sizes.</p></div>
+<div class="card" style="border-color:#d97706" onclick="goTo('products')"><div class="icon" style="background:linear-gradient(145deg,#d97706,#111827)"><i data-lucide="refresh-ccw"></i></div><h3 style="color:#d97706">Refill Empty Cylinder</h3><p>Exchange empty for full. Free delivery.</p></div>
+<div class="card" style="border-color:#2563eb" onclick="goTo('accessories')"><div class="icon" style="background:linear-gradient(145deg,#2563eb,#111827)"><i data-lucide="flame"></i></div><h3 style="color:#2563eb">Gas Accessories</h3><p>Regulators, burners, pipes, clips and fixes.</p></div>
+<div class="card" style="border-color:#7c3aed" onclick="goTo('services')"><div class="icon" style="background:linear-gradient(145deg,#7c3aed,#111827)"><i data-lucide="wrench"></i></div><h3 style="color:#7c3aed">Gas Services</h3><p>Gas setup, replacing rubbers and repairs.</p></div>
+</div></section>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+document.querySelector('header').after(document.getElementById('cats'));
+lucide.createIcons();
+function goTo(w){document.querySelectorAll('h1,h2,h3').forEach(e=>{if(e.offsetParent&&e.innerText.toLowerCase().includes(w))e.scrollIntoView({behavior:'smooth'})})}
+</script>
+<style>
+#refill{max-width:1200px;margin:16px auto;padding:0 14px}
+#refill .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#refill .card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:14px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+#refill img{width:100%;height:150px;object-fit:contain}
+#refill .price{font-size:22px;font-weight:bold;color:#059669}
+#refill button{background:#059669;color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;margin:3px}
+#refill .edit{background:#d97706;display:none}
+</style>
+<section id="refill"><h2>Refill Prices</h2><p>Exchange your empty cylinder for a full one. Free delivery.</p><div class="grid" id="refillGrid"></div></section>
+<script>
+let refills=JSON.parse(localStorage.getItem('refillPrices')||'null')||[
+{name:'Afrigas 6kg Refill',price:1350},{name:'Afrigas 13kg Refill',price:3100},
+{name:'Total 6kg Refill',price:1400},{name:'Total 13kg Refill',price:3200},
+{name:'Progas 6kg Refill',price:1300},{name:'Progas 13kg Refill',price:3000},
+{name:'K-Gas 6kg Refill',price:1350},{name:'K-Gas 13kg Refill',price:3150}];
+function refillPhoto(name){
+let brand=name.split(' ')[0].toLowerCase(),size=name.includes('13kg')?'13':'6';
+let img=[...document.images].find(i=>{let t=(i.alt+' '+i.parentElement.innerText).toLowerCase();return t.includes(brand)&&t.includes(size)});
+return img?img.src:''}
+function drawRefills(){
+refillGrid.innerHTML=refills.map((r,i)=>'<div class="card">'+
+(refillPhoto(r.name)?'<img src="'+refillPhoto(r.name)+'">':'<div style="height:150px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:#059669">'+r.name.split(' ')[0]+'</div>')+
+'<h3>'+r.name+'</h3><div class="price">KSh '+r.price.toLocaleString()+'</div>'+
+'<button onclick="goTo(\'products\')">Order Refill</button>'+
+'<button class="edit" onclick="editRefill('+i+')">Edit Price</button></div>').join('');
+checkAdmin()}
+function editRefill(i){
+let p=prompt('New price for '+refills[i].name,refills[i].price);
+if(p&&!isNaN(p)){refills[i].price=+p;localStorage.setItem('refillPrices',JSON.stringify(refills));drawRefills()}}
+function checkAdmin(){
+let admin=[...document.querySelectorAll('h1,h2')].some(e=>e.offsetParent&&e.innerText.includes('Admin Dashboard'));
+document.querySelectorAll('#refill .edit').forEach(b=>b.style.display=admin?'inline-block':'none')}
+document.getElementById('cats').after(document.getElementById('refill'));
+drawRefills();setInterval(checkAdmin,1500);
+</script>
+<input type="file" id="refillPhotoInput" accept="image/*" style="display:none">
+<script>
+let refillPhotos=JSON.parse(localStorage.getItem('refillPhotos')||'{}'),photoIndex=0;
+function applyRefillPhotos(){
+document.querySelectorAll('#refill .card').forEach((card,i)=>{
+if(refillPhotos[i]){
+let img=card.querySelector('img');
+if(!img){img=document.createElement('img');card.prepend(img);card.querySelector('div').remove()}
+img.src=refillPhotos[i]}
+if(!card.querySelector('.photoBtn')){
+let b=document.createElement('button');b.className='photoBtn edit';b.innerText='Edit Photo';
+b.style.background='#2563eb';b.onclick=()=>{photoIndex=i;refillPhotoInput.click()};
+card.appendChild(b)}});
+checkAdmin()}
+refillPhotoInput.onchange=()=>{
+let file=refillPhotoInput.files[0];if(!file)return;
+let reader=new FileReader();
+reader.onload=()=>{refillPhotos[photoIndex]=reader.result;
+localStorage.setItem('refillPhotos',JSON.stringify(refillPhotos));applyRefillPhotos()};
+reader.readAsDataURL(file)};
+applyRefillPhotos();setInterval(applyRefillPhotos,1500);
+</script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('h1,h2,h3').forEach(e=>{
+if(e.innerText.trim()=='Gas Cylinders')e.innerText='Full Gas Cylinders to Sell'});
+document.querySelectorAll('p,span,div').forEach(e=>{
+if(e.children.length==0&&e.innerText.includes('Full in stock'))
+e.innerText=e.innerText.replace('Full in stock','Stock')});
+},800);
+</script>
+<a id="waFloat" target="_blank" style="position:fixed;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35);z-index:9999">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:36px;height:36px;filter:brightness(0) invert(1)">
+</a>
+<script>
+let waLink=document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]');
+waFloat.href=waLink?waLink.href:'https://wa.me/';
+</script>
+<script>
+let wa=document.getElementById('waFloat');
+wa.style.background='transparent';wa.style.boxShadow='none';
+wa.innerHTML='<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" style="width:62px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))">';
+</script>
+<style>
+#debtBook input,#debtBook select{width:100%;padding:11px;margin:4px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+#debtBook button{background:#059669;color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;margin:3px}
+#debtBook .row{background:#f8fafc;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0}
+#debtAlert{background:#dc2626;color:#fff;padding:12px;border-radius:12px;font-weight:bold;display:none;margin:8px 0}
+</style>
+<div id="debtBook">
+<div id="debtAlert"></div>
+<input id="dName" placeholder="Name">
+<input id="dPhone" placeholder="Phone number e.g. 0712345678">
+<input id="dAmount" type="number" placeholder="Amount KSh">
+<select id="dType"><option>Debtor</option><option>Creditor</option></select>
+<select id="dPart"><option>Refilling Gas</option><option>Service</option><option>Buying Gas</option><option>Repairs</option></select>
+<input id="dDays" type="number" placeholder="Alert after how many days? e.g. 7">
+<button onclick="addDebt()">Add Debt</button>
+<div id="debtList"></div>
+</div>
+<script>
+let myDebts=JSON.parse(localStorage.getItem('myDebts')||'[]');
+function addDebt(){
+if(!dName.value||!dPhone.value||!dAmount.value)return alert('Fill name, phone and amount');
+let due=new Date();due.setDate(due.getDate()+(+dDays.value||7));
+myDebts.push({name:dName.value,phone:dPhone.value,amount:+dAmount.value,type:dType.value,part:dPart.value,due:due.toISOString().slice(0,10)});
+localStorage.setItem('myDebts',JSON.stringify(myDebts));drawDebts()}
+function drawDebts(){
+let today=new Date().toISOString().slice(0,10),dueCount=0;
+debtList.innerHTML=myDebts.map((d,i)=>{
+let late=d.due<=today;if(late)dueCount++;
+let phone='254'+d.phone.replace(/\D/g,'').slice(-9);
+let msg=encodeURIComponent('Hello '+d.name+', reminder from Gas Point Shop. Balance KSh '+d.amount+' for '+d.part+'. Please pay today. Thank you.');
+return '<div class="row" style="'+(late?'border:2px solid #dc2626':'')+'"><b>'+d.name+'</b> - '+d.phone+'<br>'+
+'KSh '+d.amount.toLocaleString()+' - '+d.type+' - '+d.part+'<br>'+
+'Alert date: <b style="color:'+(late?'#dc2626':'#059669')+'">'+d.due+(late?' - DUE NOW':'')+'</b><br>'+
+'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button style="background:#25D366">WhatsApp Reminder</button></a>'+
+'<button onclick="payDebt('+i+')" style="background:#2563eb">Paid / Clear</button></div>'}).join('');
+debtAlert.style.display=dueCount?'block':'none';
+debtAlert.innerText=dueCount?dueCount+' debt(s) due for payment today':'';
+}
+function payDebt(i){if(confirm('Clear this debt?')){myDebts.splice(i,1);localStorage.setItem('myDebts',JSON.stringify(myDebts));drawDebts()}}
+setInterval(()=>{
+let h=[...document.querySelectorAll('h1,h2')].find(e=>e.innerText.trim()=='Debts'&&e.offsetParent);
+if(h&&!h.parentElement.contains(debtBook))h.parentElement.appendChild(debtBook);
+drawDebts()},2000);
+</script>
+<script>
+setInterval(()=>{
+let admin=[...document.querySelectorAll('h1,h2,h3,button')].some(e=>
+e.offsetParent&&['Admin Dashboard','Add Product','Add Item','Manage Products','Stock Report','Logout']
+.includes(e.innerText.trim()));
+['cats','refill'].forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.style.display=admin?'none':'block'});
+},500);
+</script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('h1,h2,h3').forEach(h=>{
+if(h.innerText.trim()=='Debts'){
+let box=h.parentElement;
+if(box.querySelector('input[placeholder="Amount"]'))box.style.display='none'}
+})},500);
+ 
+</script>
+<script>
+for(let i=1;i<10000;i++)clearInterval(i);
+setInterval(()=>{
+let heads=[...document.querySelectorAll('h1,h2,h3')].filter(e=>e.offsetParent).map(e=>e.innerText.trim());
+let login=heads.includes('Admin Login');
+let admin=heads.some(t=>['Admin Dashboard','Debts','Orders','Stock'].includes(t));
+let shop=!login&&!admin;
+['cats','refill'].forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.style.display=shop?'block':'none'});
+let wa=document.getElementById('waFloat');
+if(wa)wa.style.display=shop?'flex':'none';
+let db=document.getElementById('debtBook');
+if(db)db.style.display=heads.includes('Debts')?'block':'none';
+},400);
+</script>
+<script>
+for(let i=1;i<10000;i++)clearInterval(i);
+setInterval(()=>{
+let shop=[...document.querySelectorAll('button')].some(b=>b.offsetParent&&b.innerText.includes('Add to Cart'));
+['cats','refill'].forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.style.display=shop?'block':'none'});
+let wa=document.getElementById('waFloat');
+if(wa)wa.style.display=shop?'flex':'none';
+let heads=[...document.querySelectorAll('h1,h2,h3')].filter(e=>e.offsetParent).map(e=>e.innerText.trim());
+let db=document.getElementById('debtBook');
+if(db)db.style.display=heads.includes('Debts')?'block':'none';
+},400);
+</script>
+<script>
+document.addEventListener('click',e=>{
+if(e.target.innerText!='Order Refill')return;
+let card=e.target.closest('.card');
+let name=card.querySelector('h3').innerText;
+let price=card.querySelector('.price').innerText;
+let wa=document.getElementById('waFloat');
+let number=wa?wa.href.replace(/\D/g,''):'';
+if(number.length>9){
+let msg=encodeURIComponent('Hello Gas Point Shop, I want to order: '+name+' - '+price+'. Please deliver.');
+window.open('https://wa.me/'+number+'?text='+msg,'_blank');
+}else{
+alert('Order: '+name+' - '+price);
+}
+});
+</script>
+<script>
+setInterval(()=>{
+let shop=[...document.querySelectorAll('button')].some(b=>b.offsetParent&&b.innerText.includes('Add to Cart'));
+let input=document.getElementById('shopUrlInput');
+if(input)input.parentElement.style.display=shop?'none':'block';
+document.querySelectorAll('button').forEach(b=>{
+if(b.innerText.trim()=='Print QR')b.style.display=shop?'none':'inline-block'});
+},400);
+</script>
+<div id="toast" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;z-index:99999;display:none;box-shadow:0 6px 16px rgba(0,0,0,.35)"></div>
+<script>
+window.alert=function(msg){
+toast.innerText=msg;toast.style.display='block';
+setTimeout(()=>toast.style.display='none',3000)};
+window.confirm=function(){return true};
+</script>
+<script>
+setInterval(()=>{
+let staff=[...document.querySelectorAll('h1,h2,h3,button')].some(e=>
+e.offsetParent&&['Admin Dashboard','Team Panel','Add Product','Logout','Debts','Orders']
+.includes(e.innerText.trim()));
+document.querySelectorAll('button').forEach(b=>{
+if(['PDF Receipt','Receipt to Buyer','Bluetooth Print'].includes(b.innerText.trim()))
+b.style.display=staff?'':'none'});
+document.querySelectorAll('div,section,pre').forEach(e=>{
+if(e.innerText&&e.innerText.includes('GAS POINT SHOP RECEIPT')&&e.innerText.length<600)
+e.style.display=staff?'':'none'});
+},400);
+</script>
+<div id="adminOrders" style="display:none"></div>
+<script>
+let shopOrders=JSON.parse(localStorage.getItem('shopOrders')||'[]');
+function saveOrders(){localStorage.setItem('shopOrders',JSON.stringify(shopOrders))}
+function field(word){
+let i=[...document.querySelectorAll('input')].find(x=>x.offsetParent&&x.placeholder.toLowerCase().includes(word));
+return i?i.value.trim():''}
+document.addEventListener('click',e=>{
+if(e.target.innerText&&e.target.innerText.includes('Order on WhatsApp')){
+let order={id:'GPS-'+Date.now().toString().slice(-6),name:field('name'),phone:field('phone'),
+location:field('location'),status:'Pending',date:new Date().toLocaleString()};
+shopOrders.unshift(order);saveOrders();
+alert('Order received. Your Order Number is '+order.id+'. Status: Pending');
+drawAdminOrders()}
+if(e.target.innerText.trim()=='Track'){
+let q=field('order number');
+let o=shopOrders.find(x=>x.id.toLowerCase()==q.toLowerCase()||x.phone==q);
+alert(o?'Order '+o.id+' - '+o.name+' - Status: '+o.status:'Order not found. Check the number and try again.')}
+});
+function drawAdminOrders(){
+adminOrders.innerHTML='<h3>Customer Orders</h3>'+(shopOrders.length?shopOrders.map((o,i)=>
+'<div style="background:#f8fafc;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0">'+
+'<b>'+o.id+'</b> - '+o.name+' - '+o.phone+'<br>'+o.location+'<br>'+o.date+'<br>'+
+'<select onchange="setOrderStatus('+i+',this.value)" style="padding:9px;border-radius:9px;margin-top:6px">'+
+['Pending','Confirmed','Delivered'].map(s=>'<option '+(o.status==s?'selected':'')+'>'+s+'</option>').join('')+
+'</select></div>').join(''):'<p>No orders yet.</p>')}
+function setOrderStatus(i,status){shopOrders[i].status=status;saveOrders();alert('Order '+shopOrders[i].id+' marked '+status)}
+setInterval(()=>{
+let h=[...document.querySelectorAll('h1,h2,h3')].find(e=>e.offsetParent&&e.innerText.trim()=='Orders');
+if(h){if(!h.parentElement.contains(adminOrders))h.parentElement.appendChild(adminOrders);
+adminOrders.style.display='block';drawAdminOrders()}
+else adminOrders.style.display='none';
+},1500);
+drawAdminOrders();
+</script>
+<script>
+document.addEventListener('click',e=>{
+if(e.target.innerText!='Order Refill')return;
+e.stopImmediatePropagation();e.preventDefault();
+let name=e.target.closest('.card').querySelector('h3').innerText;
+let brand=name.split(' ')[0].toLowerCase().replace('-','');
+let size=name.includes('13kg')?'13kg':'6kg';
+let btn=[...document.querySelectorAll('button')].find(b=>{
+if(!b.innerText.includes('Add to Cart'))return false;
+let el=b;
+for(let i=0;i<6&&el;i++){
+let t=el.innerText.toLowerCase().replace(/[\s-]/g,'');
+if(t.includes(brand)&&t.includes(size))return true;
+el=el.parentElement}
+return false});
+if(btn){btn.click();alert(name+' added to cart')}
+else alert(name+' not found in products below.');
+},true);
+</script>
+</body>
+</html>
