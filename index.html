@@ -2,227 +2,419 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GAS POINT SHOP</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{margin:0;background:#fff;color:#111;padding-bottom:90px}
-header{background:#064e3b;color:#fff;padding:16px;position:sticky;top:0;z-index:10}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{display:flex;gap:12px;align-items:center}.logo img{width:52px;height:52px;border-radius:8px;background:#fff;object-fit:cover}
-h1{margin:0;font-size:22px;letter-spacing:.5px}small{color:#d1fae5}
-.btn{width:150px;height:44px;padding:0 10px;border-radius:8px;border:1px solid #064e3b;background:#fff;color:#064e3b;font-weight:700;font-size:14px;cursor:pointer}
-.btn:hover{background:#ecfdf5}.btn-primary{background:#064e3b;color:#fff}.btn-primary:hover{background:#065f46;color:#fff}
-.btn-danger{background:#fff;color:#b91c1c;border-color:#b91c1c}.btn-small{width:110px;height:38px;font-size:13px}
-select.btn{appearance:none;text-align:center}
-.pill{background:#fff;color:#064e3b;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #a7f3d0}
-.card{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#16a34a;color:#111;padding-bottom:30px}
+header{background:#064e3b;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}.logo{display:flex;gap:10px;align-items:center;flex:none}
+.logo img{width:48px;height:48px;border-radius:8px;background:#fff;object-fit:cover}h1{margin:0;font-size:20px;white-space:nowrap}small{color:#d1fae5;white-space:nowrap}
+.nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-left:auto}
+.btn{width:132px;height:42px;flex:none;padding:0 8px;border-radius:8px;border:1px solid #064e3b;background:#fff;color:#064e3b;font-weight:700;font-size:13px;cursor:pointer;text-align:center}
+.btn-primary{background:#064e3b;color:#fff}.btn-danger{color:#b91c1c;border-color:#b91c1c}.btn-small{width:104px;height:36px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .prod{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:14px;height:340px;display:flex;flex-direction:column;text-align:center}
-.prod img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#f3f4f6}
-.prod h3{margin:10px 0 6px;font-size:16px;min-height:38px}.price{font-size:20px;font-weight:800;color:#064e3b;margin-top:auto}
-.old{text-decoration:line-through;color:#6b7280;font-size:14px}.badge{background:#064e3b;color:#fff;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:700}
-.prod .btn{width:100%;margin-top:10px}
-input,select,textarea{width:100%;height:44px;padding:10px;border-radius:8px;border:1px solid #9ca3af;margin:6px 0;background:#fff;font-size:14px}
-textarea{height:80px}label{font-size:13px;font-weight:700;color:#374151}
-.hidden{display:none!important}.flex{display:flex;gap:10px;flex-wrap:wrap}.flex>*{flex:1;min-width:160px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar .btn{flex:1;min-width:130px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left}th{background:#064e3b;color:#fff}
-.stat{border:1px solid #d1d5db;border-radius:12px;padding:16px;height:110px;background:#fff}.stat b{font-size:22px;color:#064e3b;display:block;margin-top:8px}
-.branch-card{border:1px solid #d1d5db;border-radius:12px;padding:16px;height:260px;display:flex;flex-direction:column;background:#fff}
-.branch-card .btn{width:100%;margin-top:6px}
-.wa{position:fixed;right:16px;bottom:86px;width:58px;height:58px;border-radius:50%;background:#064e3b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}
-.cartbar{position:fixed;left:14px;right:14px;bottom:14px;background:#064e3b;color:#fff;padding:16px;border-radius:10px;display:flex;justify-content:space-between;cursor:pointer;font-weight:700}
-@media print{header,.wa,.cartbar{display:none!important}}
+.prod img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#f3f4f6}.prod h3{min-height:38px;margin:10px 0 6px}
+.price{font-size:20px;font-weight:800;color:#064e3b;margin-top:auto}.old{text-decoration:line-through;color:#6b7280;font-size:14px}
+.badge{background:#064e3b;color:#fff;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:700}.prod .btn{width:100%;margin-top:10px}
+.status{display:inline-block;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#fff;background:#6b7280}
+.status-Pending{background:#b45309}.status-Out{background:#1d4ed8}.status-Delivered{background:#064e3b}.status-Cancelled{background:#b91c1c}
+input,select,textarea{width:100%;height:44px;padding:10px;border-radius:8px;border:1px solid #9ca3af;margin:6px 0;background:#fff}
+textarea{height:78px}label{font-size:13px;font-weight:700}.hidden{display:none!important}
+.flex{display:flex;gap:10px;flex-wrap:wrap}.flex>*{flex:1;min-width:160px}
+.toolbar{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto}.toolbar .btn{flex:1;min-width:118px}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left}th{background:#064e3b;color:#fff}
+.stat{border:1px solid #d1d5db;border-radius:12px;padding:16px;height:110px}.stat b{font-size:22px;color:#064e3b;display:block;margin-top:8px}
+.branch-card{border:1px solid #d1d5db;border-radius:12px;padding:16px;height:270px;display:flex;flex-direction:column}.branch-card .btn{width:100%;margin-top:6px}
+.order-card{border:1px solid #d1d5db;border-radius:12px;padding:14px;margin:10px 0}
+.callbtn{position:fixed;right:18px;bottom:86px;width:60px;height:60px;border-radius:50%;background:#064e3b;color:#fff;border:3px solid #fff;font-size:28px;cursor:pointer;z-index:99}
+.wabtn{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#fff;color:#064e3b;border:3px solid #064e3b;font-size:28px;cursor:pointer;z-index:99}
+@media print{header,.callbtn,.wabtn{display:none!important}body{background:#fff}}
 </style></head><body>
 
 <header><div class="top">
-<div class="logo"><img id="logoImg" src="https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400"><div><h1 id="shopName">GAS POINT SHOP</h1><small data-en="Free Delivery • Installation • All Gas Types" data-sw="Usafirishaji Bure • Ufungaji • Aina Zote za Gesi">Free Delivery • Installation • All Gas Types</small></div></div>
-<div class="toolbar">
-<select id="branchSel" class="btn" onchange="setBranch()"></select>
+<div class="logo"><img id="logoImg" src="https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400">
+<div><h1>GAS POINT SHOP</h1><small data-en="Free Delivery • Installation • All Gas Types" data-sw="Usafirishaji Bure • Ufungaji • Aina Zote za Gesi">Free Delivery • Installation • All Gas Types</small></div></div>
+<nav class="nav">
+<select id="deliverySel" class="btn" onchange="deliveryPoint=this.value;cartDelivery.value=this.value"></select>
 <select id="langSel" class="btn" onchange="setLang(this.value)"><option value="en">English</option><option value="sw">Kiswahili</option></select>
 <button class="btn" onclick="show('shop')" data-en="Shop" data-sw="Duka">Shop</button>
 <button class="btn" onclick="show('cart')">Cart (<span id="cartCount">0</span>)</button>
-<button class="btn" onclick="showLogin('admin')" data-en="Admin Login" data-sw="Admin Ingia">Admin Login</button>
-<button class="btn" onclick="showLogin('team')" data-en="Team Login" data-sw="Timu Ingia">Team Login</button>
-</div></div>
-<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill">STK: <span id="stkState">OFF</span></span><span class="pill">eTIMs: <span id="etimsState">OFF</span></span><span class="pill" id="branchLabel">Branch: Meru Town</span></div>
-</header>
+<button class="btn" onclick="showLogin('admin')">Admin Login</button>
+<button class="btn" onclick="showLogin('team')">Team Login</button>
+</nav></div></header>
 
 <div id="shopPage">
 <div class="card"><h2 data-en="Gas Cylinders" data-sw="Mitungi ya Gesi">Gas Cylinders</h2><div class="grid" id="gasGrid"></div></div>
-<div class="card"><h2 data-en="Accessories" data-sw="Vifaa">Accessories</h2><div class="grid" id="accGrid"></div></div>
+<div class="card"><h2>Accessories</h2><div class="grid" id="accGrid"></div></div>
 <div class="card"><h2 data-en="Services" data-sw="Huduma">Services</h2><div class="grid" id="servGrid"></div></div>
-<div class="card"><h2 data-en="Customer Reviews" data-sw="Maoni ya Wateja">Customer Reviews</h2><div id="reviewsList"></div><input id="revName" placeholder="Name / Jina"><textarea id="revText" placeholder="Review / Maoni"></textarea><button class="btn btn-primary" onclick="addReview()">Post</button></div>
-<div class="card"><h2 data-en="Check Debt" data-sw="Angalia Deni">Check Debt</h2><input id="trackPhone" placeholder="Name / Jina"><button class="btn btn-primary" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
+<div class="card" style="text-align:center"><h2 data-en="Scan to Order" data-sw="Scan Ku-order">Scan to Order</h2>
+<img id="qrImg" width="200" height="200" alt="QR Code"><p id="qrText"></p>
+<button class="btn" onclick="window.print()">Print QR</button></div>
+<div class="card"><h2 data-en="Track My Order" data-sw="Fuatilia Order Yangu">Track My Order</h2>
+<input id="trackOrder" placeholder="Order No. / Phone"><button class="btn btn-primary" onclick="trackMyOrder()">Track</button><div id="trackOut"></div></div>
+<div class="card"><h2 data-en="My Loyalty Points" data-sw="Points Zangu">My Loyalty Points</h2>
+<input id="loyalPhone" placeholder="Phone / Simu"><button class="btn btn-primary" onclick="checkLoyalty()">Check Points</button><p id="loyalOut"></p></div>
+<div class="card"><h2>Reviews</h2><div id="reviewsList"></div><input id="revName" placeholder="Name"><textarea id="revText" placeholder="Review"></textarea>
+<button class="btn btn-primary" onclick="addReview()">Post Review</button></div>
+<div class="card"><h2 data-en="Check Debt" data-sw="Angalia Deni">Check Debt</h2><input id="trackPhone" placeholder="Name">
+<button class="btn btn-primary" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
 </div>
 
-<div id="cartPage" class="hidden"><div class="card"><h2>Cart</h2><div id="cartList"></div><h3>Total: Ksh <span id="cartTotal">0</span></h3>
-<select id="payMethod"><option>M-Pesa STK Push</option><option>M-Pesa Till</option><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Debt / Deni</option></select>
-<input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone"><input id="custLoc" placeholder="Delivery Location">
-<button class="btn btn-primary" onclick="checkout()">Order via WhatsApp</button> <button class="btn" onclick="printReceipt()">Receipt</button><div id="receiptArea"></div></div></div>
+<div id="cartPage" class="hidden"><div class="card"><h2>Cart</h2><div id="cartList"></div>
+<label>Sale Type / Aina ya Mauzo</label>
+<select id="saleType" onchange="updateCart()"><option value="Exchange">Exchange - Badilisha Empty na Full</option>
+<option value="Refill">Refill - Jaza Mtungi Wangu</option><option value="New">New Cylinder + Deposit - Mtungi Mpya</option></select>
+<label>Deposit (New Cylinder Only)</label><input id="depositAmt" type="number" value="2500" oninput="updateCart()">
+<h3>Total: Ksh <span id="cartTotal">0</span></h3>
+<label>Delivery Point</label><select id="cartDelivery"></select>
+<label>Payment Method</label><select id="payMethod"></select>
+<h3>Split Payment</h3><div class="flex"><div><label>Cash Paid</label><input id="cashPaid" type="number" value="0"></div>
+<div><label>M-Pesa Paid</label><input id="mpesaPaid" type="number" value="0"></div></div>
+<input id="mpesaCode" placeholder="M-Pesa Code e.g. QK12ABC345">
+<input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone">
+<input id="custLoc" placeholder="Exact Location">
+<div class="toolbar"><button class="btn btn-primary" onclick="checkout()">Order on WhatsApp</button>
+<button class="btn" onclick="pdfReceipt()">PDF Receipt</button><button class="btn" onclick="whatsappReceipt()">Receipt to Buyer</button>
+<button class="btn" onclick="bluetoothPrint()">Bluetooth Print</button></div><div id="receiptArea"></div></div></div>
 
-<div id="loginPage" class="hidden"><div class="card"><h2 id="loginTitle">Login</h2><input id="lgUser" placeholder="Username"><input id="lgPass" type="password" placeholder="Password"><button class="btn" onclick="lgPass.type=lgPass.type=='password'?'text':'password'">Show / Hide</button> <button class="btn btn-primary" onclick="doLogin()">Login</button><p id="loginMsg"></p></div></div>
+<div id="loginPage" class="hidden"><div class="card"><h2 id="loginTitle">Login</h2>
+<input id="lgUser" placeholder="Username"><input id="lgPass" type="password" placeholder="Password">
+<label><input type="checkbox" id="rememberMe" style="width:auto;height:auto"> Remember Me</label><br><br>
+<div class="toolbar"><button class="btn" onclick="lgPass.type=lgPass.type=='password'?'text':'password'">Show / Hide</button>
+<button class="btn btn-primary" onclick="doLogin()">Login</button><button class="btn" onclick="forgotPassword()">Forgot Password?</button></div><p id="loginMsg"></p></div></div>
+
+<div id="riderPage" class="hidden"><div class="card"><h2>🏍️ <span id="riderName"></span> - My Deliveries</h2>
+<div class="flex"><div class="stat">Pending<b id="rPending"></b></div><div class="stat">Out<b id="rOut"></b></div><div class="stat">Delivered<b id="rDelivered"></b></div></div>
+<div id="riderOrders"></div><br><button class="btn btn-danger" onclick="logout()">Logout</button></div></div>
 
 <div id="adminPage" class="hidden">
 <div class="card toolbar">
 <button class="btn" onclick="aTab('Dash')">Dashboard</button><button class="btn" onclick="aTab('Branches')">Branches</button>
 <button class="btn" onclick="aTab('Products')">Products</button><button class="btn" onclick="aTab('Orders')">Orders</button>
-<button class="btn" onclick="aTab('Debts')">Debts</button><button class="btn" onclick="aTab('Reports')">Reports</button>
-<button class="btn" onclick="aTab('Audit')">Audit</button><button class="btn" onclick="aTab('Settings')">Settings</button>
-<button class="btn btn-danger" onclick="logout()">Logout</button></div>
+<button class="btn" onclick="aTab('Customers')">Customers</button><button class="btn" onclick="aTab('Suppliers')">Suppliers</button>
+<button class="btn" onclick="aTab('Shift')">Shift</button><button class="btn" onclick="aTab('Debts')">Debts</button>
+<button class="btn" onclick="aTab('Reports')">Reports</button><button class="btn" onclick="aTab('Audit')">Audit</button>
+<button class="btn" onclick="aTab('Settings')">Settings</button><button class="btn btn-danger" onclick="logout()">Logout</button></div>
 
-<div id="aDash" class="card"><h2>Dashboard - All Branches</h2><div class="flex">
-<div class="stat">Sales<b id="dToday">Ksh 0</b></div><div class="stat">Orders<b id="dOrders">0</b></div>
-<div class="stat">Debts<b id="dDebts">Ksh 0</b></div><div class="stat">Expenses<b id="dExp">Ksh 0</b></div><div class="stat">Profit<b id="dProfit">Ksh 0</b></div></div>
-<h3>Follow-up Message</h3><textarea id="followMsg"></textarea><button class="btn btn-primary" onclick="DB.follow=followMsg.value;save();alert('Saved')">Save</button></div>
+<div id="aDash" class="card"><h2>Dashboard</h2><div class="flex">
+<div class="stat">Sales<b id="dToday"></b></div><div class="stat">Orders<b id="dOrders"></b></div>
+<div class="stat">Pending<b id="dPending"></b></div><div class="stat">Full Cylinders<b id="dFull"></b></div>
+<div class="stat">Empty Cylinders<b id="dEmpty"></b></div><div class="stat">Profit<b id="dProfit"></b></div></div>
+<div id="lowStock"></div><textarea id="followMsg"></textarea>
+<button class="btn btn-primary" onclick="DB.follow=followMsg.value;save();alert('Saved')">Save</button></div>
 
-<div id="aBranches" class="card hidden"><h2>Branches</h2>
-<div id="branchForm">
+<div id="aBranches" class="card hidden"><h2>Branches (Admin Only)</h2><p>Main: <b>Meru Town</b>. New branches link to Meru automatically.</p>
 <input type="hidden" id="bId">
-<div class="flex"><div><label>Branch Name *</label><input id="bName" placeholder="e.g. Nkubu Branch"></div>
-<div><label>Location / Town</label><input id="bLoc" placeholder="e.g. Nkubu Town, near Market"></div></div>
-<div class="flex"><div><label>Branch Phone</label><input id="bPhone" placeholder="07..."></div>
-<div><label>Manager Name</label><input id="bManager" placeholder="Manager"></div></div>
-<div class="flex"><div><label>M-Pesa Till</label><input id="bTill" placeholder="Till Number"></div>
-<div><label>Opening Hours</label><input id="bHours" placeholder="7:00 AM - 9:00 PM"></div></div>
-<label>Branch Address / Notes</label><textarea id="bNotes" placeholder="Full address, landmark..."></textarea>
-<h3>Staff in this Branch</h3>
-<div class="flex"><input id="sName" placeholder="Staff Name"><input id="sRole" placeholder="Role e.g. Cashier / Rider"></div>
-<div class="flex"><input id="sPhone" placeholder="Staff Phone"><input id="sUser" placeholder="Login Username"><input id="sPass" placeholder="Login Password"></div>
-<button class="btn" onclick="addStaffToForm()">+ Add Staff</button>
-<div id="staffFormList"></div><br>
-<button class="btn btn-primary" onclick="saveBranch()">Save Branch</button>
-<button class="btn" onclick="clearBranchForm()">Clear / New</button>
-</div><hr><div class="grid" id="branchGrid"></div></div>
+<div class="flex"><div><label>Branch Name *</label><input id="bName"></div><div><label>Location</label><input id="bLoc"></div></div>
+<div class="flex"><div><label>Phone</label><input id="bPhone"></div><div><label>Manager</label><input id="bManager"></div></div>
+<div class="flex"><div><label>Till</label><input id="bTill"></div><div><label>Hours</label><input id="bHours"></div></div>
+<textarea id="bNotes" placeholder="Notes"></textarea><h3>Staff</h3>
+<div class="flex"><input id="sName" placeholder="Name"><input id="sRole" placeholder="Role: Cashier / Rider"></div>
+<div class="flex"><input id="sPhone" placeholder="Phone"><input id="sUser" placeholder="Username"><input id="sPass" placeholder="Password"></div>
+<button class="btn" onclick="addStaffToForm()">+ Add Staff</button><div id="staffFormList"></div><br>
+<button class="btn btn-primary" onclick="saveBranch()">Save Branch</button> <button class="btn" onclick="clearBranchForm()">New / Clear</button>
+<hr><div class="grid" id="branchGrid"></div></div>
 
-<div id="aBranchDetail" class="card hidden">
-<button class="btn" onclick="aTab('Branches')">← Back to Branches</button>
+<div id="aBranchDetail" class="card hidden"><button class="btn" onclick="aTab('Branches')">← Branches</button>
 <h2 id="bdTitle"></h2><p id="bdInfo"></p>
-<div class="flex"><div class="stat">Branch Sales<b id="bdSales">Ksh 0</b></div><div class="stat">Branch Expenses<b id="bdExp">Ksh 0</b></div><div class="stat">Branch Profit<b id="bdProfit">Ksh 0</b></div><div class="stat">Stock Value<b id="bdStockVal">Ksh 0</b></div></div>
+<div class="flex"><div class="stat">Sales<b id="bdSales"></b></div><div class="stat">Expenses<b id="bdExp"></b></div><div class="stat">Profit<b id="bdProfit"></b></div><div class="stat">Stock Value<b id="bdStockVal"></b></div></div>
 <h3>Staff</h3><div id="bdStaff"></div>
-<h3>Stock in this Branch</h3>
-<div class="flex"><select id="stockProduct"></select><input id="stockQty" type="number" placeholder="Quantity"></div>
-<button class="btn btn-primary" onclick="addStock()">Add / Update Stock</button>
-<div id="bdStock"></div>
-<h3>Expenses in this Branch</h3>
-<div class="flex"><input id="bExpName" placeholder="Expense e.g. Fuel, Rent"><input id="bExpAmt" type="number" placeholder="Amount"></div>
-<button class="btn btn-primary" onclick="addBranchExpense()">Add Expense</button>
-<div id="bdExpenses"></div>
-<h3>Orders in this Branch</h3><div id="bdOrders"></div>
-</div>
+<div class="flex"><input id="nsName" placeholder="Name"><input id="nsRole" placeholder="Role"><input id="nsPhone" placeholder="Phone"></div>
+<div class="flex"><input id="nsUser" placeholder="Username"><input id="nsPass" placeholder="Password"></div>
+<button class="btn btn-primary" onclick="addStaffToBranch()">Add Staff</button>
+<h3>Stock - Full / Empty</h3><div class="flex"><select id="stockProduct"></select><input id="stockFull" type="number" placeholder="Full Qty"><input id="stockEmpty" type="number" placeholder="Empty Qty"></div>
+<button class="btn btn-primary" onclick="addStock()">Save Stock</button><div id="bdStock"></div>
+<h3>Expenses</h3><div class="flex"><input id="bExpName" placeholder="Fuel / Rent"><input id="bExpAmt" type="number" placeholder="Amount"></div>
+<button class="btn btn-primary" onclick="addBranchExpense()">Add Expense</button><div id="bdExpenses"></div>
+<h3>Orders</h3><div id="bdOrders"></div></div>
 
-<div id="aProducts" class="card hidden"><h2>Products / Services</h2>
-<input id="pName" placeholder="Name"><div class="flex"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"></div>
+<div id="aProducts" class="card hidden"><h2>Products</h2><input id="pName" placeholder="Name">
+<div class="flex"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"></div>
 <input id="pImg" placeholder="Photo URL"><div class="flex"><select id="pCat"><option>Cylinder</option><option>Accessory</option><option>Service</option></select><input id="pDisc" type="number" placeholder="Discount %"></div>
 <button class="btn btn-primary" onclick="addProduct()">Add Product</button><div id="prodManage"></div></div>
 
-<div id="aOrders" class="card hidden"><h2>Orders</h2><div id="ordersList"></div></div>
-<div id="aDebts" class="card hidden"><h2>Debts & Creditors</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Amount"><select id="debtType"><option>Debtor</option><option>Creditor</option></select><button class="btn btn-primary" onclick="addDebt()">Add</button><div id="debtList"></div></div>
-<div id="aReports" class="card hidden"><h2>Reports</h2><button class="btn btn-primary" onclick="report()">Generate Report</button><div id="reportOut"></div></div>
+<div id="aOrders" class="card hidden"><h2>Orders</h2>
+<select id="orderFilter" onchange="renderAll()"><option value="">All Status</option><option>Pending</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select>
+<div id="ordersList"></div></div>
+
+<div id="aCustomers" class="card hidden"><h2>Customers, History & Reminders</h2>
+<label>Gas usually lasts (days)</label><input id="gasDays" type="number" value="21">
+<div id="customerList"></div></div>
+
+<div id="aSuppliers" class="card hidden"><h2>Suppliers & Purchases</h2>
+<div class="flex"><input id="supName" placeholder="Supplier Name"><input id="supPhone" placeholder="Supplier Phone"></div>
+<button class="btn btn-primary" onclick="addSupplier()">Add Supplier</button><div id="supplierList"></div><hr>
+<h3>Purchase Full Cylinders / Return Empties</h3>
+<select id="purSupplier"></select><select id="purProduct"></select>
+<div class="flex"><input id="purQty" type="number" placeholder="Full Qty Bought"><input id="purCost" type="number" placeholder="Cost Each"></div>
+<div class="flex"><input id="purEmpty" type="number" placeholder="Empties Returned"><input id="purPaid" type="number" placeholder="Amount Paid"></div>
+<button class="btn btn-primary" onclick="addPurchase()">Save Purchase</button><div id="purchaseList"></div></div>
+
+<div id="aShift" class="card hidden"><h2>Shift & Cash-Up</h2>
+<div class="flex"><input id="shiftUser" placeholder="Cashier / Rider Name"><input id="shiftFloat" type="number" placeholder="Opening Float"></div>
+<button class="btn btn-primary" onclick="openShift()">Open Shift</button><div id="shiftInfo"></div>
+<h3>Close Shift</h3><div class="flex"><input id="closeCash" type="number" placeholder="Cash Counted"><input id="closeMpesa" type="number" placeholder="M-Pesa Counted"></div>
+<button class="btn btn-primary" onclick="closeShift()">Close & Cash-Up</button><div id="shiftList"></div></div>
+
+<div id="aDebts" class="card hidden"><h2>Debts</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Amount">
+<select id="debtType"><option>Debtor</option><option>Creditor</option></select><button class="btn btn-primary" onclick="addDebt()">Add</button><div id="debtList"></div></div>
+<div id="aReports" class="card hidden"><h2>Reports</h2><button class="btn btn-primary" onclick="report()">Generate</button><div id="reportOut"></div></div>
 <div id="aAudit" class="card hidden"><h2>Audit Logs</h2><div id="auditList"></div></div>
 
-<div id="aSettings" class="card hidden"><h2>Settings</h2>
-<h3>Upload Product Photo</h3><select id="photoProduct"></select><input type="file" id="photoUpload" accept="image/*"><button class="btn btn-primary" onclick="uploadPhoto()">Upload</button><div id="photoList"></div>
-<h3>Shop</h3><label>WhatsApp Number</label><input id="waNum"><label>Shop Name</label><input id="shopNameInput"><label>Logo URL</label><input id="logoUrl"><button class="btn btn-primary" onclick="saveShop()">Save Shop</button>
-<h3>Change Admin Password</h3><input id="oldPass" type="password" placeholder="Old Password"><input id="newPass" type="password" placeholder="New Password"><button class="btn" onclick="changeAdminPass()">Change</button><br><br>
+<div id="aSettings" class="card hidden"><h2>Admin Settings</h2>
+<h3>Payments</h3>
 <label><input type="checkbox" id="stkToggle" style="width:auto;height:auto" onchange="DB.stk=this.checked;save();renderAll()"> Enable STK Push</label><br>
 <label><input type="checkbox" id="etimsToggle" style="width:auto;height:auto" onchange="DB.etims=this.checked;save();renderAll()"> Enable eTIMs</label>
-</div>
-</div>
+<h3>Admin PIN (Delete / Discount)</h3><input id="adminPinInput" placeholder="Admin PIN">
+<button class="btn" onclick="DB.adminPin=adminPinInput.value;save();alert('PIN saved')">Save PIN</button>
+<h3>Delivery Points</h3><div class="flex"><input id="dpName" placeholder="Name"><input id="dpFee" type="number" placeholder="Fee"></div>
+<button class="btn btn-primary" onclick="addDeliveryPoint()">Add Delivery Point</button><div id="dpList"></div>
+<h3>Call / WhatsApp / QR Link</h3><label>Call Number</label><input id="callNum"><label>WhatsApp Number</label><input id="waNum">
+<label>Shop Link for QR</label><input id="shopLink"><label>Logo URL</label><input id="logoUrl">
+<button class="btn btn-primary" onclick="saveShop()">Save Contact</button>
+<h3>Password Recovery</h3><input id="recPhone" placeholder="Recovery Phone"><input id="recCode" placeholder="Recovery Code">
+<button class="btn" onclick="DB.recoveryPhone=recPhone.value;DB.recoveryCode=recCode.value;save();alert('Saved')">Save Recovery</button>
+<h3>Change Admin Password</h3><input id="oldPass" type="password" placeholder="Old"><input id="newPass" type="password" placeholder="New">
+<button class="btn" onclick="changeAdminPass()">Change</button>
+<h3>Backup / Restore</h3>
+<button class="btn btn-primary" onclick="downloadBackup()">Download Backup</button>
+<input type="file" id="backupFile" accept=".json"><button class="btn" onclick="restoreBackup()">Restore Backup</button>
+<h3>Product Photo</h3><select id="photoProduct"></select><input type="file" id="photoUpload" accept="image/*">
+<button class="btn btn-primary" onclick="uploadPhoto()">Upload Photo</button><div id="photoList"></div>
+</div></div>
 
-<div class="wa" onclick="openWA()">💬</div>
-<div class="cartbar" onclick="show('cart')"><span id="cartBarText">Cart: 0 items - Ksh 0</span><span>View →</span></div>
+<button class="callbtn" onclick="location.href='tel:'+DB.call">📞</button>
+<button class="wabtn" onclick="openWA()">💬</button>
 
 <script>
 const FALLBACK='https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400';
-let DB=JSON.parse(localStorage.getItem('gasDB2')||'null');
-if(!DB){DB={
-products:[
+let DB=JSON.parse(localStorage.getItem('gasDB5')||'null');
+if(!DB){DB={products:[
 {id:1,cat:'Cylinder',name:'Pro Gas 6kg',buy:950,sell:1350,img:FALLBACK,disc:0},{id:2,cat:'Cylinder',name:'Pro Gas 13kg',buy:2400,sell:3200,img:FALLBACK,disc:10},
 {id:3,cat:'Cylinder',name:'Total Gas 6kg',buy:900,sell:1300,img:FALLBACK,disc:0},{id:4,cat:'Cylinder',name:'Total Gas 13kg',buy:2300,sell:3100,img:FALLBACK,disc:0},
 {id:5,cat:'Cylinder',name:'Hashi Gas 6kg',buy:900,sell:1280,img:FALLBACK,disc:0},{id:6,cat:'Cylinder',name:'Sea Gas 13kg',buy:2250,sell:3050,img:FALLBACK,disc:0},
 {id:101,cat:'Accessory',name:'Regulator',buy:400,sell:650,img:FALLBACK,disc:0},{id:102,cat:'Accessory',name:'Gas Pipe 2M',buy:200,sell:350,img:FALLBACK,disc:0},
-{id:103,cat:'Accessory',name:'Burner 2 Plate',buy:1200,sell:1800,img:FALLBACK,disc:10},
 {id:201,cat:'Service',name:'Free Delivery',buy:0,sell:0,img:FALLBACK,disc:0},{id:202,cat:'Service',name:'Free Installation',buy:0,sell:0,img:FALLBACK,disc:0}],
-branches:[
-{id:1,name:'Meru Town',loc:'Meru Town Centre',phone:'0792485344',manager:'Admin',till:'',hours:'7AM - 9PM',notes:'Main branch',staff:[{name:'Team Demo',role:'Cashier',phone:'',user:'team',pass:'1234'}],stock:[{pid:1,qty:20},{pid:2,qty:10}],expenses:[]},
-{id:2,name:'Nkubu',loc:'Nkubu Town',phone:'',manager:'',till:'',hours:'7AM - 9PM',notes:'',staff:[],stock:[],expenses:[]}],
-orders:[],debts:[],audit:[],reviews:[{name:'Mama Njoroge',text:'Delivery was fast.'}],
-stk:false,etims:false,wa:'254792485344',adminPass:'1234',follow:'Thank you for buying from Gas Point Shop. Karibu tena!'};save();}
-let cart=[],branchId=DB.branches[0].id,loginMode='admin',currentBranchId=null,tempStaff=[];
-function save(){localStorage.setItem('gasDB2',JSON.stringify(DB))}
+branches:[{id:1,name:'Meru Town',parentId:null,isMain:true,loc:'Meru Town Centre',phone:'0792485344',manager:'Admin',till:'',hours:'7AM-9PM',notes:'Main Branch',
+staff:[{name:'Team Demo',role:'Cashier',phone:'',user:'team',pass:'1234'},{name:'Rider Demo',role:'Rider',phone:'0792485344',user:'rider',pass:'1234'}],
+stock:[{pid:1,full:20,empty:5},{pid:2,full:10,empty:3},{pid:3,full:15,empty:4},{pid:4,full:8,empty:2}],expenses:[]}],
+deliveryPoints:[{name:'Meru Town',fee:0},{name:'Gakoromone',fee:100},{name:'Nkubu',fee:150},{name:'Maua',fee:200}],
+orders:[],debts:[],audit:[],reviews:[{name:'Mama Njoroge',text:'Delivery was fast.'}],orderSeq:1000,
+suppliers:[{id:1,name:'Main Supplier',phone:'',debt:0}],purchases:[],shifts:[],currentShift:null,mpesaCodes:[],
+stk:false,etims:false,wa:'254792485344',call:'0792485344',shopLink:'',adminPass:'1234',adminPin:'1234',
+recoveryPhone:'0792485344',recoveryCode:'2026',follow:'Thank you / Asante sana'};save();}
+let cart=[],deliveryPoint=DB.deliveryPoints[0].name,loginMode='admin',currentBranchId=1,tempStaff=[],lang='en',currentRider=null,lastOrder=null;
+function save(){localStorage.setItem('gasDB5',JSON.stringify(DB))}
 function log(a){DB.audit.unshift(new Date().toLocaleString()+' - '+a);save()}
-function branchName(id){let b=DB.branches.find(x=>x.id==id);return b?b.name:'-'}
-function show(p){['shopPage','cartPage','loginPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');scrollTo(0,0)}
-function showLogin(m){loginMode=m;loginTitle.innerText=m=='admin'?'Admin Login':'Team Login';show('login')}
-function doLogin(){let u=lgUser.value,p=lgPass.value;
-let staffOk=DB.branches.some(b=>b.staff.some(s=>s.user==u&&s.pass==p));
-let ok=(loginMode=='admin'&&u=='admin'&&p==DB.adminPass)||(loginMode=='team'&&staffOk);
-if(!ok)return loginMsg.innerText='Wrong username / password';
-show('admin');aTab('Dash');log('Login '+u)}
-function logout(){show('shop')}
-function aTab(t){['Dash','Branches','BranchDetail','Products','Orders','Debts','Reports','Audit','Settings'].forEach(x=>document.getElementById('a'+x).classList.add('hidden'));document.getElementById('a'+t).classList.remove('hidden');renderAll()}
-function setLang(l){document.querySelectorAll('[data-en]').forEach(e=>e.innerText=l=='sw'?e.dataset.sw:e.dataset.en)}
-function setBranch(){branchId=+branchSel.value;branchLabel.innerText='Branch: '+branchName(branchId)}
-function renderBranchesSelect(){branchSel.innerHTML=DB.branches.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');branchSel.value=branchId;branchLabel.innerText='Branch: '+branchName(branchId)}
-/* BRANCH CRUD */
-function addStaffToForm(){if(!sName.value)return alert('Enter staff name');tempStaff.push({name:sName.value,role:sRole.value,phone:sPhone.value,user:sUser.value,pass:sPass.value});sName.value=sRole.value=sPhone.value=sUser.value=sPass.value='';renderTempStaff()}
-function renderTempStaff(){staffFormList.innerHTML=tempStaff.map((s,i)=>`<p>${s.name} - ${s.role} - ${s.phone} (${s.user}) <button class="btn btn-small btn-danger" onclick="tempStaff.splice(${i},1);renderTempStaff()">Remove</button></p>`).join('')}
+function askPin(){return prompt('Enter Admin PIN')===DB.adminPin}
+function show(p){['shopPage','cartPage','loginPage','adminPage','riderPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');scrollTo(0,0)}
+function setLang(l){lang=l;document.querySelectorAll('[data-en]').forEach(e=>e.innerText=l=='sw'?e.dataset.sw:e.dataset.en);renderAll()}
+function statusLabel(s){return lang=='sw'?({'Pending':'Inasubiri','Out for Delivery':'Imetoka','Delivered':'Imefika','Cancelled':'Imefutwa'}[s]||s):s}
+function showLogin(m){loginMode=m;loginTitle.innerText=m=='admin'?'Admin Login':'Team / Rider Login';
+let r=JSON.parse(localStorage.getItem('gasRemember')||'null');if(r&&r.mode==m){lgUser.value=r.user;lgPass.value=r.pass;rememberMe.checked=true}show('login')}
+function findStaff(u,p){for(let b of DB.branches){let s=b.staff.find(x=>x.user==u&&x.pass==p);if(s)return{staff:s,branch:b}}return null}
+function doLogin(){let u=lgUser.value,p=lgPass.value,found=findStaff(u,p);
+let ok=(loginMode=='admin'&&u=='admin'&&p==DB.adminPass)||(loginMode=='team'&&found);
+if(!ok)return loginMsg.innerText='Wrong username or password';
+if(rememberMe.checked)localStorage.setItem('gasRemember',JSON.stringify({mode:loginMode,user:u,pass:p}));else localStorage.removeItem('gasRemember');
+log('Login '+u);
+if(loginMode=='team'&&found.staff.role.toLowerCase().includes('rider')){currentRider=found.staff;show('rider');renderAll()}
+else{currentRider=null;show('admin');aTab('Dash')}}
+function forgotPassword(){if(prompt('Recovery code. Phone: '+DB.recoveryPhone)!==DB.recoveryCode)return alert('Wrong code. Call '+DB.recoveryPhone);
+let np=prompt('New password');if(!np)return;
+if(loginMode=='admin')DB.adminPass=np;else{let u=prompt('Username');DB.branches.forEach(b=>b.staff.forEach(s=>{if(s.user==u)s.pass=np}))}
+save();alert('Password changed')}
+function logout(){currentRider=null;show('shop')}
+function aTab(t){['Dash','Branches','BranchDetail','Products','Orders','Customers','Suppliers','Shift','Debts','Reports','Audit','Settings'].forEach(x=>document.getElementById('a'+x).classList.add('hidden'));document.getElementById('a'+t).classList.remove('hidden');renderAll()}
+/* A: Stock Full/Empty */
+function mainBranch(){return DB.branches.find(b=>b.isMain)||DB.branches[0]}
+function getStock(b,pid){let s=b.stock.find(x=>x.pid==pid);if(!s){s={pid,full:0,empty:0};b.stock.push(s)}if(s.qty!==undefined){s.full=s.qty;delete s.qty}if(s.empty===undefined)s.empty=0;return s}
+function deductStock(items,type){let b=mainBranch(),warn=[];
+items.forEach(it=>{if(it.cat!='Cylinder')return;let s=getStock(b,it.id);s.full=Math.max(0,s.full-1);
+if(type=='Exchange')s.empty++;if(s.full<=3)warn.push(it.name+' Full: '+s.full)});return warn}
+function restoreStock(o){let b=DB.branches.find(x=>x.id==o.branchId)||mainBranch();
+(o.itemIds||[]).forEach(pid=>{let p=DB.products.find(x=>x.id==pid);if(!p||p.cat!='Cylinder')return;
+let s=getStock(b,pid);s.full++;if(o.saleType=='Exchange')s.empty=Math.max(0,s.empty-1)})}
+function ridersList(){let r=[];DB.branches.forEach(b=>b.staff.forEach(s=>{if(s.role.toLowerCase().includes('rider'))r.push(s)}));return r}
+function setOrderStatus(id,status){let o=DB.orders.find(x=>x.id==id);if(!o)return;
+if(status=='Delivered'&&o.status!='Delivered'){
+let pin=prompt(lang=='sw'?'Weka PIN ya mteja ya kuthibitisha delivery':'Enter customer delivery PIN');
+if(pin!==o.deliveryPin)return alert(lang=='sw'?'PIN si sahihi, haijafika':'Wrong PIN, not delivered')}
+if(status=='Cancelled'&&o.status!='Cancelled'){if(!askPin())return alert('Wrong Admin PIN');restoreStock(o)}
+o.status=status;save();log('Order '+o.no+' -> '+status);renderAll()}
+function assignRider(id,user){DB.orders.find(x=>x.id==id).rider=user;save();renderAll()}
+function notifyBuyer(id){let o=DB.orders.find(x=>x.id==id),phone=(o.phone||'').replace(/\D/g,'');
+if(phone.startsWith('0'))phone='254'+phone.slice(1);if(!phone)return alert('No phone');
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Habari ${o.name}, order ${o.no} (${o.items}) - ${statusLabel(o.status)}. Total Ksh ${Math.round(o.total)}. Delivery PIN yako ni ${o.deliveryPin}. GAS POINT SHOP`)}`)}
+function orderCard(o,admin){return `<div class="order-card"><b>${o.no}</b> <span class="status status-${o.status.split(' ')[0]}">${statusLabel(o.status)}</span>
+<span class="badge">${o.saleType||'Exchange'}</span><br>${o.date} - ${o.name} - ${o.phone||''}<br>
+${o.items} - <b>Ksh ${Math.round(o.total)}</b>${o.deposit?` (Deposit Ksh ${o.deposit})`:''}<br>
+Cash: Ksh ${o.cashPaid||0} | M-Pesa: Ksh ${o.mpesaPaid||0} ${o.mpesaCode?'('+o.mpesaCode+')':''} | ${o.pay}<br>
+Delivery: ${o.delivery||''} | ${o.loc||''} | Rider: ${o.rider||'-'} | Points: ${o.points||0}
+<div class="toolbar" style="margin-top:10px">
+<button class="btn btn-small" onclick="setOrderStatus(${o.id},'Pending')">Pending</button>
+<button class="btn btn-small" onclick="setOrderStatus(${o.id},'Out for Delivery')">Out / Imetoka</button>
+<button class="btn btn-small btn-primary" onclick="setOrderStatus(${o.id},'Delivered')">Delivered / Imefika</button>
+${admin?`<button class="btn btn-small btn-danger" onclick="setOrderStatus(${o.id},'Cancelled')">Cancel</button>`:''}
+<button class="btn btn-small" onclick="notifyBuyer(${o.id})">WhatsApp Buyer</button></div>
+${admin?`<label>Assign Rider</label><select onchange="assignRider(${o.id},this.value)"><option value="">Select Rider</option>${ridersList().map(r=>`<option value="${r.user}" ${o.rider==r.user?'selected':''}>${r.name}</option>`).join('')}</select>`:''}</div>`}
+function trackMyOrder(){let q=trackOrder.value.trim().toLowerCase();
+let o=DB.orders.filter(x=>x.no.toLowerCase()==q||(x.phone||'').includes(q)).pop();
+trackOut.innerHTML=o?orderCard(o,false):'Order not found / Haijapatikana'}
+function renderRider(){if(!currentRider)return;riderName.innerText=currentRider.name;
+let mine=DB.orders.filter(o=>o.rider==currentRider.user);
+rPending.innerText=mine.filter(o=>o.status=='Pending').length;rOut.innerText=mine.filter(o=>o.status=='Out for Delivery').length;
+rDelivered.innerText=mine.filter(o=>o.status=='Delivered').length;
+riderOrders.innerHTML=mine.length?mine.slice().reverse().map(o=>orderCard(o,false)).join(''):'No deliveries assigned'}
+/* C: Customers, loyalty, reminders */
+function customers(){let map={};DB.orders.filter(o=>o.status!='Cancelled').forEach(o=>{let k=o.phone||o.name;
+if(!map[k])map[k]={name:o.name,phone:o.phone,orders:[],total:0,points:0,deposit:0};
+map[k].orders.push(o);map[k].total+=o.total;map[k].points+=o.points||0;map[k].deposit+=o.deposit||0});return Object.values(map)}
+function checkLoyalty(){let c=customers().find(x=>(x.phone||'').includes(loyalPhone.value.trim()));
+loyalOut.innerText=c?`${c.name}: ${c.points} points. Orders: ${c.orders.length}`:'No points found'}
+function remindCustomer(phone,name,lastItem){let p=phone.replace(/\D/g,'');if(p.startsWith('0'))p='254'+p.slice(1);
+window.open(`https://wa.me/${p}?text=${encodeURIComponent(`Habari ${name}, gas yako (${lastItem}) inakaribia kuisha. Tulete ingine leo? GAS POINT SHOP - ${DB.call}`)}`)}
+function renderCustomers(){let days=+gasDays.value||21;
+customerList.innerHTML=customers().map(c=>{let last=c.orders[c.orders.length-1];
+let due=new Date(last.id);due.setDate(due.getDate()+days);
+return `<div class="order-card"><b>${c.name}</b> - ${c.phone||''}<br>Orders: ${c.orders.length} | Spent: Ksh ${Math.round(c.total)} | Points: ${c.points} | Deposit Held: Ksh ${c.deposit}<br>
+Last: ${last.date} - ${last.items}<br>Reminder due: ${due.toLocaleDateString()}
+<div class="toolbar" style="margin-top:8px"><button class="btn btn-small btn-primary" onclick="remindCustomer('${c.phone}','${c.name}','${last.items}')">WhatsApp Reminder</button></div></div>`}).join('')||'No customers yet'}
+/* A: Suppliers */
+function addSupplier(){if(supName.value){DB.suppliers.push({id:Date.now(),name:supName.value,phone:supPhone.value,debt:0});supName.value=supPhone.value='';save();renderAll()}}
+function addPurchase(){let sup=DB.suppliers.find(s=>s.id==purSupplier.value);let p=DB.products.find(x=>x.id==purProduct.value);
+let qty=+purQty.value||0,cost=+purCost.value||0,empty=+purEmpty.value||0,paid=+purPaid.value||0,total=qty*cost;
+let st=getStock(mainBranch(),p.id);st.full+=qty;st.empty=Math.max(0,st.empty-empty);
+sup.debt+=(total-paid);
+DB.purchases.push({date:new Date().toLocaleString(),supplier:sup.name,product:p.name,qty,cost,empty,total,paid});
+save();log('Purchase '+p.name+' x'+qty);renderAll();alert('Stock updated. Supplier debt: Ksh '+sup.debt)}
+/* B: Shift */
+function openShift(){DB.currentShift={user:shiftUser.value||'Cashier',float:+shiftFloat.value||0,opened:new Date().toLocaleString(),startOrder:DB.orders.length};save();renderAll()}
+function closeShift(){if(!DB.currentShift)return alert('Open shift first');
+let orders=DB.orders.slice(DB.currentShift.startOrder).filter(o=>o.status!='Cancelled');
+let expCash=DB.currentShift.float+orders.reduce((s,o)=>s+(o.cashPaid||0),0);
+let expMpesa=orders.reduce((s,o)=>s+(o.mpesaPaid||0),0);
+let rec={...DB.currentShift,closed:new Date().toLocaleString(),orders:orders.length,expCash,expMpesa,
+countedCash:+closeCash.value||0,countedMpesa:+closeMpesa.value||0};
+rec.cashDiff=rec.countedCash-expCash;rec.mpesaDiff=rec.countedMpesa-expMpesa;
+DB.shifts.unshift(rec);DB.currentShift=null;save();renderAll();
+alert(`Cash expected Ksh ${expCash}, difference Ksh ${rec.cashDiff}\nM-Pesa expected Ksh ${expMpesa}, difference Ksh ${rec.mpesaDiff}`)}
+/* B: Backup */
+function downloadBackup(){let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));
+a.download='gas-point-backup.json';a.click()}
+function restoreBackup(){let f=backupFile.files[0];if(!f)return alert('Choose backup file');
+if(!askPin())return alert('Wrong Admin PIN');
+let r=new FileReader();r.onload=e=>{try{DB=JSON.parse(e.target.result);save();renderAll();alert('Backup restored')}catch(x){alert('Invalid backup')}};r.readAsText(f)}
+/* Branches */
+function addStaffToForm(){if(!sName.value)return;tempStaff.push({name:sName.value,role:sRole.value,phone:sPhone.value,user:sUser.value,pass:sPass.value});sName.value=sRole.value=sPhone.value=sUser.value=sPass.value='';renderTempStaff()}
+function renderTempStaff(){staffFormList.innerHTML=tempStaff.map((s,i)=>`<p>${s.name} - ${s.role} (${s.user}) <button class="btn btn-small btn-danger" onclick="tempStaff.splice(${i},1);renderTempStaff()">Remove</button></p>`).join('')}
 function clearBranchForm(){bId.value=bName.value=bLoc.value=bPhone.value=bManager.value=bTill.value=bHours.value=bNotes.value='';tempStaff=[];renderTempStaff()}
-function saveBranch(){if(!bName.value)return alert('Branch name is required');
-if(bId.value){let b=DB.branches.find(x=>x.id==bId.value);Object.assign(b,{name:bName.value,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff});log('Edited branch '+b.name)}
-else{DB.branches.push({id:Date.now(),name:bName.value,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff,stock:[],expenses:[]});log('Added branch '+bName.value)}
-save();clearBranchForm();renderAll();alert('Branch saved')}
+function saveBranch(){if(!bName.value)return alert('Branch name required');
+if(bId.value){let b=DB.branches.find(x=>x.id==bId.value);Object.assign(b,{name:bName.value,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff})}
+else DB.branches.push({id:Date.now(),name:bName.value,parentId:1,isMain:false,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff,stock:[],expenses:[]});
+save();clearBranchForm();renderAll()}
 function editBranch(id){let b=DB.branches.find(x=>x.id==id);bId.value=b.id;bName.value=b.name;bLoc.value=b.loc;bPhone.value=b.phone;bManager.value=b.manager;bTill.value=b.till;bHours.value=b.hours;bNotes.value=b.notes;tempStaff=JSON.parse(JSON.stringify(b.staff));renderTempStaff();scrollTo(0,0)}
-function deleteBranch(id){if(DB.branches.length==1)return alert('You must keep at least 1 branch');if(confirm('Delete this branch?')){DB.branches=DB.branches.filter(x=>x.id!=id);branchId=DB.branches[0].id;save();renderAll()}}
+function deleteBranch(id){let b=DB.branches.find(x=>x.id==id);if(b.isMain)return alert('Main branch cannot be deleted');if(!askPin())return alert('Wrong PIN');if(confirm('Delete?')){DB.branches=DB.branches.filter(x=>x.id!=id);save();renderAll()}}
 function openBranch(id){currentBranchId=id;aTab('BranchDetail')}
-function branchSales(id){return DB.orders.filter(o=>o.branchId==id).reduce((s,o)=>s+o.total,0)}
-function branchExp(id){let b=DB.branches.find(x=>x.id==id);return b.expenses.reduce((s,e)=>s+e.amt,0)}
+function branchSales(id){return DB.orders.filter(o=>o.branchId==id&&o.status!='Cancelled').reduce((s,o)=>s+o.total,0)}
+function branchExp(id){return DB.branches.find(x=>x.id==id).expenses.reduce((s,e)=>s+e.amt,0)}
+function addStaffToBranch(){let b=DB.branches.find(x=>x.id==currentBranchId);if(!nsName.value)return;b.staff.push({name:nsName.value,role:nsRole.value,phone:nsPhone.value,user:nsUser.value,pass:nsPass.value});nsName.value=nsRole.value=nsPhone.value=nsUser.value=nsPass.value='';save();renderAll()}
+function removeStaff(i){if(confirm('Remove staff?')){DB.branches.find(x=>x.id==currentBranchId).staff.splice(i,1);save();renderAll()}}
 function renderBranchDetail(){let b=DB.branches.find(x=>x.id==currentBranchId);if(!b)return;
-bdTitle.innerText=b.name;bdInfo.innerHTML=`Location: ${b.loc||'-'}<br>Phone: ${b.phone||'-'} | Manager: ${b.manager||'-'}<br>Till: ${b.till||'-'} | Hours: ${b.hours||'-'}<br>${b.notes||''}`;
+bdTitle.innerText=b.name+(b.isMain?' (Main Branch)':' → Linked to Meru Town');
+bdInfo.innerHTML=`${b.loc||''}<br>Phone: ${b.phone||'-'} | Manager: ${b.manager||'-'} | Till: ${b.till||'-'}`;
 let sales=branchSales(b.id),exp=branchExp(b.id);bdSales.innerText='Ksh '+Math.round(sales);bdExp.innerText='Ksh '+exp;bdProfit.innerText='Ksh '+Math.round(sales-exp);
-let stockVal=0;bdStock.innerHTML='<table><tr><th>Product</th><th>Qty</th><th>Buy</th><th>Sell</th><th>Value</th><th></th></tr>'+b.stock.map((s,i)=>{let p=DB.products.find(x=>x.id==s.pid);if(!p)return '';stockVal+=p.buy*s.qty;return `<tr><td>${p.name}</td><td>${s.qty}</td><td>${p.buy}</td><td>${p.sell}</td><td>Ksh ${p.buy*s.qty}</td><td><button class="btn btn-small btn-danger" onclick="removeStock(${i})">Remove</button></td></tr>`}).join('')+'</table>';
-bdStockVal.innerText='Ksh '+stockVal;
-bdStaff.innerHTML=b.staff.length?'<table><tr><th>Name</th><th>Role</th><th>Phone</th><th>Username</th></tr>'+b.staff.map(s=>`<tr><td>${s.name}</td><td>${s.role}</td><td>${s.phone}</td><td>${s.user}</td></tr>`).join('')+'</table>':'No staff yet';
+bdStaff.innerHTML=b.staff.length?'<table><tr><th>Name</th><th>Role</th><th>Phone</th><th>Username</th><th></th></tr>'+b.staff.map((s,i)=>`<tr><td>${s.name}</td><td>${s.role}</td><td>${s.phone}</td><td>${s.user}</td><td><button class="btn btn-small btn-danger" onclick="removeStaff(${i})">Remove</button></td></tr>`).join('')+'</table>':'No staff';
+let val=0;bdStock.innerHTML='<table><tr><th>Product</th><th>Full</th><th>Empty</th><th>Total</th><th>Value</th></tr>'+b.stock.map(s=>{let p=DB.products.find(x=>x.id==s.pid);if(!p)return '';let st=getStock(b,s.pid);val+=p.buy*st.full;
+return `<tr><td>${p.name}</td><td>${st.full}${st.full<=3?' ⚠️':''}</td><td>${st.empty}</td><td>${st.full+st.empty}</td><td>Ksh ${p.buy*st.full}</td></tr>`}).join('')+'</table>';bdStockVal.innerText='Ksh '+val;
 bdExpenses.innerHTML=b.expenses.map(e=>`<p>${e.date} - ${e.name} - Ksh ${e.amt}</p>`).join('')||'No expenses';
-bdOrders.innerHTML=DB.orders.filter(o=>o.branchId==b.id).map(o=>`<p>${o.date} - ${o.name} - ${o.items} - Ksh ${Math.round(o.total)}</p>`).join('')||'No orders in this branch';
+bdOrders.innerHTML=DB.orders.filter(o=>o.branchId==b.id).slice().reverse().map(o=>orderCard(o,true)).join('')||'No orders';
 stockProduct.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
-function addStock(){let b=DB.branches.find(x=>x.id==currentBranchId);let pid=+stockProduct.value,qty=+stockQty.value;let ex=b.stock.find(s=>s.pid==pid);if(ex)ex.qty=qty;else b.stock.push({pid,qty});save();renderAll()}
-function removeStock(i){DB.branches.find(x=>x.id==currentBranchId).stock.splice(i,1);save();renderAll()}
-function addBranchExpense(){let b=DB.branches.find(x=>x.id==currentBranchId);b.expenses.push({date:new Date().toLocaleDateString(),name:bExpName.value,amt:+bExpAmt.value});save();renderAll()}
-/* SHOP */
+function addStock(){let b=DB.branches.find(x=>x.id==currentBranchId);let s=getStock(b,+stockProduct.value);s.full=+stockFull.value||0;s.empty=+stockEmpty.value||0;save();renderAll()}
+function addBranchExpense(){DB.branches.find(x=>x.id==currentBranchId).expenses.push({date:new Date().toLocaleDateString(),name:bExpName.value,amt:+bExpAmt.value});save();renderAll()}
+/* Shop */
 function renderProducts(){gasGrid.innerHTML=accGrid.innerHTML=servGrid.innerHTML='';
 DB.products.forEach(pr=>{let f=Math.round(pr.sell*(1-(pr.disc||0)/100));
-let h=`<div class="prod"><img src="${pr.img}" onerror="this.src='${FALLBACK}'"><h3>${pr.name}</h3>${pr.disc?`<span class="badge">-${pr.disc}%</span>`:''}<div class="price">${pr.disc?`<span class="old">Ksh ${pr.sell}</span> `:''}Ksh ${f}</div><button class="btn btn-primary" onclick="addCart(${pr.id})">Add to Cart</button></div>`;
-if(pr.cat=='Cylinder')gasGrid.innerHTML+=h;else if(pr.cat=='Accessory')accGrid.innerHTML+=h;else servGrid.innerHTML+=h});
-stkState.innerText=DB.stk?'ON':'OFF';etimsState.innerText=DB.etims?'ON':'OFF'}
-function addCart(id){cart.push(DB.products.find(x=>x.id==id));updateCart()}
-function updateCart(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);cartCount.innerText=cart.length;cartTotal.innerText=Math.round(t);cartBarText.innerText=`Cart: ${cart.length} items - Ksh ${Math.round(t)}`;cartList.innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-(c.disc||0)/100))} <button class="btn btn-small" onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
-function checkout(){if(!cart.length)return alert('Cart empty');let total=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);
-let o={date:new Date().toLocaleString(),name:custName.value||'Customer',phone:custPhone.value,loc:custLoc.value,pay:payMethod.value,items:cart.map(c=>c.name).join(', '),total,branchId};
-DB.orders.push(o);if(o.pay.includes('Debt'))DB.debts.push({name:o.name,amt:Math.round(total),type:'Debtor'});save();log('Order '+o.name+' '+branchName(branchId));
-window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('NEW ORDER - '+branchName(branchId)+'\nName: '+o.name+'\nPhone: '+o.phone+'\nLocation: '+o.loc+'\nItems: '+o.items+'\nTotal: Ksh '+Math.round(total)+'\nPayment: '+o.pay)}`);cart=[];updateCart();renderAll()}
-function printReceipt(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);receiptArea.innerHTML=`<div class="card"><h2>GAS POINT SHOP</h2><p>${branchName(branchId)} | ${new Date().toLocaleString()}</p><p>${cart.map(c=>c.name).join(', ')}</p><h3>Ksh ${Math.round(t)}</h3></div><button class="btn" onclick="window.print()">Print</button>`}
+let st=pr.cat=='Cylinder'?getStock(mainBranch(),pr.id):null;
+let h=`<div class="prod"><img src="${pr.img}" onerror="this.src='${FALLBACK}'"><h3>${pr.name}</h3>
+${pr.disc?`<span class="badge">-${pr.disc}%</span>`:''}${st?`<div>Full in stock: ${st.full}</div>`:''}
+<div class="price">${pr.disc?`<span class="old">Ksh ${pr.sell}</span> `:''}Ksh ${f}</div>
+<button class="btn btn-primary" onclick="addCart(${pr.id})">${lang=='sw'?'Weka Kikapu':'Add to Cart'}</button></div>`;
+if(pr.cat=='Cylinder')gasGrid.innerHTML+=h;else if(pr.cat=='Accessory')accGrid.innerHTML+=h;else servGrid.innerHTML+=h})}
+function addCart(id){cart.push(DB.products.find(x=>x.id==id));updateCart();alert('Added / Imewekwa')}
+function cartTotalVal(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);
+if(saleType.value=='New')t+=(+depositAmt.value||0)*cart.filter(x=>x.cat=='Cylinder').length;return t}
+function updateCart(){cartCount.innerText=cart.length;cartTotal.innerText=Math.round(cartTotalVal());
+cartList.innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-(c.disc||0)/100))} <button class="btn btn-small" onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
+function receiptText(o){o=o||lastOrder||{no:'-',status:'Pending',saleType:saleType.value,deposit:saleType.value=='New'?depositAmt.value:0,delivery:cartDelivery.value,name:custName.value,phone:custPhone.value,loc:custLoc.value,items:cart.map(c=>c.name).join(', '),total:cartTotalVal(),pay:payMethod.value,cashPaid:cashPaid.value,mpesaPaid:mpesaPaid.value,mpesaCode:mpesaCode.value,deliveryPin:'----',points:0};
+return `GAS POINT SHOP RECEIPT\nOrder: ${o.no} | ${statusLabel(o.status)}\nType: ${o.saleType}${o.deposit?'\nDeposit: Ksh '+o.deposit:''}\nDelivery: ${o.delivery}\nName: ${o.name}\nPhone: ${o.phone}\nLocation: ${o.loc}\nItems: ${o.items}\nTotal: Ksh ${Math.round(o.total)}\nCash: Ksh ${o.cashPaid||0} | M-Pesa: Ksh ${o.mpesaPaid||0} ${o.mpesaCode||''}\nDelivery PIN: ${o.deliveryPin}\nLoyalty Points Earned: ${o.points||0}${DB.etims?'\neTIMs Receipt':''}\nAsante sana`}
+function showReceipt(){receiptArea.innerHTML=`<div class="card"><h2>GAS POINT SHOP</h2><pre style="white-space:pre-wrap;font-family:Arial">${receiptText()}</pre></div>`}
+function pdfReceipt(){showReceipt();setTimeout(()=>window.print(),300)}
+function whatsappReceipt(){let phone=custPhone.value.replace(/\D/g,'');if(phone.startsWith('0'))phone='254'+phone.slice(1);if(!phone)return alert('Enter buyer phone');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(receiptText())}`)}
+async function bluetoothPrint(){showReceipt();try{if(navigator.bluetooth)await navigator.bluetooth.requestDevice({acceptAllDevices:true})}catch(e){}setTimeout(()=>window.print(),300)}
+function checkout(){if(!cart.length)return alert('Cart empty');
+let code=mpesaCode.value.trim().toUpperCase();
+if(code&&DB.mpesaCodes.includes(code))return alert('⚠️ M-Pesa code already used / Imetumika tayari');
+let total=cartTotalVal(),cash=+cashPaid.value||0,mpesa=+mpesaPaid.value||0;
+if(!cash&&!mpesa){if(payMethod.value.includes('Cash'))cash=total;else if(payMethod.value.includes('M-Pesa'))mpesa=total}
+DB.orderSeq++;let warnings=deductStock(cart,saleType.value);
+let o={id:Date.now(),no:'GP-'+DB.orderSeq,date:new Date().toLocaleString(),name:custName.value||'Customer',phone:custPhone.value,loc:custLoc.value,
+delivery:cartDelivery.value,pay:payMethod.value,saleType:saleType.value,
+deposit:saleType.value=='New'?(+depositAmt.value||0)*cart.filter(x=>x.cat=='Cylinder').length:0,
+items:cart.map(c=>c.name).join(', '),itemIds:cart.map(c=>c.id),total,cashPaid:cash,mpesaPaid:mpesa,mpesaCode:code,
+branchId:1,status:'Pending',rider:'',deliveryPin:String(Math.floor(1000+Math.random()*9000)),points:Math.floor(total/100)};
+DB.orders.push(o);lastOrder=o;if(code)DB.mpesaCodes.push(code);
+if(o.pay.includes('Debt'))DB.debts.push({name:o.name,amt:Math.round(total),type:'Debtor'});
+save();log('Order '+o.no+' '+o.saleType);
+if(DB.stk&&o.pay.includes('STK'))alert('STK Push sent to '+o.phone);
+if(warnings.length)alert('⚠️ Low Full Stock: '+warnings.join(', '));
+window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('NEW ORDER\n'+receiptText(o))}`);
+showReceipt();cart=[];cashPaid.value=mpesaPaid.value=0;mpesaCode.value='';updateCart();renderAll();
+alert('Order '+o.no+' Pending. Delivery PIN: '+o.deliveryPin)}
 function addReview(){if(revText.value){DB.reviews.push({name:revName.value||'Customer',text:revText.value});save();renderAll()}}
-function checkDebt(){let q=trackPhone.value.toLowerCase();let d=DB.debts.filter(x=>x.name.toLowerCase().includes(q));debtOut.innerText=d.length?d.map(x=>x.name+' Ksh '+x.amt).join(' | '):'No debt / Hakuna deni'}
-function addProduct(){DB.products.push({id:Date.now(),cat:pCat.value,name:pName.value,buy:+pBuy.value,sell:+pSell.value,img:pImg.value||FALLBACK,disc:+pDisc.value||0});save();renderAll();alert('Product added')}
+function checkDebt(){let d=DB.debts.filter(x=>x.name.toLowerCase().includes(trackPhone.value.toLowerCase()));debtOut.innerText=d.length?d.map(x=>x.name+' Ksh '+x.amt).join(' | '):'No debt'}
+function addProduct(){DB.products.push({id:Date.now(),cat:pCat.value,name:pName.value,buy:+pBuy.value,sell:+pSell.value,img:pImg.value||FALLBACK,disc:+pDisc.value||0});save();renderAll()}
 function addDebt(){DB.debts.push({name:debtName.value,amt:+debtAmt.value,type:debtType.value});save();renderAll()}
+function addDeliveryPoint(){if(dpName.value){DB.deliveryPoints.push({name:dpName.value,fee:+dpFee.value||0});dpName.value=dpFee.value='';save();renderAll()}}
+function editDeliveryPoint(i){let n=prompt('Name',DB.deliveryPoints[i].name);if(n)DB.deliveryPoints[i].name=n;let f=prompt('Fee',DB.deliveryPoints[i].fee);if(f!==null)DB.deliveryPoints[i].fee=+f;save();renderAll()}
 function report(){reportOut.innerHTML='<table><tr><th>Branch</th><th>Sales</th><th>Expenses</th><th>Profit</th></tr>'+DB.branches.map(b=>`<tr><td>${b.name}</td><td>Ksh ${Math.round(branchSales(b.id))}</td><td>Ksh ${branchExp(b.id)}</td><td>Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</td></tr>`).join('')+'</table>'}
-function uploadPhoto(){let f=photoUpload.files[0];if(!f)return alert('Choose photo');let r=new FileReader();r.onload=e=>{DB.products.find(x=>x.id==photoProduct.value).img=e.target.result;save();renderAll()};r.readAsDataURL(f)}
+function uploadPhoto(){let f=photoUpload.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{DB.products.find(x=>x.id==photoProduct.value).img=e.target.result;save();renderAll()};r.readAsDataURL(f)}
 function changeAdminPass(){if(oldPass.value!==DB.adminPass)return alert('Old password wrong');DB.adminPass=newPass.value;save();alert('Changed')}
-function saveShop(){shopName.innerText=shopNameInput.value;DB.wa=waNum.value;if(logoUrl.value)logoImg.src=logoUrl.value;save();alert('Saved')}
-function openWA(){window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent('Hello GAS POINT SHOP, I want gas / Nataka gesi')}`)}
-function delProd(id){if(confirm('Delete product?')){DB.products=DB.products.filter(x=>x.id!=id);save();renderAll()}}
-function saveEdit(id){let p=DB.products.find(x=>x.id==id);p.buy=+document.getElementById('buy'+id).value;p.sell=+document.getElementById('sell'+id).value;p.img=document.getElementById('img'+id).value;save();renderAll()}
-function renderAll(){renderProducts();renderBranchesSelect();followMsg.value=DB.follow;waNum.value=DB.wa;shopNameInput.value=shopName.innerText;stkToggle.checked=DB.stk;etimsToggle.checked=DB.etims;
-branchGrid.innerHTML=DB.branches.map(b=>`<div class="branch-card"><h3>${b.name}</h3><p>${b.loc||''}<br>Manager: ${b.manager||'-'}<br>Staff: ${b.staff.length} | Stock items: ${b.stock.length}<br>Sales: Ksh ${Math.round(branchSales(b.id))} | Profit: Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</p><button class="btn btn-primary" onclick="openBranch(${b.id})">Open Branch</button><button class="btn" onclick="editBranch(${b.id})">Edit Branch</button><button class="btn btn-danger" onclick="deleteBranch(${b.id})">Delete Branch</button></div>`).join('');
+function saveShop(){DB.call=callNum.value;DB.wa=waNum.value;DB.shopLink=shopLink.value;if(logoUrl.value)logoImg.src=logoUrl.value;save();renderAll();alert('Saved')}
+function openWA(){window.open(`https://wa.me/${DB.wa}?text=${encodeURIComponent(lang=='sw'?'Habari, nataka gesi':'Hello, I want gas')}`)}
+function delProd(id){if(!askPin())return alert('Wrong Admin PIN');if(confirm('Delete?')){DB.products=DB.products.filter(x=>x.id!=id);save();renderAll()}}
+function saveEdit(id){let p=DB.products.find(x=>x.id==id);let newSell=+document.getElementById('sell'+id).value;
+if(newSell<p.sell&&!askPin())return alert('Discount needs Admin PIN');
+p.buy=+document.getElementById('buy'+id).value;p.sell=newSell;p.img=document.getElementById('img'+id).value;save();renderAll()}
+function renderAll(){renderProducts();renderRider();renderCustomers();
+let link=DB.shopLink||location.href;qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(link);qrText.innerText=link;
+let dp=DB.deliveryPoints.map(d=>`<option value="${d.name}">${d.name}${d.fee?' - Ksh '+d.fee:''}</option>`).join('');
+deliverySel.innerHTML=dp;cartDelivery.innerHTML=dp;deliverySel.value=deliveryPoint;cartDelivery.value=deliveryPoint;
+let pays=[];if(DB.stk)pays.push('M-Pesa STK Push');pays.push('M-Pesa Till','Cash','Split Cash + M-Pesa','Card','Bank Transfer','Debt / Deni');if(DB.etims)pays.push('eTIMs Receipt');
+payMethod.innerHTML=pays.map(p=>`<option>${p}</option>`).join('');
+followMsg.value=DB.follow;callNum.value=DB.call;waNum.value=DB.wa;shopLink.value=DB.shopLink||'';recPhone.value=DB.recoveryPhone;recCode.value=DB.recoveryCode;adminPinInput.value=DB.adminPin;
+stkToggle.checked=DB.stk;etimsToggle.checked=DB.etims;
+dpList.innerHTML=DB.deliveryPoints.map((d,i)=>`<p>${d.name} - Ksh ${d.fee} <button class="btn btn-small" onclick="editDeliveryPoint(${i})">Edit</button> <button class="btn btn-small btn-danger" onclick="DB.deliveryPoints.splice(${i},1);save();renderAll()">Remove</button></p>`).join('');
+branchGrid.innerHTML=DB.branches.map(b=>`<div class="branch-card"><h3>${b.name}${b.isMain?' (Main)':''}</h3><p>${b.loc||''}<br>${b.isMain?'Main Branch':'Linked to Meru Town'}<br>Staff: ${b.staff.length}<br>Profit: Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</p><button class="btn btn-primary" onclick="openBranch(${b.id})">Open Branch</button><button class="btn" onclick="editBranch(${b.id})">Edit</button><button class="btn btn-danger" onclick="deleteBranch(${b.id})">Delete</button></div>`).join('');
 renderBranchDetail();
+supplierList.innerHTML=DB.suppliers.map(s=>`<p><b>${s.name}</b> ${s.phone} - Debt: Ksh ${s.debt}</p>`).join('');
+purSupplier.innerHTML=DB.suppliers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+purProduct.innerHTML=DB.products.filter(p=>p.cat=='Cylinder').map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+purchaseList.innerHTML=DB.purchases.slice().reverse().map(p=>`<p>${p.date} - ${p.supplier} - ${p.product} x${p.qty} - Empties returned ${p.empty} - Total Ksh ${p.total}, Paid Ksh ${p.paid}</p>`).join('');
+shiftInfo.innerHTML=DB.currentShift?`<p><b>Shift Open:</b> ${DB.currentShift.user}, Float Ksh ${DB.currentShift.float}, since ${DB.currentShift.opened}</p>`:'<p>No shift open</p>';
+shiftList.innerHTML=DB.shifts.map(s=>`<p>${s.user} ${s.opened} → ${s.closed}<br>Orders ${s.orders} | Cash Exp ${s.expCash} Counted ${s.countedCash} Diff ${s.cashDiff} | M-Pesa Exp ${s.expMpesa} Diff ${s.mpesaDiff}</p>`).join('');
 reviewsList.innerHTML=DB.reviews.map(r=>`<p><b>${r.name}:</b> ${r.text}</p>`).join('');
-ordersList.innerHTML=DB.orders.map(o=>`<p>${o.date} - ${branchName(o.branchId)} - ${o.name} - ${o.items} - Ksh ${Math.round(o.total)}</p>`).join('')||'No orders';
+let f=orderFilter.value;ordersList.innerHTML=DB.orders.filter(o=>!f||o.status==f).slice().reverse().map(o=>orderCard(o,true)).join('')||'No orders';
 debtList.innerHTML=DB.debts.map(d=>`<p>${d.name} - Ksh ${d.amt} - ${d.type}</p>`).join('');
 auditList.innerHTML=DB.audit.map(a=>`<p>${a}</p>`).join('');
 photoProduct.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
 photoList.innerHTML=DB.products.map(p=>`<p>${p.name} <img src="${p.img}" width="50"></p>`).join('');
-prodManage.innerHTML=DB.products.map(p=>`<div class="card"><b>${p.name}</b> (${p.cat})<div class="flex"><input id="buy${p.id}" type="number" value="${p.buy}"><input id="sell${p.id}" type="number" value="${p.sell}"></div><input id="img${p.id}" value="${p.img}"><button class="btn btn-primary" onclick="saveEdit(${p.id})">Save</button> <button class="btn btn-danger" onclick="delProd(${p.id})">Delete</button></div>`).join('');
-let sales=DB.orders.reduce((s,o)=>s+o.total,0),exp=DB.branches.reduce((s,b)=>s+branchExp(b.id),0);
-dToday.innerText='Ksh '+Math.round(sales);dOrders.innerText=DB.orders.length;dDebts.innerText='Ksh '+DB.debts.reduce((s,d)=>s+d.amt,0);dExp.innerText='Ksh '+exp;dProfit.innerText='Ksh '+Math.round(sales-exp)}
+prodManage.innerHTML=DB.products.map(p=>`<div class="card"><b>${p.name}</b><div class="flex"><input id="buy${p.id}" type="number" value="${p.buy}"><input id="sell${p.id}" type="number" value="${p.sell}"></div><input id="img${p.id}" value="${p.img}"><button class="btn btn-primary" onclick="saveEdit(${p.id})">Save</button> <button class="btn btn-danger" onclick="delProd(${p.id})">Delete</button></div>`).join('');
+let main=mainBranch();main.stock.forEach(s=>getStock(main,s.pid));
+let full=main.stock.reduce((s,x)=>s+x.full,0),empty=main.stock.reduce((s,x)=>s+x.empty,0);
+let low=main.stock.filter(s=>s.full<=3).map(s=>{let p=DB.products.find(x=>x.id==s.pid);return p?p.name+' Full: '+s.full:''});
+lowStock.innerHTML=low.length?`<p><b>⚠️ Reorder Alert:</b> ${low.join(', ')}</p>`:'';
+let sales=DB.orders.filter(o=>o.status!='Cancelled').reduce((s,o)=>s+o.total,0),exp=DB.branches.reduce((s,b)=>s+branchExp(b.id),0);
+dToday.innerText='Ksh '+Math.round(sales);dOrders.innerText=DB.orders.length;dPending.innerText=DB.orders.filter(o=>o.status=='Pending').length;
+dFull.innerText=full;dEmpty.innerText=empty;dProfit.innerText='Ksh '+Math.round(sales-exp)}
 renderAll();updateCart();
 </script></body></html>
