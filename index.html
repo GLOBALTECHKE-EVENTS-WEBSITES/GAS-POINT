@@ -35,10 +35,10 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 <nav class="nav">
 <select id="deliverySel" class="btn" onchange="deliveryPoint=this.value;cartDelivery.value=this.value"></select>
 <select id="langSel" class="btn" onchange="setLang(this.value)"><option value="en">English</option><option value="sw">Kiswahili</option></select>
-<button class="btn" onclick="show('shop')" data-en="Shop" data-sw="Duka">Shop</button>
-<button class="btn" onclick="show('cart')">Cart (<span id="cartCount">0</span>)</button>
-<button class="btn" onclick="showLogin('admin')">Admin Login</button>
-<button class="btn" onclick="showLogin('team')">Team Login</button>
+<button type="button" class="btn" onclick="show('shop')" data-en="Shop" data-sw="Duka">Shop</button>
+<button type="button" class="btn" onclick="show('cart')">Cart (<span id="cartCount">0</span>)</button>
+<button type="button" class="btn" id="adminBtn">Admin Login</button>
+<button type="button" class="btn" id="teamBtn">Team Login</button>
 </nav></div></header>
 
 <div id="shopPage">
@@ -47,15 +47,15 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 <div class="card"><h2 data-en="Services" data-sw="Huduma">Services</h2><div class="grid" id="servGrid"></div></div>
 <div class="card" style="text-align:center"><h2 data-en="Scan to Order" data-sw="Scan Ku-order">Scan to Order</h2>
 <img id="qrImg" width="200" height="200" alt="QR Code"><p id="qrText"></p>
-<button class="btn" onclick="window.print()">Print QR</button></div>
+<button type="button" class="btn" onclick="window.print()">Print QR</button></div>
 <div class="card"><h2 data-en="Track My Order" data-sw="Fuatilia Order Yangu">Track My Order</h2>
-<input id="trackOrder" placeholder="Order No. / Phone"><button class="btn btn-primary" onclick="trackMyOrder()">Track</button><div id="trackOut"></div></div>
+<input id="trackOrder" placeholder="Order No. / Phone"><button type="button" class="btn btn-primary" onclick="trackMyOrder()">Track</button><div id="trackOut"></div></div>
 <div class="card"><h2 data-en="My Loyalty Points" data-sw="Points Zangu">My Loyalty Points</h2>
-<input id="loyalPhone" placeholder="Phone / Simu"><button class="btn btn-primary" onclick="checkLoyalty()">Check Points</button><p id="loyalOut"></p></div>
+<input id="loyalPhone" placeholder="Phone / Simu"><button type="button" class="btn btn-primary" onclick="checkLoyalty()">Check Points</button><p id="loyalOut"></p></div>
 <div class="card"><h2>Reviews</h2><div id="reviewsList"></div><input id="revName" placeholder="Name"><textarea id="revText" placeholder="Review"></textarea>
-<button class="btn btn-primary" onclick="addReview()">Post Review</button></div>
+<button type="button" class="btn btn-primary" onclick="addReview()">Post Review</button></div>
 <div class="card"><h2 data-en="Check Debt" data-sw="Angalia Deni">Check Debt</h2><input id="trackPhone" placeholder="Name">
-<button class="btn btn-primary" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
+<button type="button" class="btn btn-primary" onclick="checkDebt()">Check</button><p id="debtOut"></p></div>
 </div>
 
 <div id="cartPage" class="hidden"><div class="card"><h2>Cart</h2><div id="cartList"></div>
@@ -71,35 +71,36 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 <input id="mpesaCode" placeholder="M-Pesa Code e.g. QK12ABC345">
 <input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone">
 <input id="custLoc" placeholder="Exact Location">
-<div class="toolbar"><button class="btn btn-primary" onclick="checkout()">Order on WhatsApp</button>
-<button class="btn" onclick="pdfReceipt()">PDF Receipt</button><button class="btn" onclick="whatsappReceipt()">Receipt to Buyer</button>
-<button class="btn" onclick="bluetoothPrint()">Bluetooth Print</button></div><div id="receiptArea"></div></div></div>
+<div class="toolbar"><button type="button" class="btn btn-primary" onclick="checkout()">Order on WhatsApp</button>
+<button type="button" class="btn" onclick="pdfReceipt()">PDF Receipt</button><button type="button" class="btn" onclick="whatsappReceipt()">Receipt to Buyer</button>
+<button type="button" class="btn" onclick="bluetoothPrint()">Bluetooth Print</button></div><div id="receiptArea"></div></div></div>
 
 <div id="loginPage" class="hidden"><div class="card"><h2 id="loginTitle">Login</h2>
 <input id="lgUser" placeholder="Username"><input id="lgPass" type="password" placeholder="Password">
 <label><input type="checkbox" id="rememberMe" style="width:auto;height:auto"> Remember Me</label><br><br>
-<div class="toolbar"><button class="btn" onclick="lgPass.type=lgPass.type=='password'?'text':'password'">Show / Hide</button>
-<button class="btn btn-primary" onclick="doLogin()">Login</button><button class="btn" onclick="forgotPassword()">Forgot Password?</button></div><p id="loginMsg"></p></div></div>
+<div class="toolbar"><button type="button" class="btn" onclick="lgPass.type=lgPass.type=='password'?'text':'password'">Show / Hide</button>
+<button type="button" class="btn btn-primary" id="loginBtn">Login</button>
+<button type="button" class="btn" id="forgotBtn">Forgot Password?</button></div><p id="loginMsg"></p></div></div>
 
 <div id="riderPage" class="hidden"><div class="card"><h2>🏍️ <span id="riderName"></span> - My Deliveries</h2>
 <div class="flex"><div class="stat">Pending<b id="rPending"></b></div><div class="stat">Out<b id="rOut"></b></div><div class="stat">Delivered<b id="rDelivered"></b></div></div>
-<div id="riderOrders"></div><br><button class="btn btn-danger" onclick="logout()">Logout</button></div></div>
+<div id="riderOrders"></div><br><button type="button" class="btn btn-danger" onclick="logout()">Logout</button></div></div>
 
 <div id="adminPage" class="hidden">
 <div class="card toolbar">
-<button class="btn" onclick="aTab('Dash')">Dashboard</button><button class="btn" onclick="aTab('Branches')">Branches</button>
-<button class="btn" onclick="aTab('Products')">Products</button><button class="btn" onclick="aTab('Orders')">Orders</button>
-<button class="btn" onclick="aTab('Customers')">Customers</button><button class="btn" onclick="aTab('Suppliers')">Suppliers</button>
-<button class="btn" onclick="aTab('Shift')">Shift</button><button class="btn" onclick="aTab('Debts')">Debts</button>
-<button class="btn" onclick="aTab('Reports')">Reports</button><button class="btn" onclick="aTab('Audit')">Audit</button>
-<button class="btn" onclick="aTab('Settings')">Settings</button><button class="btn btn-danger" onclick="logout()">Logout</button></div>
+<button type="button" class="btn" onclick="aTab('Dash')">Dashboard</button><button type="button" class="btn" onclick="aTab('Branches')">Branches</button>
+<button type="button" class="btn" onclick="aTab('Products')">Products</button><button type="button" class="btn" onclick="aTab('Orders')">Orders</button>
+<button type="button" class="btn" onclick="aTab('Customers')">Customers</button><button type="button" class="btn" onclick="aTab('Suppliers')">Suppliers</button>
+<button type="button" class="btn" onclick="aTab('Shift')">Shift</button><button type="button" class="btn" onclick="aTab('Debts')">Debts</button>
+<button type="button" class="btn" onclick="aTab('Reports')">Reports</button><button type="button" class="btn" onclick="aTab('Audit')">Audit</button>
+<button type="button" class="btn" onclick="aTab('Settings')">Settings</button><button type="button" class="btn btn-danger" onclick="logout()">Logout</button></div>
 
 <div id="aDash" class="card"><h2>Dashboard</h2><div class="flex">
 <div class="stat">Sales<b id="dToday"></b></div><div class="stat">Orders<b id="dOrders"></b></div>
 <div class="stat">Pending<b id="dPending"></b></div><div class="stat">Full Cylinders<b id="dFull"></b></div>
 <div class="stat">Empty Cylinders<b id="dEmpty"></b></div><div class="stat">Profit<b id="dProfit"></b></div></div>
 <div id="lowStock"></div><textarea id="followMsg"></textarea>
-<button class="btn btn-primary" onclick="DB.follow=followMsg.value;save();alert('Saved')">Save</button></div>
+<button type="button" class="btn btn-primary" onclick="DB.follow=followMsg.value;save();alert('Saved')">Save</button></div>
 
 <div id="aBranches" class="card hidden"><h2>Branches (Admin Only)</h2><p>Main: <b>Meru Town</b>. New branches link to Meru automatically.</p>
 <input type="hidden" id="bId">
@@ -109,27 +110,27 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 <textarea id="bNotes" placeholder="Notes"></textarea><h3>Staff</h3>
 <div class="flex"><input id="sName" placeholder="Name"><input id="sRole" placeholder="Role: Cashier / Rider"></div>
 <div class="flex"><input id="sPhone" placeholder="Phone"><input id="sUser" placeholder="Username"><input id="sPass" placeholder="Password"></div>
-<button class="btn" onclick="addStaffToForm()">+ Add Staff</button><div id="staffFormList"></div><br>
-<button class="btn btn-primary" onclick="saveBranch()">Save Branch</button> <button class="btn" onclick="clearBranchForm()">New / Clear</button>
+<button type="button" class="btn" onclick="addStaffToForm()">+ Add Staff</button><div id="staffFormList"></div><br>
+<button type="button" class="btn btn-primary" onclick="saveBranch()">Save Branch</button> <button type="button" class="btn" onclick="clearBranchForm()">New / Clear</button>
 <hr><div class="grid" id="branchGrid"></div></div>
 
-<div id="aBranchDetail" class="card hidden"><button class="btn" onclick="aTab('Branches')">← Branches</button>
+<div id="aBranchDetail" class="card hidden"><button type="button" class="btn" onclick="aTab('Branches')">← Branches</button>
 <h2 id="bdTitle"></h2><p id="bdInfo"></p>
 <div class="flex"><div class="stat">Sales<b id="bdSales"></b></div><div class="stat">Expenses<b id="bdExp"></b></div><div class="stat">Profit<b id="bdProfit"></b></div><div class="stat">Stock Value<b id="bdStockVal"></b></div></div>
 <h3>Staff</h3><div id="bdStaff"></div>
 <div class="flex"><input id="nsName" placeholder="Name"><input id="nsRole" placeholder="Role"><input id="nsPhone" placeholder="Phone"></div>
 <div class="flex"><input id="nsUser" placeholder="Username"><input id="nsPass" placeholder="Password"></div>
-<button class="btn btn-primary" onclick="addStaffToBranch()">Add Staff</button>
+<button type="button" class="btn btn-primary" onclick="addStaffToBranch()">Add Staff</button>
 <h3>Stock - Full / Empty</h3><div class="flex"><select id="stockProduct"></select><input id="stockFull" type="number" placeholder="Full Qty"><input id="stockEmpty" type="number" placeholder="Empty Qty"></div>
-<button class="btn btn-primary" onclick="addStock()">Save Stock</button><div id="bdStock"></div>
+<button type="button" class="btn btn-primary" onclick="addStock()">Save Stock</button><div id="bdStock"></div>
 <h3>Expenses</h3><div class="flex"><input id="bExpName" placeholder="Fuel / Rent"><input id="bExpAmt" type="number" placeholder="Amount"></div>
-<button class="btn btn-primary" onclick="addBranchExpense()">Add Expense</button><div id="bdExpenses"></div>
+<button type="button" class="btn btn-primary" onclick="addBranchExpense()">Add Expense</button><div id="bdExpenses"></div>
 <h3>Orders</h3><div id="bdOrders"></div></div>
 
 <div id="aProducts" class="card hidden"><h2>Products</h2><input id="pName" placeholder="Name">
 <div class="flex"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"></div>
 <input id="pImg" placeholder="Photo URL"><div class="flex"><select id="pCat"><option>Cylinder</option><option>Accessory</option><option>Service</option></select><input id="pDisc" type="number" placeholder="Discount %"></div>
-<button class="btn btn-primary" onclick="addProduct()">Add Product</button><div id="prodManage"></div></div>
+<button type="button" class="btn btn-primary" onclick="addProduct()">Add Product</button><div id="prodManage"></div></div>
 
 <div id="aOrders" class="card hidden"><h2>Orders</h2>
 <select id="orderFilter" onchange="renderAll()"><option value="">All Status</option><option>Pending</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select>
@@ -141,22 +142,22 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 
 <div id="aSuppliers" class="card hidden"><h2>Suppliers & Purchases</h2>
 <div class="flex"><input id="supName" placeholder="Supplier Name"><input id="supPhone" placeholder="Supplier Phone"></div>
-<button class="btn btn-primary" onclick="addSupplier()">Add Supplier</button><div id="supplierList"></div><hr>
+<button type="button" class="btn btn-primary" onclick="addSupplier()">Add Supplier</button><div id="supplierList"></div><hr>
 <h3>Purchase Full Cylinders / Return Empties</h3>
 <select id="purSupplier"></select><select id="purProduct"></select>
 <div class="flex"><input id="purQty" type="number" placeholder="Full Qty Bought"><input id="purCost" type="number" placeholder="Cost Each"></div>
 <div class="flex"><input id="purEmpty" type="number" placeholder="Empties Returned"><input id="purPaid" type="number" placeholder="Amount Paid"></div>
-<button class="btn btn-primary" onclick="addPurchase()">Save Purchase</button><div id="purchaseList"></div></div>
+<button type="button" class="btn btn-primary" onclick="addPurchase()">Save Purchase</button><div id="purchaseList"></div></div>
 
 <div id="aShift" class="card hidden"><h2>Shift & Cash-Up</h2>
 <div class="flex"><input id="shiftUser" placeholder="Cashier / Rider Name"><input id="shiftFloat" type="number" placeholder="Opening Float"></div>
-<button class="btn btn-primary" onclick="openShift()">Open Shift</button><div id="shiftInfo"></div>
+<button type="button" class="btn btn-primary" onclick="openShift()">Open Shift</button><div id="shiftInfo"></div>
 <h3>Close Shift</h3><div class="flex"><input id="closeCash" type="number" placeholder="Cash Counted"><input id="closeMpesa" type="number" placeholder="M-Pesa Counted"></div>
-<button class="btn btn-primary" onclick="closeShift()">Close & Cash-Up</button><div id="shiftList"></div></div>
+<button type="button" class="btn btn-primary" onclick="closeShift()">Close & Cash-Up</button><div id="shiftList"></div></div>
 
 <div id="aDebts" class="card hidden"><h2>Debts</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Amount">
-<select id="debtType"><option>Debtor</option><option>Creditor</option></select><button class="btn btn-primary" onclick="addDebt()">Add</button><div id="debtList"></div></div>
-<div id="aReports" class="card hidden"><h2>Reports</h2><button class="btn btn-primary" onclick="report()">Generate</button><div id="reportOut"></div></div>
+<select id="debtType"><option>Debtor</option><option>Creditor</option></select><button type="button" class="btn btn-primary" onclick="addDebt()">Add</button><div id="debtList"></div></div>
+<div id="aReports" class="card hidden"><h2>Reports</h2><button type="button" class="btn btn-primary" onclick="report()">Generate</button><div id="reportOut"></div></div>
 <div id="aAudit" class="card hidden"><h2>Audit Logs</h2><div id="auditList"></div></div>
 
 <div id="aSettings" class="card hidden"><h2>Admin Settings</h2>
@@ -164,25 +165,25 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 <label><input type="checkbox" id="stkToggle" style="width:auto;height:auto" onchange="DB.stk=this.checked;save();renderAll()"> Enable STK Push</label><br>
 <label><input type="checkbox" id="etimsToggle" style="width:auto;height:auto" onchange="DB.etims=this.checked;save();renderAll()"> Enable eTIMs</label>
 <h3>Admin PIN (Delete / Discount)</h3><input id="adminPinInput" placeholder="Admin PIN">
-<button class="btn" onclick="DB.adminPin=adminPinInput.value;save();alert('PIN saved')">Save PIN</button>
+<button type="button" class="btn" onclick="DB.adminPin=adminPinInput.value;save();alert('PIN saved')">Save PIN</button>
 <h3>Delivery Points</h3><div class="flex"><input id="dpName" placeholder="Name"><input id="dpFee" type="number" placeholder="Fee"></div>
-<button class="btn btn-primary" onclick="addDeliveryPoint()">Add Delivery Point</button><div id="dpList"></div>
+<button type="button" class="btn btn-primary" onclick="addDeliveryPoint()">Add Delivery Point</button><div id="dpList"></div>
 <h3>Call / WhatsApp / QR Link</h3><label>Call Number</label><input id="callNum"><label>WhatsApp Number</label><input id="waNum">
 <label>Shop Link for QR</label><input id="shopLink"><label>Logo URL</label><input id="logoUrl">
-<button class="btn btn-primary" onclick="saveShop()">Save Contact</button>
+<button type="button" class="btn btn-primary" onclick="saveShop()">Save Contact</button>
 <h3>Password Recovery</h3><input id="recPhone" placeholder="Recovery Phone"><input id="recCode" placeholder="Recovery Code">
-<button class="btn" onclick="DB.recoveryPhone=recPhone.value;DB.recoveryCode=recCode.value;save();alert('Saved')">Save Recovery</button>
+<button type="button" class="btn" onclick="DB.recoveryPhone=recPhone.value;DB.recoveryCode=recCode.value;save();alert('Saved')">Save Recovery</button>
 <h3>Change Admin Password</h3><input id="oldPass" type="password" placeholder="Old"><input id="newPass" type="password" placeholder="New">
-<button class="btn" onclick="changeAdminPass()">Change</button>
+<button type="button" class="btn" onclick="changeAdminPass()">Change</button>
 <h3>Backup / Restore</h3>
-<button class="btn btn-primary" onclick="downloadBackup()">Download Backup</button>
-<input type="file" id="backupFile" accept=".json"><button class="btn" onclick="restoreBackup()">Restore Backup</button>
+<button type="button" class="btn btn-primary" onclick="downloadBackup()">Download Backup</button>
+<input type="file" id="backupFile" accept=".json"><button type="button" class="btn" onclick="restoreBackup()">Restore Backup</button>
 <h3>Product Photo</h3><select id="photoProduct"></select><input type="file" id="photoUpload" accept="image/*">
-<button class="btn btn-primary" onclick="uploadPhoto()">Upload Photo</button><div id="photoList"></div>
+<button type="button" class="btn btn-primary" onclick="uploadPhoto()">Upload Photo</button><div id="photoList"></div>
 </div></div>
 
-<button class="callbtn" onclick="location.href='tel:'+DB.call">📞</button>
-<button class="wabtn" onclick="openWA()">💬</button>
+<button type="button" class="callbtn" onclick="location.href='tel:'+DB.call">📞</button>
+<button type="button" class="wabtn" onclick="openWA()">💬</button>
 
 <script>
 const FALLBACK='https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400';
@@ -208,13 +209,17 @@ function askPin(){return prompt('Enter Admin PIN')===DB.adminPin}
 function show(p){['shopPage','cartPage','loginPage','adminPage','riderPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');scrollTo(0,0)}
 function setLang(l){lang=l;document.querySelectorAll('[data-en]').forEach(e=>e.innerText=l=='sw'?e.dataset.sw:e.dataset.en);renderAll()}
 function statusLabel(s){return lang=='sw'?({'Pending':'Inasubiri','Out for Delivery':'Imetoka','Delivered':'Imefika','Cancelled':'Imefutwa'}[s]||s):s}
-function showLogin(m){loginMode=m;loginTitle.innerText=m=='admin'?'Admin Login':'Team / Rider Login';
-let r=JSON.parse(localStorage.getItem('gasRemember')||'null');if(r&&r.mode==m){lgUser.value=r.user;lgPass.value=r.pass;rememberMe.checked=true}show('login')}
+function showLogin(m){loginMode=m;document.getElementById('loginTitle').innerText=m=='admin'?'Admin Login':'Team / Rider Login';
+document.getElementById('loginMsg').innerText='';
+let r=JSON.parse(localStorage.getItem('gasRemember')||'null');
+if(r&&r.mode==m){document.getElementById('lgUser').value=r.user;document.getElementById('lgPass').value=r.pass;document.getElementById('rememberMe').checked=true}
+show('login')}
 function findStaff(u,p){for(let b of DB.branches){let s=b.staff.find(x=>x.user==u&&x.pass==p);if(s)return{staff:s,branch:b}}return null}
-function doLogin(){let u=lgUser.value,p=lgPass.value,found=findStaff(u,p);
+function doLogin(){let u=document.getElementById('lgUser').value.trim(),p=document.getElementById('lgPass').value.trim(),found=findStaff(u,p);
 let ok=(loginMode=='admin'&&u=='admin'&&p==DB.adminPass)||(loginMode=='team'&&found);
-if(!ok)return loginMsg.innerText='Wrong username or password';
-if(rememberMe.checked)localStorage.setItem('gasRemember',JSON.stringify({mode:loginMode,user:u,pass:p}));else localStorage.removeItem('gasRemember');
+if(!ok){document.getElementById('loginMsg').innerText='Wrong username or password / Jina au nenosiri si sahihi';return}
+if(document.getElementById('rememberMe').checked)localStorage.setItem('gasRemember',JSON.stringify({mode:loginMode,user:u,pass:p}));
+else localStorage.removeItem('gasRemember');
 log('Login '+u);
 if(loginMode=='team'&&found.staff.role.toLowerCase().includes('rider')){currentRider=found.staff;show('rider');renderAll()}
 else{currentRider=null;show('admin');aTab('Dash')}}
@@ -224,7 +229,6 @@ if(loginMode=='admin')DB.adminPass=np;else{let u=prompt('Username');DB.branches.
 save();alert('Password changed')}
 function logout(){currentRider=null;show('shop')}
 function aTab(t){['Dash','Branches','BranchDetail','Products','Orders','Customers','Suppliers','Shift','Debts','Reports','Audit','Settings'].forEach(x=>document.getElementById('a'+x).classList.add('hidden'));document.getElementById('a'+t).classList.remove('hidden');renderAll()}
-/* A: Stock Full/Empty */
 function mainBranch(){return DB.branches.find(b=>b.isMain)||DB.branches[0]}
 function getStock(b,pid){let s=b.stock.find(x=>x.pid==pid);if(!s){s={pid,full:0,empty:0};b.stock.push(s)}if(s.qty!==undefined){s.full=s.qty;delete s.qty}if(s.empty===undefined)s.empty=0;return s}
 function deductStock(items,type){let b=mainBranch(),warn=[];
@@ -236,8 +240,8 @@ let s=getStock(b,pid);s.full++;if(o.saleType=='Exchange')s.empty=Math.max(0,s.em
 function ridersList(){let r=[];DB.branches.forEach(b=>b.staff.forEach(s=>{if(s.role.toLowerCase().includes('rider'))r.push(s)}));return r}
 function setOrderStatus(id,status){let o=DB.orders.find(x=>x.id==id);if(!o)return;
 if(status=='Delivered'&&o.status!='Delivered'){
-let pin=prompt(lang=='sw'?'Weka PIN ya mteja ya kuthibitisha delivery':'Enter customer delivery PIN');
-if(pin!==o.deliveryPin)return alert(lang=='sw'?'PIN si sahihi, haijafika':'Wrong PIN, not delivered')}
+let pin=prompt(lang=='sw'?'Weka PIN ya mteja':'Enter customer delivery PIN');
+if(pin!==o.deliveryPin)return alert('Wrong PIN / PIN si sahihi')}
 if(status=='Cancelled'&&o.status!='Cancelled'){if(!askPin())return alert('Wrong Admin PIN');restoreStock(o)}
 o.status=status;save();log('Order '+o.no+' -> '+status);renderAll()}
 function assignRider(id,user){DB.orders.find(x=>x.id==id).rider=user;save();renderAll()}
@@ -250,11 +254,11 @@ ${o.items} - <b>Ksh ${Math.round(o.total)}</b>${o.deposit?` (Deposit Ksh ${o.dep
 Cash: Ksh ${o.cashPaid||0} | M-Pesa: Ksh ${o.mpesaPaid||0} ${o.mpesaCode?'('+o.mpesaCode+')':''} | ${o.pay}<br>
 Delivery: ${o.delivery||''} | ${o.loc||''} | Rider: ${o.rider||'-'} | Points: ${o.points||0}
 <div class="toolbar" style="margin-top:10px">
-<button class="btn btn-small" onclick="setOrderStatus(${o.id},'Pending')">Pending</button>
-<button class="btn btn-small" onclick="setOrderStatus(${o.id},'Out for Delivery')">Out / Imetoka</button>
-<button class="btn btn-small btn-primary" onclick="setOrderStatus(${o.id},'Delivered')">Delivered / Imefika</button>
-${admin?`<button class="btn btn-small btn-danger" onclick="setOrderStatus(${o.id},'Cancelled')">Cancel</button>`:''}
-<button class="btn btn-small" onclick="notifyBuyer(${o.id})">WhatsApp Buyer</button></div>
+<button type="button" class="btn btn-small" onclick="setOrderStatus(${o.id},'Pending')">Pending</button>
+<button type="button" class="btn btn-small" onclick="setOrderStatus(${o.id},'Out for Delivery')">Out / Imetoka</button>
+<button type="button" class="btn btn-small btn-primary" onclick="setOrderStatus(${o.id},'Delivered')">Delivered / Imefika</button>
+${admin?`<button type="button" class="btn btn-small btn-danger" onclick="setOrderStatus(${o.id},'Cancelled')">Cancel</button>`:''}
+<button type="button" class="btn btn-small" onclick="notifyBuyer(${o.id})">WhatsApp Buyer</button></div>
 ${admin?`<label>Assign Rider</label><select onchange="assignRider(${o.id},this.value)"><option value="">Select Rider</option>${ridersList().map(r=>`<option value="${r.user}" ${o.rider==r.user?'selected':''}>${r.name}</option>`).join('')}</select>`:''}</div>`}
 function trackMyOrder(){let q=trackOrder.value.trim().toLowerCase();
 let o=DB.orders.filter(x=>x.no.toLowerCase()==q||(x.phone||'').includes(q)).pop();
@@ -264,7 +268,6 @@ let mine=DB.orders.filter(o=>o.rider==currentRider.user);
 rPending.innerText=mine.filter(o=>o.status=='Pending').length;rOut.innerText=mine.filter(o=>o.status=='Out for Delivery').length;
 rDelivered.innerText=mine.filter(o=>o.status=='Delivered').length;
 riderOrders.innerHTML=mine.length?mine.slice().reverse().map(o=>orderCard(o,false)).join(''):'No deliveries assigned'}
-/* C: Customers, loyalty, reminders */
 function customers(){let map={};DB.orders.filter(o=>o.status!='Cancelled').forEach(o=>{let k=o.phone||o.name;
 if(!map[k])map[k]={name:o.name,phone:o.phone,orders:[],total:0,points:0,deposit:0};
 map[k].orders.push(o);map[k].total+=o.total;map[k].points+=o.points||0;map[k].deposit+=o.deposit||0});return Object.values(map)}
@@ -277,8 +280,7 @@ customerList.innerHTML=customers().map(c=>{let last=c.orders[c.orders.length-1];
 let due=new Date(last.id);due.setDate(due.getDate()+days);
 return `<div class="order-card"><b>${c.name}</b> - ${c.phone||''}<br>Orders: ${c.orders.length} | Spent: Ksh ${Math.round(c.total)} | Points: ${c.points} | Deposit Held: Ksh ${c.deposit}<br>
 Last: ${last.date} - ${last.items}<br>Reminder due: ${due.toLocaleDateString()}
-<div class="toolbar" style="margin-top:8px"><button class="btn btn-small btn-primary" onclick="remindCustomer('${c.phone}','${c.name}','${last.items}')">WhatsApp Reminder</button></div></div>`}).join('')||'No customers yet'}
-/* A: Suppliers */
+<div class="toolbar" style="margin-top:8px"><button type="button" class="btn btn-small btn-primary" onclick="remindCustomer('${c.phone}','${c.name}','${last.items}')">WhatsApp Reminder</button></div></div>`}).join('')||'No customers yet'}
 function addSupplier(){if(supName.value){DB.suppliers.push({id:Date.now(),name:supName.value,phone:supPhone.value,debt:0});supName.value=supPhone.value='';save();renderAll()}}
 function addPurchase(){let sup=DB.suppliers.find(s=>s.id==purSupplier.value);let p=DB.products.find(x=>x.id==purProduct.value);
 let qty=+purQty.value||0,cost=+purCost.value||0,empty=+purEmpty.value||0,paid=+purPaid.value||0,total=qty*cost;
@@ -286,7 +288,6 @@ let st=getStock(mainBranch(),p.id);st.full+=qty;st.empty=Math.max(0,st.empty-emp
 sup.debt+=(total-paid);
 DB.purchases.push({date:new Date().toLocaleString(),supplier:sup.name,product:p.name,qty,cost,empty,total,paid});
 save();log('Purchase '+p.name+' x'+qty);renderAll();alert('Stock updated. Supplier debt: Ksh '+sup.debt)}
-/* B: Shift */
 function openShift(){DB.currentShift={user:shiftUser.value||'Cashier',float:+shiftFloat.value||0,opened:new Date().toLocaleString(),startOrder:DB.orders.length};save();renderAll()}
 function closeShift(){if(!DB.currentShift)return alert('Open shift first');
 let orders=DB.orders.slice(DB.currentShift.startOrder).filter(o=>o.status!='Cancelled');
@@ -297,16 +298,14 @@ countedCash:+closeCash.value||0,countedMpesa:+closeMpesa.value||0};
 rec.cashDiff=rec.countedCash-expCash;rec.mpesaDiff=rec.countedMpesa-expMpesa;
 DB.shifts.unshift(rec);DB.currentShift=null;save();renderAll();
 alert(`Cash expected Ksh ${expCash}, difference Ksh ${rec.cashDiff}\nM-Pesa expected Ksh ${expMpesa}, difference Ksh ${rec.mpesaDiff}`)}
-/* B: Backup */
 function downloadBackup(){let a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));
 a.download='gas-point-backup.json';a.click()}
 function restoreBackup(){let f=backupFile.files[0];if(!f)return alert('Choose backup file');
 if(!askPin())return alert('Wrong Admin PIN');
 let r=new FileReader();r.onload=e=>{try{DB=JSON.parse(e.target.result);save();renderAll();alert('Backup restored')}catch(x){alert('Invalid backup')}};r.readAsText(f)}
-/* Branches */
 function addStaffToForm(){if(!sName.value)return;tempStaff.push({name:sName.value,role:sRole.value,phone:sPhone.value,user:sUser.value,pass:sPass.value});sName.value=sRole.value=sPhone.value=sUser.value=sPass.value='';renderTempStaff()}
-function renderTempStaff(){staffFormList.innerHTML=tempStaff.map((s,i)=>`<p>${s.name} - ${s.role} (${s.user}) <button class="btn btn-small btn-danger" onclick="tempStaff.splice(${i},1);renderTempStaff()">Remove</button></p>`).join('')}
+function renderTempStaff(){staffFormList.innerHTML=tempStaff.map((s,i)=>`<p>${s.name} - ${s.role} (${s.user}) <button type="button" class="btn btn-small btn-danger" onclick="tempStaff.splice(${i},1);renderTempStaff()">Remove</button></p>`).join('')}
 function clearBranchForm(){bId.value=bName.value=bLoc.value=bPhone.value=bManager.value=bTill.value=bHours.value=bNotes.value='';tempStaff=[];renderTempStaff()}
 function saveBranch(){if(!bName.value)return alert('Branch name required');
 if(bId.value){let b=DB.branches.find(x=>x.id==bId.value);Object.assign(b,{name:bName.value,loc:bLoc.value,phone:bPhone.value,manager:bManager.value,till:bTill.value,hours:bHours.value,notes:bNotes.value,staff:tempStaff})}
@@ -323,7 +322,7 @@ function renderBranchDetail(){let b=DB.branches.find(x=>x.id==currentBranchId);i
 bdTitle.innerText=b.name+(b.isMain?' (Main Branch)':' → Linked to Meru Town');
 bdInfo.innerHTML=`${b.loc||''}<br>Phone: ${b.phone||'-'} | Manager: ${b.manager||'-'} | Till: ${b.till||'-'}`;
 let sales=branchSales(b.id),exp=branchExp(b.id);bdSales.innerText='Ksh '+Math.round(sales);bdExp.innerText='Ksh '+exp;bdProfit.innerText='Ksh '+Math.round(sales-exp);
-bdStaff.innerHTML=b.staff.length?'<table><tr><th>Name</th><th>Role</th><th>Phone</th><th>Username</th><th></th></tr>'+b.staff.map((s,i)=>`<tr><td>${s.name}</td><td>${s.role}</td><td>${s.phone}</td><td>${s.user}</td><td><button class="btn btn-small btn-danger" onclick="removeStaff(${i})">Remove</button></td></tr>`).join('')+'</table>':'No staff';
+bdStaff.innerHTML=b.staff.length?'<table><tr><th>Name</th><th>Role</th><th>Phone</th><th>Username</th><th></th></tr>'+b.staff.map((s,i)=>`<tr><td>${s.name}</td><td>${s.role}</td><td>${s.phone}</td><td>${s.user}</td><td><button type="button" class="btn btn-small btn-danger" onclick="removeStaff(${i})">Remove</button></td></tr>`).join('')+'</table>':'No staff';
 let val=0;bdStock.innerHTML='<table><tr><th>Product</th><th>Full</th><th>Empty</th><th>Total</th><th>Value</th></tr>'+b.stock.map(s=>{let p=DB.products.find(x=>x.id==s.pid);if(!p)return '';let st=getStock(b,s.pid);val+=p.buy*st.full;
 return `<tr><td>${p.name}</td><td>${st.full}${st.full<=3?' ⚠️':''}</td><td>${st.empty}</td><td>${st.full+st.empty}</td><td>Ksh ${p.buy*st.full}</td></tr>`}).join('')+'</table>';bdStockVal.innerText='Ksh '+val;
 bdExpenses.innerHTML=b.expenses.map(e=>`<p>${e.date} - ${e.name} - Ksh ${e.amt}</p>`).join('')||'No expenses';
@@ -331,20 +330,19 @@ bdOrders.innerHTML=DB.orders.filter(o=>o.branchId==b.id).slice().reverse().map(o
 stockProduct.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
 function addStock(){let b=DB.branches.find(x=>x.id==currentBranchId);let s=getStock(b,+stockProduct.value);s.full=+stockFull.value||0;s.empty=+stockEmpty.value||0;save();renderAll()}
 function addBranchExpense(){DB.branches.find(x=>x.id==currentBranchId).expenses.push({date:new Date().toLocaleDateString(),name:bExpName.value,amt:+bExpAmt.value});save();renderAll()}
-/* Shop */
 function renderProducts(){gasGrid.innerHTML=accGrid.innerHTML=servGrid.innerHTML='';
 DB.products.forEach(pr=>{let f=Math.round(pr.sell*(1-(pr.disc||0)/100));
 let st=pr.cat=='Cylinder'?getStock(mainBranch(),pr.id):null;
 let h=`<div class="prod"><img src="${pr.img}" onerror="this.src='${FALLBACK}'"><h3>${pr.name}</h3>
 ${pr.disc?`<span class="badge">-${pr.disc}%</span>`:''}${st?`<div>Full in stock: ${st.full}</div>`:''}
 <div class="price">${pr.disc?`<span class="old">Ksh ${pr.sell}</span> `:''}Ksh ${f}</div>
-<button class="btn btn-primary" onclick="addCart(${pr.id})">${lang=='sw'?'Weka Kikapu':'Add to Cart'}</button></div>`;
+<button type="button" class="btn btn-primary" onclick="addCart(${pr.id})">${lang=='sw'?'Weka Kikapu':'Add to Cart'}</button></div>`;
 if(pr.cat=='Cylinder')gasGrid.innerHTML+=h;else if(pr.cat=='Accessory')accGrid.innerHTML+=h;else servGrid.innerHTML+=h})}
 function addCart(id){cart.push(DB.products.find(x=>x.id==id));updateCart();alert('Added / Imewekwa')}
 function cartTotalVal(){let t=cart.reduce((s,x)=>s+x.sell*(1-(x.disc||0)/100),0);
 if(saleType.value=='New')t+=(+depositAmt.value||0)*cart.filter(x=>x.cat=='Cylinder').length;return t}
 function updateCart(){cartCount.innerText=cart.length;cartTotal.innerText=Math.round(cartTotalVal());
-cartList.innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-(c.disc||0)/100))} <button class="btn btn-small" onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
+cartList.innerHTML=cart.map((c,i)=>`<p>${c.name} - Ksh ${Math.round(c.sell*(1-(c.disc||0)/100))} <button type="button" class="btn btn-small" onclick="cart.splice(${i},1);updateCart()">Remove</button></p>`).join('')||'Cart empty'}
 function receiptText(o){o=o||lastOrder||{no:'-',status:'Pending',saleType:saleType.value,deposit:saleType.value=='New'?depositAmt.value:0,delivery:cartDelivery.value,name:custName.value,phone:custPhone.value,loc:custLoc.value,items:cart.map(c=>c.name).join(', '),total:cartTotalVal(),pay:payMethod.value,cashPaid:cashPaid.value,mpesaPaid:mpesaPaid.value,mpesaCode:mpesaCode.value,deliveryPin:'----',points:0};
 return `GAS POINT SHOP RECEIPT\nOrder: ${o.no} | ${statusLabel(o.status)}\nType: ${o.saleType}${o.deposit?'\nDeposit: Ksh '+o.deposit:''}\nDelivery: ${o.delivery}\nName: ${o.name}\nPhone: ${o.phone}\nLocation: ${o.loc}\nItems: ${o.items}\nTotal: Ksh ${Math.round(o.total)}\nCash: Ksh ${o.cashPaid||0} | M-Pesa: Ksh ${o.mpesaPaid||0} ${o.mpesaCode||''}\nDelivery PIN: ${o.deliveryPin}\nLoyalty Points Earned: ${o.points||0}${DB.etims?'\neTIMs Receipt':''}\nAsante sana`}
 function showReceipt(){receiptArea.innerHTML=`<div class="card"><h2>GAS POINT SHOP</h2><pre style="white-space:pre-wrap;font-family:Arial">${receiptText()}</pre></div>`}
@@ -393,8 +391,8 @@ let pays=[];if(DB.stk)pays.push('M-Pesa STK Push');pays.push('M-Pesa Till','Cash
 payMethod.innerHTML=pays.map(p=>`<option>${p}</option>`).join('');
 followMsg.value=DB.follow;callNum.value=DB.call;waNum.value=DB.wa;shopLink.value=DB.shopLink||'';recPhone.value=DB.recoveryPhone;recCode.value=DB.recoveryCode;adminPinInput.value=DB.adminPin;
 stkToggle.checked=DB.stk;etimsToggle.checked=DB.etims;
-dpList.innerHTML=DB.deliveryPoints.map((d,i)=>`<p>${d.name} - Ksh ${d.fee} <button class="btn btn-small" onclick="editDeliveryPoint(${i})">Edit</button> <button class="btn btn-small btn-danger" onclick="DB.deliveryPoints.splice(${i},1);save();renderAll()">Remove</button></p>`).join('');
-branchGrid.innerHTML=DB.branches.map(b=>`<div class="branch-card"><h3>${b.name}${b.isMain?' (Main)':''}</h3><p>${b.loc||''}<br>${b.isMain?'Main Branch':'Linked to Meru Town'}<br>Staff: ${b.staff.length}<br>Profit: Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</p><button class="btn btn-primary" onclick="openBranch(${b.id})">Open Branch</button><button class="btn" onclick="editBranch(${b.id})">Edit</button><button class="btn btn-danger" onclick="deleteBranch(${b.id})">Delete</button></div>`).join('');
+dpList.innerHTML=DB.deliveryPoints.map((d,i)=>`<p>${d.name} - Ksh ${d.fee} <button type="button" class="btn btn-small" onclick="editDeliveryPoint(${i})">Edit</button> <button type="button" class="btn btn-small btn-danger" onclick="DB.deliveryPoints.splice(${i},1);save();renderAll()">Remove</button></p>`).join('');
+branchGrid.innerHTML=DB.branches.map(b=>`<div class="branch-card"><h3>${b.name}${b.isMain?' (Main)':''}</h3><p>${b.loc||''}<br>${b.isMain?'Main Branch':'Linked to Meru Town'}<br>Staff: ${b.staff.length}<br>Profit: Ksh ${Math.round(branchSales(b.id)-branchExp(b.id))}</p><button type="button" class="btn btn-primary" onclick="openBranch(${b.id})">Open Branch</button><button type="button" class="btn" onclick="editBranch(${b.id})">Edit</button><button type="button" class="btn btn-danger" onclick="deleteBranch(${b.id})">Delete</button></div>`).join('');
 renderBranchDetail();
 supplierList.innerHTML=DB.suppliers.map(s=>`<p><b>${s.name}</b> ${s.phone} - Debt: Ksh ${s.debt}</p>`).join('');
 purSupplier.innerHTML=DB.suppliers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
@@ -408,7 +406,7 @@ debtList.innerHTML=DB.debts.map(d=>`<p>${d.name} - Ksh ${d.amt} - ${d.type}</p>`
 auditList.innerHTML=DB.audit.map(a=>`<p>${a}</p>`).join('');
 photoProduct.innerHTML=DB.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
 photoList.innerHTML=DB.products.map(p=>`<p>${p.name} <img src="${p.img}" width="50"></p>`).join('');
-prodManage.innerHTML=DB.products.map(p=>`<div class="card"><b>${p.name}</b><div class="flex"><input id="buy${p.id}" type="number" value="${p.buy}"><input id="sell${p.id}" type="number" value="${p.sell}"></div><input id="img${p.id}" value="${p.img}"><button class="btn btn-primary" onclick="saveEdit(${p.id})">Save</button> <button class="btn btn-danger" onclick="delProd(${p.id})">Delete</button></div>`).join('');
+prodManage.innerHTML=DB.products.map(p=>`<div class="card"><b>${p.name}</b><div class="flex"><input id="buy${p.id}" type="number" value="${p.buy}"><input id="sell${p.id}" type="number" value="${p.sell}"></div><input id="img${p.id}" value="${p.img}"><button type="button" class="btn btn-primary" onclick="saveEdit(${p.id})">Save</button> <button type="button" class="btn btn-danger" onclick="delProd(${p.id})">Delete</button></div>`).join('');
 let main=mainBranch();main.stock.forEach(s=>getStock(main,s.pid));
 let full=main.stock.reduce((s,x)=>s+x.full,0),empty=main.stock.reduce((s,x)=>s+x.empty,0);
 let low=main.stock.filter(s=>s.full<=3).map(s=>{let p=DB.products.find(x=>x.id==s.pid);return p?p.name+' Full: '+s.full:''});
@@ -416,5 +414,15 @@ lowStock.innerHTML=low.length?`<p><b>⚠️ Reorder Alert:</b> ${low.join(', ')}
 let sales=DB.orders.filter(o=>o.status!='Cancelled').reduce((s,o)=>s+o.total,0),exp=DB.branches.reduce((s,b)=>s+branchExp(b.id),0);
 dToday.innerText='Ksh '+Math.round(sales);dOrders.innerText=DB.orders.length;dPending.innerText=DB.orders.filter(o=>o.status=='Pending').length;
 dFull.innerText=full;dEmpty.innerText=empty;dProfit.innerText='Ksh '+Math.round(sales-exp)}
+
+/* ADMIN + TEAM BUTTONS ACTIVATION */
+window.showLogin=showLogin;window.doLogin=doLogin;window.forgotPassword=forgotPassword;
+document.getElementById('adminBtn').addEventListener('click',function(){showLogin('admin')});
+document.getElementById('teamBtn').addEventListener('click',function(){showLogin('team')});
+document.getElementById('loginBtn').addEventListener('click',function(){doLogin()});
+document.getElementById('forgotBtn').addEventListener('click',function(){forgotPassword()});
+document.getElementById('lgPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+document.getElementById('lgUser').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+
 renderAll();updateCart();
 </script></body></html>
