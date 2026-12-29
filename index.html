@@ -57,7 +57,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .top{gap:8px}
   .nav{min-width:0;width:100%;max-width:100%}
   body{padding-bottom:84px}
-}</style></head><body>
+}
+.callbtn,.wabtn{left:auto!important;right:14px!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;padding:0!important}</style></head><body>
 
 <header><div class="top">
 <div class="logo"><img id="logoImg" alt="🔥">
@@ -85,7 +86,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 <script>
 var loginMode='admin',currentRole='customer',currentUser='';
-function showPage(id){['shopPage','cartPage','loginPage','adminPage','riderPage'].forEach(function(p){var el=document.getElementById(p);if(el)el.classList.add('hidden')});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function showPage(id){['shopPage','cartPage','loginPage','adminPage','riderPage'].forEach(function(p){var el=document.getElementById(p);if(el)el.classList.add('hidden')});document.getElementById(id).classList.remove('hidden');var hide=(id!=='shopPage');document.querySelectorAll('.callbtn,.wabtn').forEach(function(b){b.style.display=hide?'none':'block'});window.scrollTo(0,0)}
 function openMainSidebar(){document.getElementById('mainSidebar').classList.add('open');document.getElementById('mainOverlay').classList.add('open')}
 function closeMainSidebar(){var s=document.getElementById('mainSidebar'),o=document.getElementById('mainOverlay');if(s)s.classList.remove('open');if(o)o.classList.remove('open')}
 function openAdminLogin(){loginMode='admin';document.getElementById('loginTitle').innerText='Admin Login';document.getElementById('loginMsg').innerText='';showPage('loginPage')}
@@ -292,8 +293,8 @@ function doLogin(){
 <input type="file" id="backupFile" accept=".json"><button type="button" class="btn" onclick="restoreBackup()">Restore Backup</button>
 </div></div>
 
-<button type="button" class="callbtn" onclick="location.href='tel:'+DB.call">📞</button>
-<button type="button" class="wabtn" onclick="openWA()">💬</button>
+<button type="button" class="callbtn" style="position:fixed;right:14px;left:auto;bottom:76px;width:48px;height:48px;min-width:48px;max-width:48px;padding:0;margin:0;border-radius:50%;z-index:50" onclick="location.href='tel:'+DB.call">📞</button>
+<button type="button" class="wabtn" style="position:fixed;right:14px;left:auto;bottom:16px;width:48px;height:48px;min-width:48px;max-width:48px;padding:0;margin:0;border-radius:50%;z-index:50" onclick="openWA()">💬</button>
 
 <script>
 const FALLBACK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
