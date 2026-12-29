@@ -48,10 +48,27 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 .side-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;opacity:0;pointer-events:none;transition:opacity .3s}
 .side-overlay.open{opacity:1;pointer-events:auto}
 @media print{header,.callbtn,.wabtn,.toolbar{display:none!important}body{background:#fff}}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.callbtn,.wabtn{position:fixed;right:14px;width:48px;height:48px;padding:0;border-radius:50%;font-size:22px;line-height:1;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.callbtn{bottom:calc(76px + env(safe-area-inset-bottom))}
+.wabtn{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:700px){
+  h1,small{white-space:normal}
+  .top{gap:8px}
+  .nav{min-width:0;width:100%;max-width:100%}
+  body{padding-bottom:84px}
+}
+.callbtn,.wabtn{left:auto!important;right:14px!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;padding:0!important}
+#mainSidebar,.sidebar,.side-menu{position:fixed!important;left:0!important;top:0!important;width:280px!important;max-width:85vw!important;height:100dvh!important;z-index:200!important;transform:translateX(-105%)!important;transition:transform .3s!important;overflow-y:auto!important}
+#mainSidebar.open,.sidebar.open,.side-menu.open{transform:translateX(0)!important}
+.side-overlay{position:fixed!important;inset:0!important;z-index:190!important;opacity:0!important;pointer-events:none!important}
+.side-overlay.open{opacity:1!important;pointer-events:auto!important}
+body{overflow-y:auto!important}
+#shopPage,#loginPage,#adminPage,#cartPage{width:100%!important;max-width:100%!important}
 </style></head><body>
 
 <header><div class="top">
-<div class="logo"><img id="logoImg" src="https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400">
+<div class="logo"><img id="logoImg" alt="🔥">
 <div><h1>GAS POINT SHOP</h1><small>Free Delivery • Installation • All Gas Types</small></div></div>
 <nav class="nav">
 <select id="deliverySel" class="btn" onchange="deliveryPoint=this.value;cartDelivery.value=this.value"></select>
@@ -76,7 +93,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 
 <script>
 var loginMode='admin',currentRole='customer',currentUser='';
-function showPage(id){['shopPage','cartPage','loginPage','adminPage','riderPage'].forEach(function(p){var el=document.getElementById(p);if(el)el.classList.add('hidden')});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function showPage(id){['shopPage','cartPage','loginPage','adminPage','riderPage'].forEach(function(p){var el=document.getElementById(p);if(el)el.classList.add('hidden')});document.getElementById(id).classList.remove('hidden');var hide=(id!=='shopPage');document.querySelectorAll('.callbtn,.wabtn').forEach(function(b){b.style.display=hide?'none':'block'});window.scrollTo(0,0)}
 function openMainSidebar(){document.getElementById('mainSidebar').classList.add('open');document.getElementById('mainOverlay').classList.add('open')}
 function closeMainSidebar(){var s=document.getElementById('mainSidebar'),o=document.getElementById('mainOverlay');if(s)s.classList.remove('open');if(o)o.classList.remove('open')}
 function openAdminLogin(){loginMode='admin';document.getElementById('loginTitle').innerText='Admin Login';document.getElementById('loginMsg').innerText='';showPage('loginPage')}
@@ -130,9 +147,7 @@ function doLogin(){
 <h3>Total: Ksh <span id="cartTotal">0</span></h3>
 <label>Delivery Point</label><select id="cartDelivery"></select>
 <label>Payment Method</label><select id="payMethod"></select>
-<h3>Split Payment</h3><div class="flex"><div><label>Cash Paid</label><input id="cashPaid" type="number" value="0"></div>
-<div><label>M-Pesa Paid</label><input id="mpesaPaid" type="number" value="0"></div></div>
-<input id="mpesaCode" placeholder="M-Pesa Code e.g. QK12ABC345">
+<input type="hidden" id="cashPaid" value="0"><input type="hidden" id="mpesaPaid" value="0"><input type="hidden" id="mpesaCode" value="">
 <input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone Number">
 <input id="custLoc" placeholder="Exact Location">
 <div class="toolbar"><button type="button" class="btn btn-primary" onclick="checkout()">Order on WhatsApp</button>
@@ -285,11 +300,11 @@ function doLogin(){
 <input type="file" id="backupFile" accept=".json"><button type="button" class="btn" onclick="restoreBackup()">Restore Backup</button>
 </div></div>
 
-<button type="button" class="callbtn" onclick="location.href='tel:'+DB.call">📞</button>
-<button type="button" class="wabtn" onclick="openWA()">💬</button>
+<button type="button" class="callbtn" style="position:fixed;right:14px;left:auto;bottom:76px;width:48px;height:48px;min-width:48px;max-width:48px;padding:0;margin:0;border-radius:50%;z-index:50" onclick="location.href='tel:'+DB.call">📞</button>
+<button type="button" class="wabtn" style="position:fixed;right:14px;left:auto;bottom:16px;width:48px;height:48px;min-width:48px;max-width:48px;padding:0;margin:0;border-radius:50%;z-index:50" onclick="openWA()">💬</button>
 
 <script>
-const FALLBACK='https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400';
+const FALLBACK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 let DB=JSON.parse(localStorage.getItem('gasDB5')||'null');
 if(!DB){DB={products:[
 {id:1,cat:'Cylinder',name:'Pro Gas 6kg',buy:950,sell:1350,img:FALLBACK,disc:0},{id:2,cat:'Cylinder',name:'Pro Gas 13kg',buy:2400,sell:3200,img:FALLBACK,disc:10},
@@ -527,7 +542,7 @@ function renderAll(){renderProducts();renderRider();renderCustomers();applyPermi
 let link=DB.shopLink||location.href;qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(link);qrText.innerText=link;
 let dp=DB.deliveryPoints.map(d=>`<option value="${d.name}">${d.name}${d.fee?' - Ksh '+d.fee:''}</option>`).join('');
 deliverySel.innerHTML='<option value="" disabled selected>Delivery Points</option>'+dp;cartDelivery.innerHTML=dp;cartDelivery.value=deliveryPoint;
-let pays=[];if(DB.stk)pays.push('M-Pesa STK Push');pays.push('M-Pesa Till','Cash','Split Cash + M-Pesa','Card','Bank Transfer','Debt');if(DB.etims)pays.push('eTIMs Receipt');
+let pays=[];if(DB.stk)pays.push('M-Pesa STK Push');pays.push('M-Pesa Till','Cash','Card','Bank Transfer','Debt');if(DB.etims)pays.push('eTIMs Receipt');
 payMethod.innerHTML=pays.map(p=>`<option>${p}</option>`).join('');
 followMsg.value=DB.follow;callNum.value=DB.call;waNum.value=DB.wa;shopLink.value=DB.shopLink||'';recPhone.value=DB.recoveryPhone;recCode.value=DB.recoveryCode;adminPinInput.value=DB.adminPin;
 stkToggle.checked=DB.stk;etimsToggle.checked=DB.etims;
@@ -859,5 +874,237 @@ if(btn){btn.click();alert(name+' added to cart')}
 else alert(name+' not found in products below.');
 },true);
 </script>
-</body>
-</html>
+<script>
+let norm=p=>(p||'').replace(/\D/g,'').slice(-9);
+let first=n=>(n||'').trim().toLowerCase().split(/\s+/)[0];
+
+setInterval(()=>{
+// Add phone field to Check Debt
+let h=[...document.querySelectorAll('h1,h2,h3')].find(e=>e.innerText.trim()=='Check Debt');
+if(h&&!document.getElementById('debtPhone')){
+let nameIn=h.parentElement.querySelector('input');
+let phone=document.createElement('input');
+phone.id='debtPhone';phone.placeholder='Phone Number e.g. 0712345678';
+phone.style.cssText=nameIn.style.cssText;
+nameIn.after(phone);
+let out=document.createElement('div');out.id='debtResult';
+out.style.cssText='margin-top:12px;font-weight:700';
+h.parentElement.appendChild(out);
+}
+// Add phone field to Admin Debts form
+let dh=[...document.querySelectorAll('h1,h2,h3')].find(e=>e.offsetParent&&e.innerText.trim()=='Debts');
+if(dh&&!document.getElementById('adminDebtPhone')){
+let inputs=dh.parentElement.querySelectorAll('input');
+if(inputs.length){
+let p=document.createElement('input');
+p.id='adminDebtPhone';p.placeholder='Debtor Phone Number';
+inputs[inputs.length-1].after(p);
+}}
+},500);
+
+// Save admin debt with phone
+document.addEventListener('click',e=>{
+if(!/save debt|add debt/i.test(e.target.innerText))return;
+let box=e.target.parentElement;
+let vals=[...box.querySelectorAll('input')].map(i=>i.value);
+let phone=document.getElementById('adminDebtPhone')?.value||'';
+let amount=vals.find(v=>/^\d+$/.test(v.replace(/,/g,'')))||'0';
+let name=vals.find(v=>v&&isNaN(v)&&norm(v).length<9)||'';
+if(name&&phone){
+let all=JSON.parse(localStorage.getItem('gpsDebts')||'[]');
+all.push({name,phone,amount:+amount.replace(/,/g,'')});
+localStorage.setItem('gpsDebts',JSON.stringify(all));
+}
+},true);
+
+// Check debt by first name + phone
+document.addEventListener('click',e=>{
+if(e.target.innerText.trim()!='Check')return;
+let box=e.target.closest('div').parentElement;
+let name=box.querySelector('input').value;
+let phone=document.getElementById('debtPhone')?.value||'';
+if(!name||norm(phone).length<9){alert('Enter your first name and phone number');return}
+e.stopImmediatePropagation();e.preventDefault();
+let debts=JSON.parse(localStorage.getItem('gpsDebts')||'[]');
+// Also read debts saved by the original admin system
+Object.keys(localStorage).forEach(k=>{
+try{let v=JSON.parse(localStorage.getItem(k));
+if(Array.isArray(v))v.forEach(o=>{
+if(o&&o.name&&(o.amount||o.balance||o.debt)&&o.phone)
+debts.push({name:o.name,phone:o.phone,amount:+(o.amount||o.balance||o.debt)})});
+}catch(err){}
+});
+let mine=debts.filter(d=>first(d.name)==first(name)&&norm(d.phone)==norm(phone));
+let total=mine.reduce((s,d)=>s+d.amount,0);
+document.getElementById('debtResult').innerHTML=mine.length?
+`Hello ${name}, your debt balance is <span style="color:#dc2626">Ksh ${total.toLocaleString()}</span>`:
+'No debt found for that name and phone number.';
+},true);
+</script>
+<script>
+// Hide duplicate empty Customer Orders box
+setInterval(()=>{
+document.querySelectorAll('h1,h2,h3,div').forEach(e=>{
+if(e.children.length<4&&e.innerText&&e.innerText.includes('Customer Orders')&&e.innerText.includes('No orders yet')){
+let box=e;
+while(box.parentElement&&box.parentElement.innerText.trim().length<80)box=box.parentElement;
+box.style.display='none';
+}});
+// Restore saved statuses
+let saved=JSON.parse(localStorage.getItem('gpsOrderStatus')||'{}');
+document.querySelectorAll('*').forEach(e=>{
+if(e.children.length==0&&/^GP-\d+$/.test(e.innerText.trim())&&saved[e.innerText.trim()]){
+let card=e;while(card.parentElement&&!card.innerText.includes('Assign Rider'))card=card.parentElement;
+card.querySelectorAll('*').forEach(b=>{
+if(b.children.length==0&&['Pending','Out for Delivery','Delivered','Cancelled'].includes(b.innerText.trim()))
+b.innerText=saved[e.innerText.trim()];
+});}});
+},600);
+
+// Make status buttons work
+document.addEventListener('click',e=>{
+let status=e.target.innerText?.trim();
+if(!['Pending','Out for Delivery','Delivered','Cancel'].includes(status))return;
+let card=e.target;
+while(card.parentElement&&!/GP-\d+/.test(card.innerText))card=card.parentElement;
+let id=card.innerText.match(/GP-\d+/)[0];
+let newStatus=status=='Cancel'?'Cancelled':status;
+card.querySelectorAll('*').forEach(b=>{
+if(b.children.length==0&&['Pending','Out for Delivery','Delivered','Cancelled'].includes(b.innerText.trim()))
+b.innerText=newStatus;
+});
+let saved=JSON.parse(localStorage.getItem('gpsOrderStatus')||'{}');
+saved[id]=newStatus;
+localStorage.setItem('gpsOrderStatus',JSON.stringify(saved));
+// Also update original orders in storage
+Object.keys(localStorage).forEach(k=>{
+try{let v=JSON.parse(localStorage.getItem(k));
+if(Array.isArray(v)){let changed=false;
+v.forEach(o=>{if(o&&(o.id==id||o.orderId==id||o.code==id)){o.status=newStatus;changed=true}});
+if(changed)localStorage.setItem(k,JSON.stringify(v));}
+}catch(err){}
+});
+alert(id+' is now '+newStatus);
+},true);
+
+// Make All Status filter work
+document.addEventListener('change',e=>{
+if(e.target.tagName!='SELECT')return;
+let val=e.target.value;
+document.querySelectorAll('*').forEach(el=>{
+if(el.children.length==0&&/^GP-\d+$/.test(el.innerText.trim())){
+let card=el;while(card.parentElement&&!card.innerText.includes('Assign Rider'))card=card.parentElement;
+card.style.display=(!val||val=='All Status'||card.innerText.includes(val))?'':'none';
+}});
+});
+</script>
+<script>
+setInterval(()=>{
+// Restore admin button labels
+document.querySelectorAll('button').forEach(b=>{
+let card=b;while(card.parentElement&&!/GP-\d+/.test(card.innerText))card=card.parentElement;
+if(!card.innerText.includes('Assign Rider'))return;
+let btns=[...card.querySelectorAll('button')].filter(x=>x.offsetParent);
+let labels=['Pending','Out for Delivery','Delivered','Cancel','Receipt','WhatsApp Buyer'];
+btns.forEach((x,i)=>{if(labels[i]&&['Pending','Out for Delivery','Delivered','Cancelled'].includes(x.innerText.trim()))x.innerText=labels[i]});
+});
+
+// Clean buyer Track My Order
+let h=[...document.querySelectorAll('h1,h2,h3')].find(e=>e.offsetParent&&e.innerText.trim()=='Track My Order');
+if(!h)return;
+let section=h.parentElement;
+section.querySelectorAll('button').forEach(b=>{
+if(['Track','Cancel Order','OK'].includes(b.innerText.trim()))return;
+if(/Pending|Out for Delivery|Delivered|Cancel|Receipt|WhatsApp Buyer/.test(b.innerText))
+b.style.display='none';
+});
+let idEl=[...section.querySelectorAll('*')].find(e=>e.children.length==0&&/^GP-\d+$/.test(e.innerText.trim()));
+if(!idEl||section.querySelector('.buyerStatus'))return;
+let card=idEl;
+while(card.parentElement&&card.parentElement!==section)card=card.parentElement;
+let saved=JSON.parse(localStorage.getItem('gpsOrderStatus')||'{}');
+let status=saved[idEl.innerText.trim()]||'Pending';
+let steps=['Pending','Out for Delivery','Delivered'];
+let idx=steps.indexOf(status);
+let bar=document.createElement('div');
+bar.className='buyerStatus';
+bar.style.cssText='margin:16px 0;padding:14px;background:#f8fafc;border-radius:10px';
+bar.innerHTML=status=='Cancelled'
+?'<b style="color:#dc2626">❌ This order was cancelled.</b>'
+:steps.map((s,i)=>`<span style="font-weight:${i<=idx?'800':'400'};color:${i<=idx?'#15803d':'#94a3b8'}">${i<=idx?'●':'○'} ${s}</span>`).join(' &nbsp;→&nbsp; ')
++`<div style="margin-top:8px;color:#475569">${status=='Pending'?'We have received your order and are preparing it.':status=='Out for Delivery'?'Your gas is on the way. Please keep your phone close.':'Delivered. Thank you for choosing Gas Point.'}</div>`;
+card.appendChild(bar);
+
+let actions=document.createElement('div');
+actions.style.cssText='display:flex;gap:10px;margin-top:12px';
+if(status=='Pending'){
+let cancel=document.createElement('button');
+cancel.innerText='Cancel Order';
+cancel.style.cssText='flex:1;padding:12px;border:1px solid #dc2626;color:#dc2626;background:#fff;border-radius:8px;font-weight:700;cursor:pointer';
+cancel.onclick=()=>{
+if(!confirm('Cancel this order?'))return;
+saved[idEl.innerText.trim()]='Cancelled';
+localStorage.setItem('gpsOrderStatus',JSON.stringify(saved));
+location.reload();
+};
+actions.appendChild(cancel);
+}
+let ok=document.createElement('button');
+ok.innerText='OK';
+ok.style.cssText='flex:1;padding:12px;border:0;color:#fff;background:#1e3a5f;border-radius:8px;font-weight:700;cursor:pointer';
+ok.onclick=()=>{card.style.display='none';section.querySelector('input').value=''};
+actions.appendChild(ok);
+card.appendChild(actions);
+},500);
+</script>
+<style>
+button{font-size:15px}
+</style>
+<script>
+setInterval(()=>{
+document.querySelectorAll('button').forEach(b=>{
+if(['Order Refill','Add to Cart','Order Now'].includes(b.innerText.trim())){
+b.style.cssText='display:block;width:100%;padding:13px;margin-top:10px;background:#15803d;color:#fff;border:0;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer';
+}});
+// Stop heading hiding under header
+document.querySelectorAll('h1,h2').forEach(h=>{
+if(h.innerText.includes('Refill Prices')){
+h.style.marginTop='90px';
+h.style.position='relative';
+h.style.zIndex='1';
+}});
+},500);
+</script>
+<style>
+#sideBar{display:none!important}
+body{padding-left:0!important}
+.mySidebar{position:fixed!important;left:0!important;top:0!important;height:100%!important;width:235px!important;background:#12263f!important;z-index:10000!important;padding:76px 14px 20px!important;box-shadow:3px 0 16px rgba(0,0,0,.35);overflow-y:auto}
+.mySidebar button{display:block!important;width:100%!important;text-align:left!important;background:transparent!important;color:#fff!important;border:0!important;padding:13px 12px!important;margin:2px 0!important;border-radius:9px!important;font-size:15px!important;cursor:pointer}
+.mySidebar button:hover{background:#1e3a5f!important}
+</style>
+<style>
+html,body{overflow-x:hidden!important;max-width:100%!important}
+*{box-sizing:border-box!important}
+img{max-width:100%!important}
+header{width:100%!important;padding:12px!important}
+.top{display:flex!important;flex-wrap:wrap!important;gap:10px!important;width:100%!important}
+.logo{flex:1 1 100%!important;min-width:0!important}
+.logo h1{font-size:20px!important;white-space:normal!important}
+.logo small{white-space:normal!important}
+.nav{display:grid!important;grid-template-columns:1.4fr 1fr 1fr 52px!important;
+  gap:8px!important;width:100%!important;min-width:0!important;
+  max-width:100%!important;margin:0!important}
+.nav .btn,.nav select,.nav button{width:100%!important;min-width:0!important;
+  margin:0!important;padding:0 4px!important;font-size:13px!important}
+.card{margin:12px!important;width:auto!important;max-width:calc(100% - 24px)!important}
+.grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+.prod{min-width:0!important;padding:10px!important}
+.prod h3{font-size:15px!important}
+input,select,textarea{max-width:100%!important;font-size:16px!important}
+table{display:block!important;overflow-x:auto!important;max-width:100%!important}
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr 1fr!important}
+  .logo h1{font-size:18px!important}
+  .nav{grid-template-columns:1.3fr .9fr .9fr 48px!important}
+}
+ </style></body></html>
