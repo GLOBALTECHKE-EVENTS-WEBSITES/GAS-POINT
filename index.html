@@ -51,7 +51,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5e7eb;
 </style></head><body>
 
 <header><div class="top">
-<div class="logo"><img id="logoImg" src="https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400">
+<div class="logo"><img id="logoImg" <img id="logoImg" alt="🔥">>
 <div><h1>GAS POINT SHOP</h1><small>Free Delivery • Installation • All Gas Types</small></div></div>
 <nav class="nav">
 <select id="deliverySel" class="btn" onchange="deliveryPoint=this.value;cartDelivery.value=this.value"></select>
@@ -287,7 +287,7 @@ function doLogin(){
 <button type="button" class="wabtn" onclick="openWA()">💬</button>
 
 <script>
-const FALLBACK='https://shrijigases.com/wp-content/uploads/2023/06/lpg.jpg?w=400';
+const FALLBACK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 let DB=JSON.parse(localStorage.getItem('gasDB5')||'null');
 if(!DB){DB={products:[
 {id:1,cat:'Cylinder',name:'Pro Gas 6kg',buy:950,sell:1350,img:FALLBACK,disc:0},{id:2,cat:'Cylinder',name:'Pro Gas 13kg',buy:2400,sell:3200,img:FALLBACK,disc:10},
@@ -1118,4 +1118,136 @@ table{display:block!important;overflow-x:auto!important;max-width:100%!important
   .logo h1{font-size:18px!important}
   .nav{grid-template-columns:1.3fr .9fr .9fr 48px!important}
 }
-</style></body></html>
+</style><style>
+html body.mySidebar{
+  position:static!important;width:auto!important;height:auto!important;
+  padding:0 0 30px!important;box-shadow:none!important;
+  overflow:visible!important;background:#16a34a!important;
+}
+</style>
+<script>
+document.body.classList.remove('mySidebar');
+setInterval(function(){
+  document.body.classList.remove('mySidebar');
+},300);
+</script><style>
+.card{max-width:760px!important;margin:8px auto!important;padding:10px!important;border-radius:12px!important}
+#cats .card,#refill .card{margin:0!important;max-width:none!important}
+.stat,.order-card,.branch-card{padding:8px!important;margin:4px 0!important;border-radius:10px!important;font-size:13px!important}
+.flex{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.stat{flex:1 1 120px!important;min-width:120px!important;text-align:center}
+.grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+#cats .grid{grid-template-columns:1fr 1fr!important}
+.prod{height:auto!important;min-height:0!important;padding:8px!important;border-radius:12px!important}
+.prod img,#refill img{height:60px!important}
+#refill .card>div{height:60px!important;font-size:17px!important}
+.card img{max-height:140px!important}
+#qrImg{width:120px!important;height:120px!important}
+h2{font-size:18px!important;margin:4px 0 8px!important}
+h3{font-size:14px!important;margin:4px 0 2px!important}
+.price{font-size:15px!important}
+.btn,button{min-height:36px!important;height:auto!important;padding:7px 10px!important;font-size:13px!important}
+input,select,textarea{padding:8px!important;font-size:14px!important;max-width:100%!important}
+.toolbar{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.toolbar .btn{flex:1!important;width:auto!important;margin:0!important}
+@media(max-width:700px){
+  .card{margin:8px 10px!important}
+  #cats .card,#refill .card{margin:0!important}
+  .grid{grid-template-columns:1fr 1fr!important}
+  #cats .grid{grid-template-columns:1fr 1fr!important}
+  .stat{flex:1 1 42%!important;min-width:42%!important}
+}
+</style><style>
+html body #refill,html body #cats{
+  max-width:760px!important;width:auto!important;
+  margin:8px auto!important;padding:0 10px!important;
+}
+html body #refill .grid{
+  display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;
+}
+@media(max-width:700px){
+  html body #refill,html body #cats{margin:8px 10px!important}
+  html body #refill .grid{grid-template-columns:1fr 1fr!important}
+}
+</style><style>
+.prod img,#refill img{width:100%!important;height:80px!important;
+  object-fit:contain!important;background:#f3f4f6!important;display:block!important}
+</style>
+ <style>
+html body #refill,html body #cats,html body #shopPage>.card{
+  max-width:1200px!important;margin:8px auto!important;
+}
+html body #cats .grid{grid-template-columns:repeat(4,1fr)!important}
+html body #refill .grid,
+html body #gasGrid,html body #accGrid,html body #servGrid{
+  grid-template-columns:repeat(6,1fr)!important;
+}
+@media(max-width:900px){
+  html body #cats .grid{grid-template-columns:1fr 1fr!important}
+  html body #refill .grid,
+  html body #gasGrid,html body #accGrid,html body #servGrid{
+    grid-template-columns:repeat(3,1fr)!important}
+}
+@media(max-width:600px){
+  html body #refill .grid,
+  html body #gasGrid,html body #accGrid,html body #servGrid{
+    grid-template-columns:1fr 1fr!important}
+}
+</style><style>
+.prod img,#refill img{display:none!important}
+#refill .card>div:first-child{display:none!important}
+#refill .card,.prod{height:auto!important;min-height:0!important}
+</style>
+<script>
+if(typeof drawRefills==='function')drawRefills();
+</script><style>
+.refill-price{font-size:18px;font-weight:800;color:#166534;margin:6px 0}
+#refill .card{height:auto!important;min-height:0!important}
+</style>
+<script>
+var refillPrices=JSON.parse(localStorage.getItem('refillPrices')||'null')||{
+ 'Afrigas 6kg':1300,'Afrigas 13kg':3100,'Total 6kg':1300,'Total 13kg':3100,
+ 'Progas 6kg':1350,'Progas 13kg':3200,'K-Gas 6kg':1300,'K-Gas 13kg':3100};
+function saveRefillPrices(){localStorage.setItem('refillPrices',JSON.stringify(refillPrices))}
+function showRefillPrices(){
+ document.querySelectorAll('#refill .card').forEach(function(card){
+  var name=(card.querySelector('h3')||{}).innerText||'';
+  var key=name.replace(' Refill','').trim();
+  if(!(key in refillPrices))return;
+  var p=card.querySelector('.refill-price');
+  if(!p){p=document.createElement('div');p.className='refill-price';
+    card.insertBefore(p,card.querySelector('button'))}
+  var txt='Ksh '+refillPrices[key].toLocaleString();
+  if(p.innerText!==txt)p.innerText=txt;
+ });
+}
+function refillEditor(){
+ var host=document.querySelector('#adminPage,#admin,#dashboard,.admin-only');
+ if(!host||document.getElementById('refillEditor'))return;
+ var box=document.createElement('div');box.className='card';box.id='refillEditor';
+ box.innerHTML='<h3>Refill Prices</h3>'+Object.keys(refillPrices).map(function(k){
+  return '<label style="display:block;margin:6px 0">'+k+
+  ' <input type="number" data-refill="'+k+'" value="'+refillPrices[k]+'"></label>'}).join('')+
+  '<button type="button" class="btn btn-primary" onclick="saveRefillEditor()">Save Refill Prices</button>';
+ host.appendChild(box);
+}
+function saveRefillEditor(){
+ document.querySelectorAll('[data-refill]').forEach(function(inp){
+  refillPrices[inp.dataset.refill]=+inp.value||0});
+ saveRefillPrices();showRefillPrices();alert('Refill prices saved');
+}
+showRefillPrices();
+</script><script>
+showRefillPrices();
+refillEditor();
+</script><script>
+if(typeof DB!=='undefined'&&DB.products){
+  DB.products.forEach(function(p){p.img=FALLBACK});
+  if(typeof save==='function')save();
+  if(typeof renderProducts==='function')renderProducts();
+}
+document.querySelectorAll('img').forEach(function(img){
+  img.removeAttribute('onerror');
+  if(img.src.indexOf('shrijigases')>-1)img.removeAttribute('src');
+});
+</script></body></html>
