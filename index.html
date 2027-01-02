@@ -130,4 +130,2498 @@ function doLogin(){
 <select id="revStars"><option value="5">★★★★★ Excellent</option><option value="4">★★★★☆ Good</option><option value="3">★★★☆☆ Average</option><option value="2">★★☆☆☆ Poor</option><option value="1">★☆☆☆☆ Very Poor</option></select>
 <textarea id="revText" placeholder="Write your review"></textarea>
 <button type="button" class="btn btn-primary" onclick="addReview()">Post Review</button></div>
+</div><div id="cartPage" class="hidden"><div class="card"><h2>Cart</h2><div id="cartList"></div>
+<label>Sale Type</label>
+<select id="saleType" onchange="updateCart()"><option value="Exchange">Exchange - Empty for Full</option>
+<option value="Refill">Refill - Fill My Cylinder</option><option value="New">New Cylinder + Deposit</option></select>
+<label>Deposit (New Cylinder Only)</label><input id="depositAmt" type="number" value="2500" oninput="updateCart()">
+<h3>Total: Ksh <span id="cartTotal">0</span></h3>
+<label>Delivery Point</label><select id="cartDelivery"></select>
+<label>Payment Method</label><select id="payMethod"></select>
+<input type="hidden" id="cashPaid" value="0"><input type="hidden" id="mpesaPaid" value="0"><input type="hidden" id="mpesaCode" value="">
+<input id="custName" placeholder="Customer Name"><input id="custPhone" placeholder="Phone Number">
+<input id="custLoc" placeholder="Exact Location">
+<div class="toolbar"><button type="button" class="btn btn-primary" onclick="checkout()">Order on WhatsApp</button>
+<button type="button" class="btn" onclick="pdfReceipt()">PDF Receipt</button><button type="button" class="btn" onclick="whatsappReceipt()">Receipt to Buyer</button>
+<button type="button" class="btn" onclick="bluetoothPrint()">Bluetooth Print</button></div><div id="receiptArea"></div></div></div>
+
+<div id="loginPage" class="hidden"><div class="card"><h2 id="loginTitle">Login</h2>
+<input id="lgUser" placeholder="Username"><input id="lgPass" type="password" placeholder="Password">
+<label><input type="checkbox" id="rememberMe" style="width:auto;height:auto"> Remember Me</label><br><br>
+<div class="toolbar"><button type="button" class="btn" onclick="lgPass.type=lgPass.type=='password'?'text':'password'">Show / Hide</button>
+<button type="button" class="btn btn-primary" onclick="doLogin()">Login</button>
+<button type="button" class="btn" onclick="forgotPassword()">Forgot Password?</button></div><p id="loginMsg"></p></div></div>
+
+<div id="riderPage" class="hidden"><div class="card"><h2>🏍️ <span id="riderName"></span> - My Deliveries</h2>
+<div class="flex"><div class="stat">Pending<b id="rPending"></b></div><div class="stat">Out<b id="rOut"></b></div><div class="stat">Delivered<b id="rDelivered"></b></div></div>
+<div id="riderOrders"></div><br><button type="button" class="btn btn-danger" onclick="logout()">Logout</button></div></div>
+
+<div id="adminPage" class="hidden">
+<div class="admin-top">
+<button type="button" class="menu-btn" onclick="openSidebar()">☰</button>
+<h2 id="adminTitle">Dashboard</h2>
 </div>
+
+<div class="side-overlay" id="sideOverlay" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+<div class="side-head"><h2>ONE STOP GAS POINT</h2><small>BUSINESS MANAGEMENT</small></div>
+
+<div class="side-title" id="sideRole">ADMINISTRATOR</div>
+<button type="button" class="side-btn active" data-tab="Dash" onclick="aTab('Dash')">Dashboard</button>
+<button type="button" class="side-btn admin-only" data-tab="Branches" onclick="aTab('Branches')">Branches</button>
+
+<div class="side-title">SALES</div>
+<button type="button" class="side-btn" data-tab="Orders" onclick="aTab('Orders')">Orders</button>
+<button type="button" class="side-btn" data-tab="Receipts" onclick="aTab('Receipts')">Receipts</button>
+<button type="button" class="side-btn" data-tab="Customers" onclick="aTab('Customers')">Customers</button>
+
+<div class="side-title">INVENTORY</div>
+<button type="button" class="side-btn" data-tab="Products" onclick="aTab('Products')">Products / Services</button>
+<button type="button" class="side-btn admin-only" data-tab="Suppliers" onclick="aTab('Suppliers')">Suppliers / Purchases</button>
+<button type="button" class="side-btn admin-only" data-tab="Shift" onclick="aTab('Shift')">Shift / Cash-Up</button>
+
+<div class="side-title">BUSINESS MANAGEMENT</div>
+<button type="button" class="side-btn admin-only" data-tab="Debts" onclick="aTab('Debts')">Debts</button>
+<button type="button" class="side-btn" id="reportsBtn" data-tab="Reports" onclick="aTab('Reports')">Reports</button>
+<button type="button" class="side-btn admin-only" data-tab="Audit" onclick="aTab('Audit')">Audit Log</button>
+<button type="button" class="side-btn admin-only" data-tab="Settings" onclick="aTab('Settings')">Settings</button>
+<button type="button" class="side-btn danger" onclick="closeSidebar();logout()">Logout</button>
+<br><br>
+</aside>
+
+<div id="aDash" class="card"><h2>Dashboard</h2><div class="flex">
+<div class="stat">Sales<b id="dToday"></b></div><div class="stat">Orders<b id="dOrders"></b></div>
+<div class="stat">Pending<b id="dPending"></b></div><div class="stat">Full Cylinders<b id="dFull"></b></div>
+<div class="stat">Empty Cylinders<b id="dEmpty"></b></div><div class="stat">Profit<b id="dProfit"></b></div></div>
+<div id="lowStock"></div><textarea id="followMsg"></textarea>
+<button type="button" class="btn btn-primary" onclick="DB.follow=followMsg.value;save();alert('Saved')">Save</button></div>
+
+<div id="aBranches" class="card hidden"><h2>Branches (Admin Only)</h2><p>Main: <b>Meru Town</b>. New branches link to Meru Town automatically.</p>
+<input type="hidden" id="bId">
+<div class="flex"><div><label>Branch Name *</label><input id="bName"></div><div><label>Location</label><input id="bLoc"></div></div>
+<div class="flex"><div><label>Phone</label><input id="bPhone"></div><div><label>Manager</label><input id="bManager"></div></div>
+<div class="flex"><div><label>Till</label><input id="bTill"></div><div><label>Hours</label><input id="bHours"></div></div>
+<textarea id="bNotes" placeholder="Notes"></textarea><h3>Staff</h3>
+<div class="flex"><input id="sName" placeholder="Name"><input id="sRole" placeholder="Role: Cashier / Rider"></div>
+<div class="flex"><input id="sPhone" placeholder="Phone"><input id="sUser" placeholder="Username"><input id="sPass" placeholder="Password"></div>
+<button type="button" class="btn" onclick="addStaffToForm()">+ Add Staff</button><div id="staffFormList"></div><br>
+<button type="button" class="btn btn-primary" onclick="saveBranch()">Save Branch</button> <button type="button" class="btn" onclick="clearBranchForm()">New / Clear</button>
+<hr><div class="grid" id="branchGrid"></div></div>
+
+<div id="aBranchDetail" class="card hidden"><button type="button" class="btn" onclick="aTab('Branches')">← Branches</button>
+<h2 id="bdTitle"></h2><p id="bdInfo"></p>
+<div class="flex"><div class="stat">Sales<b id="bdSales"></b></div><div class="stat">Expenses<b id="bdExp"></b></div><div class="stat">Profit<b id="bdProfit"></b></div><div class="stat">Stock Value<b id="bdStockVal"></b></div></div>
+<h3>Staff</h3><div id="bdStaff"></div>
+<div class="flex"><input id="nsName" placeholder="Name"><input id="nsRole" placeholder="Role"><input id="nsPhone" placeholder="Phone"></div>
+<div class="flex"><input id="nsUser" placeholder="Username"><input id="nsPass" placeholder="Password"></div>
+<button type="button" class="btn btn-primary" onclick="addStaffToBranch()">Add Staff</button>
+<h3>Stock - Full / Empty</h3><div class="flex"><select id="stockProduct"></select><input id="stockFull" type="number" placeholder="Full Quantity"><input id="stockEmpty" type="number" placeholder="Empty Quantity"></div>
+<button type="button" class="btn btn-primary" onclick="addStock()">Save Stock</button><div id="bdStock"></div>
+<h3>Expenses</h3><div class="flex"><input id="bExpName" placeholder="Fuel / Rent"><input id="bExpAmt" type="number" placeholder="Amount"></div>
+<button type="button" class="btn btn-primary" onclick="addBranchExpense()">Add Expense</button><div id="bdExpenses"></div>
+<h3>Orders</h3><div id="bdOrders"></div>
+<h3>Receipts</h3><div id="bdReceipts"></div>
+<h3>Audit Log - This Branch</h3><div id="bdAudit"></div></div>
+
+<div id="aProducts" class="card hidden"><h2>Products, Services and Categories</h2>
+<div id="addProductBox"><input id="pName" placeholder="Product / Service Name">
+<div class="flex"><input id="pBuy" type="number" placeholder="Buying Price"><input id="pSell" type="number" placeholder="Selling Price"></div>
+<input id="pImg" placeholder="Photo URL">
+<div class="flex"><select id="pCat"><option>Cylinder</option><option>Accessory</option><option>Service</option></select><input id="pDisc" type="number" placeholder="Discount %"></div>
+<button type="button" class="btn btn-primary" onclick="addProduct()">Add Product / Service</button></div>
+<div id="photoBox"><h3>Product Photo</h3><select id="photoProduct"></select><input type="file" id="photoUpload" accept="image/*">
+<button type="button" class="btn btn-primary" onclick="uploadPhoto()">Upload Photo</button><div id="photoList"></div></div>
+<div id="prodManage"></div></div>
+
+<div id="aOrders" class="card hidden"><h2>Orders</h2>
+<select id="orderFilter" onchange="renderAll()"><option value="">All Status</option><option>Pending</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select>
+<div id="ordersList"></div></div>
+
+<div id="aReceipts" class="card hidden"><h2>All Receipts</h2>
+<input id="receiptSearch" placeholder="Search Order Number / Customer / Phone" oninput="renderAll()">
+<div id="receiptsList"></div><div id="receiptView"></div></div>
+
+<div id="aCustomers" class="card hidden"><h2>Customers, History and Reminders</h2>
+<label>Gas usually lasts (days)</label><input id="gasDays" type="number" value="21">
+<div id="customerList"></div></div>
+
+<div id="aSuppliers" class="card hidden"><h2>Suppliers and Purchases</h2>
+<div class="flex"><input id="supName" placeholder="Supplier Name"><input id="supPhone" placeholder="Supplier Phone"></div>
+<button type="button" class="btn btn-primary" onclick="addSupplier()">Add Supplier</button><div id="supplierList"></div><hr>
+<h3>Purchase Full Cylinders / Return Empties</h3>
+<select id="purSupplier"></select><select id="purProduct"></select>
+<div class="flex"><input id="purQty" type="number" placeholder="Full Quantity Bought"><input id="purCost" type="number" placeholder="Cost Each"></div>
+<div class="flex"><input id="purEmpty" type="number" placeholder="Empties Returned"><input id="purPaid" type="number" placeholder="Amount Paid"></div>
+<button type="button" class="btn btn-primary" onclick="addPurchase()">Save Purchase</button><div id="purchaseList"></div></div>
+
+<div id="aShift" class="card hidden"><h2>Shift and Cash-Up</h2>
+<div class="flex"><input id="shiftUser" placeholder="Cashier / Rider Name"><input id="shiftFloat" type="number" placeholder="Opening Float"></div>
+<button type="button" class="btn btn-primary" onclick="openShift()">Open Shift</button><div id="shiftInfo"></div>
+<h3>Close Shift</h3><div class="flex"><input id="closeCash" type="number" placeholder="Cash Counted"><input id="closeMpesa" type="number" placeholder="M-Pesa Counted"></div>
+<button type="button" class="btn btn-primary" onclick="closeShift()">Close and Cash-Up</button><div id="shiftList"></div></div>
+
+<div id="aDebts" class="card hidden"><h2>Debts</h2><input id="debtName" placeholder="Name"><input id="debtAmt" type="number" placeholder="Amount">
+<select id="debtType"><option>Debtor</option><option>Creditor</option></select><button type="button" class="btn btn-primary" onclick="addDebt()">Add</button><div id="debtList"></div></div>
+<div id="aReports" class="card hidden"><h2>Reports</h2><button type="button" class="btn btn-primary" onclick="report()">Generate Report</button><div id="reportOut"></div></div>
+<div id="aAudit" class="card hidden"><h2>Audit Log - All Branches</h2><div id="auditList"></div></div>
+
+<div id="aSettings" class="card hidden"><h2>Admin Settings</h2>
+<h3>Team Permissions</h3>
+<label><input type="checkbox" id="permProducts" style="width:auto;height:auto" onchange="savePerms()"> Team can edit Products and Services</label><br>
+<label><input type="checkbox" id="permCategories" style="width:auto;height:auto" onchange="savePerms()"> Team can edit Categories</label><br>
+<label><input type="checkbox" id="permReports" style="width:auto;height:auto" onchange="savePerms()"> Team can view Reports</label><br>
+<label><input type="checkbox" id="permPhoto" style="width:auto;height:auto" onchange="savePerms()"> Team can edit Product Photo</label><hr>
+<h3>Payments</h3>
+<label><input type="checkbox" id="stkToggle" onchange="savePaymentSettings()"> Enable STK Push</label>
+<label><input type="checkbox" id="etimsToggle" onchange="savePaymentSettings()"> Enable eTIMs</label>
+<h3>Admin PIN (Delete / Discount)</h3><input id="adminPinInput" type="password"><button type="button" class="btn btn-primary" onclick="savePin()">Save PIN</button>
+<h3>Delivery Points</h3><div class="flex"><input id="dpName" placeholder="Delivery Point"><input id="dpFee" type="number" placeholder="Fee"></div>
+<button type="button" class="btn btn-primary" onclick="addDeliveryPoint()">Add Delivery Point</button><div id="dpList"></div>
+<h3>Call / WhatsApp / QR Link</h3>
+<div class="flex"><input id="callNum" placeholder="Call Number"><input id="waNum" placeholder="WhatsApp Number"></div>
+<input id="shopLink" placeholder="Shop Link for QR">
+<button type="button" class="btn btn-primary" onclick="saveContacts()">Save Contact</button>
+<h3>Password Recovery</h3><div class="flex"><input id="recPhone" placeholder="Recovery Phone"><input id="recCode" placeholder="Recovery Code"></div>
+<button type="button" class="btn btn-primary" onclick="saveRecovery()">Save Recovery</button>
+<h3>Change Admin Password</h3><div class="flex"><input id="oldPass" type="password" placeholder="Current Password"><input id="newPass" type="password" placeholder="New Password"></div>
+<button type="button" class="btn btn-primary" onclick="changeAdminPass()">Change</button>
+<h3>Backup / Restore</h3><button type="button" class="btn" onclick="downloadBackup()">Download Backup</button>
+<input type="file" id="restoreFile" accept=".json"><button type="button" class="btn" onclick="restoreBackup()">Restore Backup</button>
+</div></div>
+
+<button class="callbtn" onclick="location.href='tel:0743268035'">📞</button>
+<button class="wabtn" onclick="window.open('https://wa.me/254743268035','_blank')">💬</button><script>
+const KEY='oneStopGasPointDB';
+
+let DB=JSON.parse(localStorage.getItem(KEY)||'null');
+
+if(!DB){
+DB={
+adminPass:'1234',
+adminPin:'1234',
+shopLink:location.href,
+call:'0743268035',
+wa:'254743268035',
+recoveryPhone:'',
+recoveryCode:'',
+follow:'',
+products:[
+{id:1,name:'6KG Gas Cylinder',cat:'Cylinder',buy:1800,sell:2500,stock:20,empty:10,img:'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8'},
+{id:2,name:'13KG Gas Cylinder',cat:'Cylinder',buy:3500,sell:4500,stock:15,empty:8,img:'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8'},
+{id:3,name:'Gas Regulator',cat:'Accessory',buy:500,sell:800,stock:30,img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837'},
+{id:4,name:'Gas Pipe',cat:'Accessory',buy:150,sell:250,stock:40,img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837'},
+{id:5,name:'Gas Installation',cat:'Service',buy:0,sell:500,stock:100,img:'https://images.unsplash.com/photo-1621905251918-48416bd8575a'},
+{id:6,name:'Gas Delivery',cat:'Service',buy:0,sell:200,stock:100,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7'}
+],
+orders:[],
+customers:[],
+branches:[
+{id:1,name:'Main Branch',loc:'Thika Town',phone:'0743268035',manager:'Admin',staff:[],stock:[],expenses:[],orders:[],receipts:[],audit:[]}
+],
+suppliers:[],
+purchases:[],
+debts:[],
+deliveryPoints:[
+{name:'Thika Town',fee:0}
+],
+payments:['Cash','M-Pesa'],
+reviews:[],
+receipts:[],
+audit:[],
+shifts:[],
+permissions:{
+products:true,
+categories:true,
+reports:true,
+photo:true
+}
+};
+localStorage.setItem(KEY,JSON.stringify(DB));
+}
+
+let cart=[];
+let deliveryPoint='Thika Town';
+let currentBranch=1;
+let formStaff=[];
+let currentRider=null;
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(DB));
+}
+
+function money(n){
+return Number(n||0).toLocaleString('en-KE');
+}
+
+function escapeHTML(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function audit(action,details=''){
+DB.audit=DB.audit||[];
+DB.audit.unshift({
+date:new Date().toLocaleString(),
+user:currentUser||'System',
+action:action,
+details:details,
+branch:currentBranch
+});
+save();
+}
+
+function branch(){
+return DB.branches.find(b=>b.id===currentBranch)||DB.branches[0];
+}
+
+function getProduct(id){
+return DB.products.find(p=>p.id==id);
+}
+
+function updateContact(){
+let call=DB.call||'0743268035';
+let wa=(DB.wa||'254743268035').replace(/\D/g,'');
+document.querySelectorAll('.callbtn').forEach(b=>{
+b.onclick=()=>location.href='tel:'+call;
+});
+document.querySelectorAll('.wabtn').forEach(b=>{
+b.onclick=()=>window.open('https://wa.me/'+wa,'_blank');
+});
+}
+
+function initShop(){
+document.getElementById('logoImg').src=
+DB.logo||'https://cdn-icons-png.flaticon.com/512/2933/2933116.png';
+
+let dp=document.getElementById('deliverySel');
+let cd=document.getElementById('cartDelivery');
+
+dp.innerHTML='';
+cd.innerHTML='';
+
+(DB.deliveryPoints||[]).forEach(d=>{
+dp.add(new Option(d.name,d.name));
+cd.add(new Option(d.name,d.name));
+});
+
+deliveryPoint=DB.deliveryPoints?.[0]?.name||'Thika Town';
+dp.value=deliveryPoint;
+cd.value=deliveryPoint;
+
+let pm=document.getElementById('payMethod');
+pm.innerHTML='';
+(DB.payments||['Cash','M-Pesa']).forEach(p=>{
+pm.add(new Option(p,p));
+});
+
+renderShop();
+updateContact();
+}
+
+function renderShop(){
+let gas=document.getElementById('gasGrid');
+let acc=document.getElementById('accGrid');
+let serv=document.getElementById('servGrid');
+
+gas.innerHTML='';
+acc.innerHTML='';
+serv.innerHTML='';
+
+DB.products.forEach(p=>{
+let box=document.createElement('div');
+box.className='prod';
+
+let image=p.img||'https://cdn-icons-png.flaticon.com/512/2933/2933116.png';
+
+box.innerHTML=`
+<img src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}">
+<h3>${escapeHTML(p.name)}</h3>
+<div class="price">Ksh ${money(p.sell)}</div>
+<div><span class="badge">${escapeHTML(p.cat)}</span></div>
+<button type="button" class="btn btn-primary" onclick="addCart(${p.id})">Add to Cart</button>
+`;
+
+if(p.cat==='Cylinder')gas.appendChild(box);
+else if(p.cat==='Accessory')acc.appendChild(box);
+else serv.appendChild(box);
+});
+
+renderReviews();
+}
+
+function addCart(id){
+let p=getProduct(id);
+if(!p)return;
+
+let found=cart.find(x=>x.id===id);
+
+if(found)found.qty++;
+else cart.push({
+id:p.id,
+name:p.name,
+price:Number(p.sell),
+qty:1
+});
+
+updateCart();
+showPage('cartPage');
+}
+
+function updateCart(){
+let list=document.getElementById('cartList');
+list.innerHTML='';
+
+let total=0;
+
+cart.forEach((item,index)=>{
+let amount=item.price*item.qty;
+total+=amount;
+
+let row=document.createElement('div');
+row.className='order-card';
+
+row.innerHTML=`
+<b>${escapeHTML(item.name)}</b>
+<p>Ksh ${money(item.price)} × ${item.qty}</p>
+<div class="toolbar">
+<button type="button" class="btn" onclick="changeQty(${index},-1)">−</button>
+<button type="button" class="btn" onclick="changeQty(${index},1)">+</button>
+<button type="button" class="btn btn-danger" onclick="removeCart(${index})">Remove</button>
+</div>
+`;
+
+list.appendChild(row);
+});
+
+if(document.getElementById('saleType').value==='New'){
+total+=Number(document.getElementById('depositAmt').value||0);
+}
+
+document.getElementById('cartTotal').innerText=money(total);
+document.getElementById('cartCount').innerText=cart.reduce((s,x)=>s+x.qty,0);
+
+return total;
+}
+
+function changeQty(index,amount){
+if(!cart[index])return;
+cart[index].qty+=amount;
+
+if(cart[index].qty<=0)cart.splice(index,1);
+
+updateCart();
+}
+
+function removeCart(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function checkout(){
+if(!cart.length){
+alert('Your cart is empty');
+return;
+}
+
+let name=document.getElementById('custName').value.trim();
+let phone=document.getElementById('custPhone').value.trim();
+let loc=document.getElementById('custLoc').value.trim();
+
+if(!name||!phone||!loc){
+alert('Enter your name, phone number and delivery location');
+return;
+}
+
+let total=updateCart();
+let type=document.getElementById('saleType').value;
+let payment=document.getElementById('payMethod').value;
+let orderNo='OSP-'+Date.now();
+
+let order={
+id:orderNo,
+name:name,
+phone:phone,
+location:loc,
+delivery:document.getElementById('cartDelivery').value,
+items:JSON.parse(JSON.stringify(cart)),
+type:type,
+payment:payment,
+total:total,
+status:'Pending',
+date:new Date().toISOString(),
+branch:currentBranch,
+rider:'',
+deposit:type==='New'?Number(document.getElementById('depositAmt').value||0):0
+};
+
+DB.orders.push(order);
+DB.customers=DB.customers||[];
+
+let customer=DB.customers.find(c=>c.phone===phone);
+
+if(!customer){
+DB.customers.push({
+name:name,
+phone:phone,
+orders:[],
+total:0
+});
+customer=DB.customers[DB.customers.length-1];
+}
+
+customer.orders=customer.orders||[];
+customer.orders.push(orderNo);
+customer.total=(customer.total||0)+total;
+
+audit('New Customer Order',orderNo);
+save();
+
+let message=
+`NEW ORDER - ONE STOP GAS POINT
+Order: ${orderNo}
+Customer: ${name}
+Phone: ${phone}
+Location: ${loc}
+Delivery: ${order.delivery}
+Items:
+${cart.map(x=>x.name+' x '+x.qty+' = Ksh '+money(x.price*x.qty)).join('\n')}
+Total: Ksh ${money(total)}
+Payment: ${payment}
+Status: Pending`;
+
+window.open(
+'https://wa.me/'+(DB.wa||'254743268035')+
+'?text='+encodeURIComponent(message),
+'_blank'
+);
+
+alert('Your order has been recorded. Order number: '+orderNo);
+
+cart=[];
+save();
+updateCart();
+showPage('shopPage');
+}
+
+function trackMyOrder(){
+let value=document.getElementById('trackOrder').value.trim().toLowerCase();
+let out=document.getElementById('trackOut');
+
+if(!value){
+out.innerHTML='Enter your order number or phone number.';
+return;
+}
+
+let found=DB.orders.filter(o=>
+o.id.toLowerCase()===value||
+o.phone.toLowerCase()===value
+);
+
+if(!found.length){
+out.innerHTML='No matching order found.';
+return;
+}
+
+out.innerHTML=found.map(o=>`
+<div class="order-card">
+<b>Order: ${escapeHTML(o.id)}</b>
+<p>Customer: ${escapeHTML(o.name)}</p>
+<p>Date: ${new Date(o.date).toLocaleString()}</p>
+<p>Total: Ksh ${money(o.total)}</p>
+<p>Status: <span class="status">${escapeHTML(o.status)}</span></p>
+</div>
+`).join('');
+}
+
+function addReview(){
+let name=document.getElementById('revName').value.trim();
+let stars=Number(document.getElementById('revStars').value);
+let review=document.getElementById('revText').value.trim();
+
+if(!name||!review){
+alert('Enter your name and review');
+return;
+}
+
+DB.reviews=DB.reviews||[];
+DB.reviews.push({
+name:name,
+stars:stars,
+text:review,
+date:new Date().toISOString(),
+reply:''
+});
+
+save();
+document.getElementById('revName').value='';
+document.getElementById('revText').value='';
+renderReviews();
+alert('Thank you for your review');
+}
+
+function renderReviews(){
+let list=document.getElementById('reviewsList');
+if(!list)return;
+
+let reviews=DB.reviews||[];
+
+list.innerHTML=reviews.map(r=>`
+<div class="order-card">
+<b>${escapeHTML(r.name)}</b>
+<div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+<p>${escapeHTML(r.text)}</p>
+${r.reply?'<p><b>Business Reply:</b> '+escapeHTML(r.reply)+'</p>':''}
+</div>
+`).join('');
+
+let avg=reviews.length?
+reviews.reduce((s,r)=>s+r.stars,0)/reviews.length:0;
+
+document.getElementById('avgStars').innerText=
+avg?'★'.repeat(Math.round(avg)):'';
+}
+</script><script>
+const KEY='oneStopGasPointDB';
+
+let DB=JSON.parse(localStorage.getItem(KEY)||'null');
+
+if(!DB){
+DB={
+adminPass:'1234',
+adminPin:'1234',
+shopLink:location.href,
+call:'0743268035',
+wa:'254743268035',
+recoveryPhone:'',
+recoveryCode:'',
+follow:'',
+products:[
+{id:1,name:'6KG Gas Cylinder',cat:'Cylinder',buy:1800,sell:2500,stock:20,empty:10,img:'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8'},
+{id:2,name:'13KG Gas Cylinder',cat:'Cylinder',buy:3500,sell:4500,stock:15,empty:8,img:'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8'},
+{id:3,name:'Gas Regulator',cat:'Accessory',buy:500,sell:800,stock:30,img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837'},
+{id:4,name:'Gas Pipe',cat:'Accessory',buy:150,sell:250,stock:40,img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837'},
+{id:5,name:'Gas Installation',cat:'Service',buy:0,sell:500,stock:100,img:'https://images.unsplash.com/photo-1621905251918-48416bd8575a'},
+{id:6,name:'Gas Delivery',cat:'Service',buy:0,sell:200,stock:100,img:'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7'}
+],
+orders:[],
+customers:[],
+branches:[
+{id:1,name:'Main Branch',loc:'Thika Town',phone:'0743268035',manager:'Admin',staff:[],stock:[],expenses:[],orders:[],receipts:[],audit:[]}
+],
+suppliers:[],
+purchases:[],
+debts:[],
+deliveryPoints:[
+{name:'Thika Town',fee:0}
+],
+payments:['Cash','M-Pesa'],
+reviews:[],
+receipts:[],
+audit:[],
+shifts:[],
+permissions:{
+products:true,
+categories:true,
+reports:true,
+photo:true
+}
+};
+localStorage.setItem(KEY,JSON.stringify(DB));
+}
+
+let cart=[];
+let deliveryPoint='Thika Town';
+let currentBranch=1;
+let formStaff=[];
+let currentRider=null;
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(DB));
+}
+
+function money(n){
+return Number(n||0).toLocaleString('en-KE');
+}
+
+function escapeHTML(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function audit(action,details=''){
+DB.audit=DB.audit||[];
+DB.audit.unshift({
+date:new Date().toLocaleString(),
+user:currentUser||'System',
+action:action,
+details:details,
+branch:currentBranch
+});
+save();
+}
+
+function branch(){
+return DB.branches.find(b=>b.id===currentBranch)||DB.branches[0];
+}
+
+function getProduct(id){
+return DB.products.find(p=>p.id==id);
+}
+
+function updateContact(){
+let call=DB.call||'0743268035';
+let wa=(DB.wa||'254743268035').replace(/\D/g,'');
+document.querySelectorAll('.callbtn').forEach(b=>{
+b.onclick=()=>location.href='tel:'+call;
+});
+document.querySelectorAll('.wabtn').forEach(b=>{
+b.onclick=()=>window.open('https://wa.me/'+wa,'_blank');
+});
+}
+
+function initShop(){
+document.getElementById('logoImg').src=
+DB.logo||'https://cdn-icons-png.flaticon.com/512/2933/2933116.png';
+
+let dp=document.getElementById('deliverySel');
+let cd=document.getElementById('cartDelivery');
+
+dp.innerHTML='';
+cd.innerHTML='';
+
+(DB.deliveryPoints||[]).forEach(d=>{
+dp.add(new Option(d.name,d.name));
+cd.add(new Option(d.name,d.name));
+});
+
+deliveryPoint=DB.deliveryPoints?.[0]?.name||'Thika Town';
+dp.value=deliveryPoint;
+cd.value=deliveryPoint;
+
+let pm=document.getElementById('payMethod');
+pm.innerHTML='';
+(DB.payments||['Cash','M-Pesa']).forEach(p=>{
+pm.add(new Option(p,p));
+});
+
+renderShop();
+updateContact();
+}
+
+function renderShop(){
+let gas=document.getElementById('gasGrid');
+let acc=document.getElementById('accGrid');
+let serv=document.getElementById('servGrid');
+
+gas.innerHTML='';
+acc.innerHTML='';
+serv.innerHTML='';
+
+DB.products.forEach(p=>{
+let box=document.createElement('div');
+box.className='prod';
+
+let image=p.img||'https://cdn-icons-png.flaticon.com/512/2933/2933116.png';
+
+box.innerHTML=`
+<img src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}">
+<h3>${escapeHTML(p.name)}</h3>
+<div class="price">Ksh ${money(p.sell)}</div>
+<div><span class="badge">${escapeHTML(p.cat)}</span></div>
+<button type="button" class="btn btn-primary" onclick="addCart(${p.id})">Add to Cart</button>
+`;
+
+if(p.cat==='Cylinder')gas.appendChild(box);
+else if(p.cat==='Accessory')acc.appendChild(box);
+else serv.appendChild(box);
+});
+
+renderReviews();
+}
+
+function addCart(id){
+let p=getProduct(id);
+if(!p)return;
+
+let found=cart.find(x=>x.id===id);
+
+if(found)found.qty++;
+else cart.push({
+id:p.id,
+name:p.name,
+price:Number(p.sell),
+qty:1
+});
+
+updateCart();
+showPage('cartPage');
+}
+
+function updateCart(){
+let list=document.getElementById('cartList');
+list.innerHTML='';
+
+let total=0;
+
+cart.forEach((item,index)=>{
+let amount=item.price*item.qty;
+total+=amount;
+
+let row=document.createElement('div');
+row.className='order-card';
+
+row.innerHTML=`
+<b>${escapeHTML(item.name)}</b>
+<p>Ksh ${money(item.price)} × ${item.qty}</p>
+<div class="toolbar">
+<button type="button" class="btn" onclick="changeQty(${index},-1)">−</button>
+<button type="button" class="btn" onclick="changeQty(${index},1)">+</button>
+<button type="button" class="btn btn-danger" onclick="removeCart(${index})">Remove</button>
+</div>
+`;
+
+list.appendChild(row);
+});
+
+if(document.getElementById('saleType').value==='New'){
+total+=Number(document.getElementById('depositAmt').value||0);
+}
+
+document.getElementById('cartTotal').innerText=money(total);
+document.getElementById('cartCount').innerText=cart.reduce((s,x)=>s+x.qty,0);
+
+return total;
+}
+
+function changeQty(index,amount){
+if(!cart[index])return;
+cart[index].qty+=amount;
+
+if(cart[index].qty<=0)cart.splice(index,1);
+
+updateCart();
+}
+
+function removeCart(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function checkout(){
+if(!cart.length){
+alert('Your cart is empty');
+return;
+}
+
+let name=document.getElementById('custName').value.trim();
+let phone=document.getElementById('custPhone').value.trim();
+let loc=document.getElementById('custLoc').value.trim();
+
+if(!name||!phone||!loc){
+alert('Enter your name, phone number and delivery location');
+return;
+}
+
+let total=updateCart();
+let type=document.getElementById('saleType').value;
+let payment=document.getElementById('payMethod').value;
+let orderNo='OSP-'+Date.now();
+
+let order={
+id:orderNo,
+name:name,
+phone:phone,
+location:loc,
+delivery:document.getElementById('cartDelivery').value,
+items:JSON.parse(JSON.stringify(cart)),
+type:type,
+payment:payment,
+total:total,
+status:'Pending',
+date:new Date().toISOString(),
+branch:currentBranch,
+rider:'',
+deposit:type==='New'?Number(document.getElementById('depositAmt').value||0):0
+};
+
+DB.orders.push(order);
+DB.customers=DB.customers||[];
+
+let customer=DB.customers.find(c=>c.phone===phone);
+
+if(!customer){
+DB.customers.push({
+name:name,
+phone:phone,
+orders:[],
+total:0
+});
+customer=DB.customers[DB.customers.length-1];
+}
+
+customer.orders=customer.orders||[];
+customer.orders.push(orderNo);
+customer.total=(customer.total||0)+total;
+
+audit('New Customer Order',orderNo);
+save();
+
+let message=
+`NEW ORDER - ONE STOP GAS POINT
+Order: ${orderNo}
+Customer: ${name}
+Phone: ${phone}
+Location: ${loc}
+Delivery: ${order.delivery}
+Items:
+${cart.map(x=>x.name+' x '+x.qty+' = Ksh '+money(x.price*x.qty)).join('\n')}
+Total: Ksh ${money(total)}
+Payment: ${payment}
+Status: Pending`;
+
+window.open(
+'https://wa.me/'+(DB.wa||'254743268035')+
+'?text='+encodeURIComponent(message),
+'_blank'
+);
+
+alert('Your order has been recorded. Order number: '+orderNo);
+
+cart=[];
+save();
+updateCart();
+showPage('shopPage');
+}
+
+function trackMyOrder(){
+let value=document.getElementById('trackOrder').value.trim().toLowerCase();
+let out=document.getElementById('trackOut');
+
+if(!value){
+out.innerHTML='Enter your order number or phone number.';
+return;
+}
+
+let found=DB.orders.filter(o=>
+o.id.toLowerCase()===value||
+o.phone.toLowerCase()===value
+);
+
+if(!found.length){
+out.innerHTML='No matching order found.';
+return;
+}
+
+out.innerHTML=found.map(o=>`
+<div class="order-card">
+<b>Order: ${escapeHTML(o.id)}</b>
+<p>Customer: ${escapeHTML(o.name)}</p>
+<p>Date: ${new Date(o.date).toLocaleString()}</p>
+<p>Total: Ksh ${money(o.total)}</p>
+<p>Status: <span class="status">${escapeHTML(o.status)}</span></p>
+</div>
+`).join('');
+}
+
+function addReview(){
+let name=document.getElementById('revName').value.trim();
+let stars=Number(document.getElementById('revStars').value);
+let review=document.getElementById('revText').value.trim();
+
+if(!name||!review){
+alert('Enter your name and review');
+return;
+}
+
+DB.reviews=DB.reviews||[];
+DB.reviews.push({
+name:name,
+stars:stars,
+text:review,
+date:new Date().toISOString(),
+reply:''
+});
+
+save();
+document.getElementById('revName').value='';
+document.getElementById('revText').value='';
+renderReviews();
+alert('Thank you for your review');
+}
+
+function renderReviews(){
+let list=document.getElementById('reviewsList');
+if(!list)return;
+
+let reviews=DB.reviews||[];
+
+list.innerHTML=reviews.map(r=>`
+<div class="order-card">
+<b>${escapeHTML(r.name)}</b>
+<div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+<p>${escapeHTML(r.text)}</p>
+${r.reply?'<p><b>Business Reply:</b> '+escapeHTML(r.reply)+'</p>':''}
+</div>
+`).join('');
+
+let avg=reviews.length?
+reviews.reduce((s,r)=>s+r.stars,0)/reviews.length:0;
+
+document.getElementById('avgStars').innerText=
+avg?'★'.repeat(Math.round(avg)):'';
+}
+</script><script>
+/* =========================
+   PART 4: ADMIN MANAGEMENT
+========================= */
+
+function renderAdmin(){
+    const app=document.getElementById("adminContent");
+    if(!app) return;
+
+    const tab=localStorage.getItem("adminTab")||"dashboard";
+
+    if(tab==="dashboard") renderAdminDashboard(app);
+    else if(tab==="branches") renderBranches(app);
+    else if(tab==="products") renderAdminProducts(app);
+    else if(tab==="orders") renderAdminOrders(app);
+    else if(tab==="customers") renderAdminCustomers(app);
+    else if(tab==="suppliers") renderSuppliers(app);
+    else if(tab==="debts") renderDebts(app);
+    else if(tab==="reports") renderReports(app);
+    else if(tab==="audit") renderAuditLog(app);
+    else if(tab==="settings") renderSettings(app);
+    else app.innerHTML="<h3>Section not found</h3>";
+}
+
+function adminTab(tab){
+    localStorage.setItem("adminTab",tab);
+    renderAdmin();
+}
+
+function renderAdminDashboard(app){
+    const orders=DB.orders||[];
+    const products=DB.products||[];
+    const branches=DB.branches||[];
+
+    const sales=orders
+        .filter(o=>o.status==="Completed")
+        .reduce((sum,o)=>sum+Number(o.total||0),0);
+
+    const pending=orders
+        .filter(o=>o.status==="Pending").length;
+
+    app.innerHTML=`
+        <h2>Admin Dashboard</h2>
+        <p>ONE STOP GAS POINT management overview</p>
+
+        <div class="dashboard-cards">
+            <div class="dashboard-card">
+                <h3>${orders.length}</h3>
+                <p>Total Orders</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>${pending}</h3>
+                <p>Pending Orders</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>KES ${sales.toLocaleString()}</h3>
+                <p>Completed Sales</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>${products.length}</h3>
+                <p>Products</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>${branches.length}</h3>
+                <p>Branches</p>
+            </div>
+        </div>
+
+        <h3>Recent Orders</h3>
+        ${orders.length?`
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order No.</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${orders.slice(-8).reverse().map(o=>`
+                            <tr>
+                                <td>${escapeHTML(o.id)}</td>
+                                <td>${escapeHTML(o.customer||"")}</td>
+                                <td>${escapeHTML(o.phone||"")}</td>
+                                <td>KES ${Number(o.total||0).toLocaleString()}</td>
+                                <td>${escapeHTML(o.status||"Pending")}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `:"<p>No orders recorded yet.</p>"}
+    `;
+}
+
+function renderBranches(app){
+    app.innerHTML=`
+        <h2>Branch Management</h2>
+
+        <form id="branchForm" class="admin-form">
+            <input type="hidden" id="branchEditId">
+
+            <label>Gas Point Name</label>
+            <input id="branchName" required placeholder="Enter branch name">
+
+            <label>Branch Location</label>
+            <input id="branchLocation" required placeholder="Enter location">
+
+            <label>Branch Phone Number</label>
+            <input id="branchPhone" required placeholder="Enter phone number">
+
+            <label>Branch Manager / Staff Name</label>
+            <input id="branchStaff" placeholder="Enter staff name">
+
+            <label>Branch Status</label>
+            <select id="branchStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <button type="submit">Save Branch</button>
+            <button type="button" onclick="resetBranchForm()">Clear</button>
+        </form>
+
+        <h3>Registered Branches</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gas Point</th>
+                        <th>Location</th>
+                        <th>Phone</th>
+                        <th>Staff</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${(DB.branches||[]).map(b=>`
+                        <tr>
+                            <td>${escapeHTML(b.name)}</td>
+                            <td>${escapeHTML(b.location)}</td>
+                            <td>${escapeHTML(b.phone||"")}</td>
+                            <td>${escapeHTML(b.staff||"")}</td>
+                            <td>${escapeHTML(b.status||"Active")}</td>
+                            <td>
+                                <button onclick="editBranch('${b.id}')">Edit</button>
+                                <button onclick="deleteBranch('${b.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("branchForm").onsubmit=saveBranch;
+}
+
+function saveBranch(e){
+    e.preventDefault();
+
+    const id=document.getElementById("branchEditId").value;
+    const branch={
+        id:id||("BR"+Date.now()),
+        name:document.getElementById("branchName").value.trim(),
+        location:document.getElementById("branchLocation").value.trim(),
+        phone:document.getElementById("branchPhone").value.trim(),
+        staff:document.getElementById("branchStaff").value.trim(),
+        status:document.getElementById("branchStatus").value
+    };
+
+    if(!branch.name||!branch.location){
+        alert("Enter the branch name and location.");
+        return;
+    }
+
+    DB.branches=DB.branches||[];
+
+    if(id){
+        const index=DB.branches.findIndex(b=>b.id===id);
+        if(index>=0) DB.branches[index]=branch;
+    }else{
+        DB.branches.push(branch);
+    }
+
+    saveDB();
+    addAudit(id?"Updated branch: "+branch.name:"Added branch: "+branch.name);
+    alert("Branch saved successfully.");
+    renderBranches(document.getElementById("adminContent"));
+}
+
+function editBranch(id){
+    const b=(DB.branches||[]).find(x=>x.id===id);
+    if(!b) return;
+
+    document.getElementById("branchEditId").value=b.id;
+    document.getElementById("branchName").value=b.name||"";
+    document.getElementById("branchLocation").value=b.location||"";
+    document.getElementById("branchPhone").value=b.phone||"";
+    document.getElementById("branchStaff").value=b.staff||"";
+    document.getElementById("branchStatus").value=b.status||"Active";
+}
+
+function resetBranchForm(){
+    document.getElementById("branchForm").reset();
+    document.getElementById("branchEditId").value="";
+}
+
+function deleteBranch(id){
+    const b=(DB.branches||[]).find(x=>x.id===id);
+    if(!b) return;
+
+    if(!confirm("Delete branch "+b.name+"?")) return;
+
+    DB.branches=DB.branches.filter(x=>x.id!==id);
+    saveDB();
+    addAudit("Deleted branch: "+b.name);
+    renderBranches(document.getElementById("adminContent"));
+}
+
+function renderAdminProducts(app){
+    app.innerHTML=`
+        <h2>Product Management</h2>
+
+        <form id="productForm" class="admin-form">
+            <input type="hidden" id="productEditId">
+
+            <label>Product Name</label>
+            <input id="productName" required placeholder="e.g. 6KG Gas Cylinder">
+
+            <label>Brand</label>
+            <input id="productBrand" placeholder="Enter brand">
+
+            <label>Category</label>
+            <select id="productCategory">
+                <option value="Gas Cylinder">Gas Cylinder</option>
+                <option value="Gas Refill">Gas Refill</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Price (KES)</label>
+            <input id="productPrice" type="number" min="0" required>
+
+            <label>Stock Quantity</label>
+            <input id="productStock" type="number" min="0" required>
+
+            <label>Product Image URL</label>
+            <input id="productImage" placeholder="Paste image URL">
+
+            <label>Branch</label>
+            <select id="productBranch">
+                ${(DB.branches||[]).map(b=>`
+                    <option value="${escapeHTML(b.id)}">${escapeHTML(b.name)}</option>
+                `).join("")}
+            </select>
+
+            <button type="submit">Save Product</button>
+            <button type="button" onclick="resetProductForm()">Clear</button>
+        </form>
+
+        <h3>Available Products</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Brand</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${(DB.products||[]).map(p=>`
+                        <tr>
+                            <td>${escapeHTML(p.name)}</td>
+                            <td>${escapeHTML(p.brand||"")}</td>
+                            <td>${escapeHTML(p.category||"")}</td>
+                            <td>KES ${Number(p.price||0).toLocaleString()}</td>
+                            <td>${Number(p.stock||0)}</td>
+                            <td>
+                                <button onclick="editProduct('${p.id}')">Edit</button>
+                                <button onclick="deleteProduct('${p.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("productForm").onsubmit=saveProduct;
+}
+
+function saveProduct(e){
+    e.preventDefault();
+
+    const id=document.getElementById("productEditId").value;
+    const product={
+        id:id||("PR"+Date.now()),
+        name:document.getElementById("productName").value.trim(),
+        brand:document.getElementById("productBrand").value.trim(),
+        category:document.getElementById("productCategory").value,
+        price:Number(document.getElementById("productPrice").value),
+        stock:Number(document.getElementById("productStock").value),
+        image:document.getElementById("productImage").value.trim(),
+        branchId:document.getElementById("productBranch").value
+    };
+
+    if(!product.name||product.price<0||product.stock<0){
+        alert("Enter valid product details.");
+        return;
+    }
+
+    DB.products=DB.products||[];
+
+    if(id){
+        const index=DB.products.findIndex(p=>p.id===id);
+        if(index>=0) DB.products[index]=product;
+    }else{
+        DB.products.push(product);
+    }
+
+    saveDB();
+    addAudit(id?"Updated product: "+product.name:"Added product: "+product.name);
+    alert("Product saved successfully.");
+    renderAdminProducts(document.getElementById("adminContent"));
+}
+
+function editProduct(id){
+    const p=(DB.products||[]).find(x=>x.id===id);
+    if(!p) return;
+
+    document.getElementById("productEditId").value=p.id;
+    document.getElementById("productName").value=p.name||"";
+    document.getElementById("productBrand").value=p.brand||"";
+    document.getElementById("productCategory").value=p.category||"Other";
+    document.getElementById("productPrice").value=p.price||0;
+    document.getElementById("productStock").value=p.stock||0;
+    document.getElementById("productImage").value=p.image||"";
+    document.getElementById("productBranch").value=p.branchId||"";
+}
+
+function resetProductForm(){
+    document.getElementById("productForm").reset();
+    document.getElementById("productEditId").value="";
+}
+
+function deleteProduct(id){
+    const p=(DB.products||[]).find(x=>x.id===id);
+    if(!p) return;
+
+    if(!confirm("Delete "+p.name+"?")) return;
+
+    DB.products=DB.products.filter(x=>x.id!==id);
+    saveDB();
+    addAudit("Deleted product: "+p.name);
+    renderAdminProducts(document.getElementById("adminContent"));
+}
+
+function renderAdminOrders(app){
+    const orders=DB.orders||[];
+
+    app.innerHTML=`
+        <h2>Order Management</h2>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order No.</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Delivery</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${orders.map(o=>`
+                        <tr>
+                            <td>${escapeHTML(o.id)}</td>
+                            <td>${escapeHTML(o.customer||"")}</td>
+                            <td>${escapeHTML(o.phone||"")}</td>
+                            <td>${(o.items||[]).map(i=>
+                                escapeHTML(i.name)+" × "+Number(i.qty||1)
+                            ).join("<br>")}</td>
+                            <td>KES ${Number(o.total||0).toLocaleString()}</td>
+                            <td>${escapeHTML(o.delivery||"")}</td>
+                            <td>${escapeHTML(o.status||"Pending")}</td>
+                            <td>
+                                <select onchange="updateOrderStatus('${o.id}',this.value)">
+                                    ${["Pending","Confirmed","Processing","Out for Delivery","Completed","Cancelled"].map(s=>`
+                                        <option value="${s}" ${o.status===s?"selected":""}>${s}</option>
+                                    `).join("")}
+                                </select>
+                                <button onclick="viewOrder('${o.id}')">View</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function updateOrderStatus(id,status){
+    const order=(DB.orders||[]).find(o=>o.id===id);
+    if(!order) return;
+
+    order.status=status;
+    order.updatedAt=new Date().toISOString();
+
+    saveDB();
+    addAudit("Changed order "+id+" status to "+status);
+    renderAdminOrders(document.getElementById("adminContent"));
+}
+
+function viewOrder(id){
+    const order=(DB.orders||[]).find(o=>o.id===id);
+    if(!order) return;
+
+    const items=(order.items||[]).map(i=>
+        `${i.name} x ${i.qty} = KES ${Number(i.price||0)*Number(i.qty||1)}`
+    ).join("\n");
+
+    alert(
+        "ORDER DETAILS\n\n"+
+        "Order: "+order.id+"\n"+
+        "Customer: "+order.customer+"\n"+
+        "Phone: "+order.phone+"\n"+
+        "Items:\n"+items+"\n\n"+
+        "Total: KES "+Number(order.total||0).toLocaleString()+"\n"+
+        "Status: "+order.status
+    );
+}
+</script><script>
+/* =========================
+   PART 5: CUSTOMERS, SUPPLIERS AND DEBTS
+========================= */
+
+/* CUSTOMER MANAGEMENT */
+
+function renderAdminCustomers(app){
+    const customers=DB.customers||[];
+
+    app.innerHTML=`
+        <h2>Customer Management</h2>
+
+        <form id="customerForm" class="admin-form">
+            <input type="hidden" id="customerEditId">
+
+            <label>Customer Name</label>
+            <input id="customerName" required placeholder="Customer full name">
+
+            <label>Phone Number</label>
+            <input id="customerPhone" required placeholder="Customer phone">
+
+            <label>Email Address</label>
+            <input id="customerEmail" type="email" placeholder="Email address">
+
+            <label>Location</label>
+            <input id="customerLocation" placeholder="Customer location">
+
+            <label>Notes</label>
+            <textarea id="customerNotes" placeholder="Additional customer information"></textarea>
+
+            <button type="submit">Save Customer</button>
+            <button type="button" onclick="resetCustomerForm()">Clear</button>
+        </form>
+
+        <h3>Registered Customers</h3>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${customers.map(c=>`
+                        <tr>
+                            <td>${escapeHTML(c.name||"")}</td>
+                            <td>${escapeHTML(c.phone||"")}</td>
+                            <td>${escapeHTML(c.email||"")}</td>
+                            <td>${escapeHTML(c.location||"")}</td>
+                            <td>
+                                <button onclick="editCustomer('${c.id}')">Edit</button>
+                                <button onclick="deleteCustomer('${c.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("customerForm").onsubmit=saveCustomer;
+}
+
+function saveCustomer(e){
+    e.preventDefault();
+
+    const id=document.getElementById("customerEditId").value;
+
+    const customer={
+        id:id||("CU"+Date.now()),
+        name:document.getElementById("customerName").value.trim(),
+        phone:document.getElementById("customerPhone").value.trim(),
+        email:document.getElementById("customerEmail").value.trim(),
+        location:document.getElementById("customerLocation").value.trim(),
+        notes:document.getElementById("customerNotes").value.trim()
+    };
+
+    DB.customers=DB.customers||[];
+
+    if(id){
+        const index=DB.customers.findIndex(c=>c.id===id);
+        if(index>=0) DB.customers[index]=customer;
+    }else{
+        DB.customers.push(customer);
+    }
+
+    saveDB();
+    addAudit((id?"Updated":"Added")+" customer: "+customer.name);
+    alert("Customer record saved successfully.");
+    renderAdminCustomers(document.getElementById("adminContent"));
+}
+
+function editCustomer(id){
+    const c=(DB.customers||[]).find(x=>x.id===id);
+    if(!c) return;
+
+    document.getElementById("customerEditId").value=c.id;
+    document.getElementById("customerName").value=c.name||"";
+    document.getElementById("customerPhone").value=c.phone||"";
+    document.getElementById("customerEmail").value=c.email||"";
+    document.getElementById("customerLocation").value=c.location||"";
+    document.getElementById("customerNotes").value=c.notes||"";
+}
+
+function resetCustomerForm(){
+    document.getElementById("customerForm").reset();
+    document.getElementById("customerEditId").value="";
+}
+
+function deleteCustomer(id){
+    const customer=(DB.customers||[]).find(c=>c.id===id);
+    if(!customer) return;
+
+    if(!confirm("Delete customer "+customer.name+"?")) return;
+
+    DB.customers=DB.customers.filter(c=>c.id!==id);
+    saveDB();
+    addAudit("Deleted customer: "+customer.name);
+    renderAdminCustomers(document.getElementById("adminContent"));
+}
+
+
+/* SUPPLIER MANAGEMENT */
+
+function renderSuppliers(app){
+    const suppliers=DB.suppliers||[];
+
+    app.innerHTML=`
+        <h2>Supplier Management</h2>
+
+        <form id="supplierForm" class="admin-form">
+            <input type="hidden" id="supplierEditId">
+
+            <label>Supplier / Company Name</label>
+            <input id="supplierName" required placeholder="Supplier name">
+
+            <label>Contact Person</label>
+            <input id="supplierContact" placeholder="Contact person">
+
+            <label>Phone Number</label>
+            <input id="supplierPhone" required placeholder="Supplier phone">
+
+            <label>Email Address</label>
+            <input id="supplierEmail" type="email" placeholder="Supplier email">
+
+            <label>Location</label>
+            <input id="supplierLocation" placeholder="Supplier location">
+
+            <label>Products Supplied</label>
+            <textarea id="supplierProducts" placeholder="Enter products supplied"></textarea>
+
+            <label>Notes</label>
+            <textarea id="supplierNotes" placeholder="Additional information"></textarea>
+
+            <button type="submit">Save Supplier</button>
+            <button type="button" onclick="resetSupplierForm()">Clear</button>
+        </form>
+
+        <h3>Supplier Records</h3>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Contact Person</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Location</th>
+                        <th>Products</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${suppliers.map(s=>`
+                        <tr>
+                            <td>${escapeHTML(s.name||"")}</td>
+                            <td>${escapeHTML(s.contact||"")}</td>
+                            <td>${escapeHTML(s.phone||"")}</td>
+                            <td>${escapeHTML(s.email||"")}</td>
+                            <td>${escapeHTML(s.location||"")}</td>
+                            <td>${escapeHTML(s.products||"")}</td>
+                            <td>
+                                <button onclick="editSupplier('${s.id}')">Edit</button>
+                                <button onclick="deleteSupplier('${s.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("supplierForm").onsubmit=saveSupplier;
+}
+
+function saveSupplier(e){
+    e.preventDefault();
+
+    const id=document.getElementById("supplierEditId").value;
+
+    const supplier={
+        id:id||("SU"+Date.now()),
+        name:document.getElementById("supplierName").value.trim(),
+        contact:document.getElementById("supplierContact").value.trim(),
+        phone:document.getElementById("supplierPhone").value.trim(),
+        email:document.getElementById("supplierEmail").value.trim(),
+        location:document.getElementById("supplierLocation").value.trim(),
+        products:document.getElementById("supplierProducts").value.trim(),
+        notes:document.getElementById("supplierNotes").value.trim()
+    };
+
+    DB.suppliers=DB.suppliers||[];
+
+    if(id){
+        const index=DB.suppliers.findIndex(s=>s.id===id);
+        if(index>=0) DB.suppliers[index]=supplier;
+    }else{
+        DB.suppliers.push(supplier);
+    }
+
+    saveDB();
+    addAudit((id?"Updated":"Added")+" supplier: "+supplier.name);
+    alert("Supplier saved successfully.");
+    renderSuppliers(document.getElementById("adminContent"));
+}
+
+function editSupplier(id){
+    const s=(DB.suppliers||[]).find(x=>x.id===id);
+    if(!s) return;
+
+    document.getElementById("supplierEditId").value=s.id;
+    document.getElementById("supplierName").value=s.name||"";
+    document.getElementById("supplierContact").value=s.contact||"";
+    document.getElementById("supplierPhone").value=s.phone||"";
+    document.getElementById("supplierEmail").value=s.email||"";
+    document.getElementById("supplierLocation").value=s.location||"";
+    document.getElementById("supplierProducts").value=s.products||"";
+    document.getElementById("supplierNotes").value=s.notes||"";
+}
+
+function resetSupplierForm(){
+    document.getElementById("supplierForm").reset();
+    document.getElementById("supplierEditId").value="";
+}
+
+function deleteSupplier(id){
+    const supplier=(DB.suppliers||[]).find(s=>s.id===id);
+    if(!supplier) return;
+
+    if(!confirm("Delete supplier "+supplier.name+"?")) return;
+
+    DB.suppliers=DB.suppliers.filter(s=>s.id!==id);
+    saveDB();
+    addAudit("Deleted supplier: "+supplier.name);
+    renderSuppliers(document.getElementById("adminContent"));
+}
+
+
+/* ADMIN DEBT MANAGEMENT
+   This is an internal admin feature.
+   It does not create a customer-facing Check Debt section.
+*/
+
+function renderDebts(app){
+    DB.debts=DB.debts||[];
+
+    const totalDebt=DB.debts
+        .filter(d=>d.status!=="Paid")
+        .reduce((sum,d)=>sum+Number(d.balance||0),0);
+
+    app.innerHTML=`
+        <h2>Debt Management</h2>
+
+        <div class="dashboard-cards">
+            <div class="dashboard-card">
+                <h3>KES ${totalDebt.toLocaleString()}</h3>
+                <p>Total Outstanding Debt</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>${DB.debts.filter(d=>d.status!=="Paid").length}</h3>
+                <p>Customers with Outstanding Debt</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>${DB.debts.filter(d=>d.status==="Paid").length}</h3>
+                <p>Settled Debt Records</p>
+            </div>
+        </div>
+
+        <form id="debtForm" class="admin-form">
+            <input type="hidden" id="debtEditId">
+
+            <label>Customer Name</label>
+            <input id="debtCustomer" required placeholder="Customer name">
+
+            <label>Customer Phone Number</label>
+            <input id="debtPhone" required placeholder="Customer phone">
+
+            <label>Branch</label>
+            <select id="debtBranch">
+                ${(DB.branches||[]).map(b=>`
+                    <option value="${escapeHTML(b.id)}">${escapeHTML(b.name)}</option>
+                `).join("")}
+            </select>
+
+            <label>Original Debt Amount (KES)</label>
+            <input id="debtAmount" type="number" min="0" step="0.01" required>
+
+            <label>Amount Already Paid (KES)</label>
+            <input id="debtPaid" type="number" min="0" step="0.01" value="0" required>
+
+            <label>Date of Debt</label>
+            <input id="debtDate" type="date" required>
+
+            <label>Due Date</label>
+            <input id="debtDueDate" type="date">
+
+            <label>Description</label>
+            <textarea id="debtDescription" placeholder="Reason for debt or items supplied"></textarea>
+
+            <button type="submit">Save Debt Record</button>
+            <button type="button" onclick="resetDebtForm()">Clear</button>
+        </form>
+
+        <h3>Debt Records</h3>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Original Amount</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${DB.debts.map(d=>`
+                        <tr>
+                            <td>${escapeHTML(d.customer||"")}</td>
+                            <td>${escapeHTML(d.phone||"")}</td>
+                            <td>KES ${Number(d.amount||0).toLocaleString()}</td>
+                            <td>KES ${Number(d.paid||0).toLocaleString()}</td>
+                            <td>KES ${Number(d.balance||0).toLocaleString()}</td>
+                            <td>${escapeHTML(d.dueDate||"")}</td>
+                            <td>${escapeHTML(d.status||"Unpaid")}</td>
+                            <td>
+                                <button onclick="editDebt('${d.id}')">Edit</button>
+                                <button onclick="recordDebtPayment('${d.id}')">Record Payment</button>
+                                <button onclick="deleteDebt('${d.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("debtForm").onsubmit=saveDebt;
+}
+
+function saveDebt(e){
+    e.preventDefault();
+
+    const id=document.getElementById("debtEditId").value;
+    const amount=Number(document.getElementById("debtAmount").value);
+    const paid=Number(document.getElementById("debtPaid").value);
+
+    if(amount<0||paid<0||paid>amount){
+        alert("Check the debt amount and payment amount.");
+        return;
+    }
+
+    const debt={
+        id:id||("DE"+Date.now()),
+        customer:document.getElementById("debtCustomer").value.trim(),
+        phone:document.getElementById("debtPhone").value.trim(),
+        branchId:document.getElementById("debtBranch").value,
+        amount:amount,
+        paid:paid,
+        balance:amount-paid,
+        date:document.getElementById("debtDate").value,
+        dueDate:document.getElementById("debtDueDate").value,
+        description:document.getElementById("debtDescription").value.trim(),
+        status:amount-paid<=0?"Paid":"Unpaid"
+    };
+
+    DB.debts=DB.debts||[];
+
+    if(id){
+        const index=DB.debts.findIndex(d=>d.id===id);
+        if(index>=0) DB.debts[index]=debt;
+    }else{
+        DB.debts.push(debt);
+    }
+
+    saveDB();
+    addAudit((id?"Updated":"Added")+" debt record for "+debt.customer);
+    alert("Debt record saved successfully.");
+    renderDebts(document.getElementById("adminContent"));
+}
+
+function editDebt(id){
+    const d=(DB.debts||[]).find(x=>x.id===id);
+    if(!d) return;
+
+    document.getElementById("debtEditId").value=d.id;
+    document.getElementById("debtCustomer").value=d.customer||"";
+    document.getElementById("debtPhone").value=d.phone||"";
+    document.getElementById("debtBranch").value=d.branchId||"";
+    document.getElementById("debtAmount").value=d.amount||0;
+    document.getElementById("debtPaid").value=d.paid||0;
+    document.getElementById("debtDate").value=d.date||"";
+    document.getElementById("debtDueDate").value=d.dueDate||"";
+    document.getElementById("debtDescription").value=d.description||"";
+}
+
+function resetDebtForm(){
+    document.getElementById("debtForm").reset();
+    document.getElementById("debtEditId").value="";
+}
+
+function recordDebtPayment(id){
+    const d=(DB.debts||[]).find(x=>x.id===id);
+    if(!d) return;
+
+    if(Number(d.balance)<=0){
+        alert("This debt has already been fully paid.");
+        return;
+    }
+
+    const payment=Number(prompt(
+        "Outstanding balance: KES "+Number(d.balance).toLocaleString()+
+        "\nEnter payment received (KES):"
+    ));
+
+    if(!Number.isFinite(payment)||payment<=0){
+        alert("Enter a valid payment amount.");
+        return;
+    }
+
+    if(payment>Number(d.balance)){
+        alert("Payment cannot be greater than the outstanding balance.");
+        return;
+    }
+
+    d.paid=Number(d.paid||0)+payment;
+    d.balance=Number(d.amount||0)-d.paid;
+    d.status=d.balance<=0?"Paid":"Unpaid";
+    d.lastPaymentDate=new Date().toISOString();
+
+    saveDB();
+    addAudit("Received debt payment of KES "+payment+" from "+d.customer);
+    alert("Payment recorded successfully.");
+    renderDebts(document.getElementById("adminContent"));
+}
+
+function deleteDebt(id){
+    const d=(DB.debts||[]).find(x=>x.id===id);
+    if(!d) return;
+
+    if(!confirm("Delete debt record for "+d.customer+"?")) return;
+
+    DB.debts=DB.debts.filter(x=>x.id!==id);
+    saveDB();
+    addAudit("Deleted debt record for "+d.customer);
+    renderDebts(document.getElementById("adminContent"));
+}
+</script><script>
+/* =========================
+   PART 6: REPORTS, EXPENSES,
+   CASH-UP AND AUDIT LOG
+========================= */
+
+/* REPORTS AND PROFIT */
+
+function renderReports(app){
+    DB.expenses=DB.expenses||[];
+
+    const completedOrders=(DB.orders||[])
+        .filter(o=>o.status==="Completed");
+
+    const totalSales=completedOrders.reduce(
+        (sum,o)=>sum+Number(o.total||0),0
+    );
+
+    const totalExpenses=DB.expenses.reduce(
+        (sum,e)=>sum+Number(e.amount||0),0
+    );
+
+    const totalProfit=totalSales-totalExpenses;
+
+    const month=new Date().toISOString().slice(0,7);
+
+    const monthlySales=completedOrders
+        .filter(o=>(o.createdAt||"").slice(0,7)===month)
+        .reduce((sum,o)=>sum+Number(o.total||0),0);
+
+    const monthlyExpenses=DB.expenses
+        .filter(e=>(e.date||"").slice(0,7)===month)
+        .reduce((sum,e)=>sum+Number(e.amount||0),0);
+
+    app.innerHTML=`
+        <h2>Business Reports</h2>
+
+        <div class="dashboard-cards">
+            <div class="dashboard-card">
+                <h3>KES ${totalSales.toLocaleString()}</h3>
+                <p>Total Completed Sales</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>KES ${totalExpenses.toLocaleString()}</h3>
+                <p>Total Recorded Expenses</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>KES ${totalProfit.toLocaleString()}</h3>
+                <p>Estimated Net Balance</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>KES ${monthlySales.toLocaleString()}</h3>
+                <p>This Month's Sales</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>KES ${monthlyExpenses.toLocaleString()}</h3>
+                <p>This Month's Expenses</p>
+            </div>
+        </div>
+
+        <h3>Record Business Expense</h3>
+
+        <form id="expenseForm" class="admin-form">
+            <label>Expense Description</label>
+            <input id="expenseDescription" required placeholder="e.g. Transport">
+
+            <label>Expense Category</label>
+            <select id="expenseCategory">
+                <option>Transport</option>
+                <option>Staff Payments</option>
+                <option>Rent</option>
+                <option>Utilities</option>
+                <option>Stock Purchase</option>
+                <option>Maintenance</option>
+                <option>Other</option>
+            </select>
+
+            <label>Amount (KES)</label>
+            <input id="expenseAmount" type="number" min="0" step="0.01" required>
+
+            <label>Expense Date</label>
+            <input id="expenseDate" type="date" required>
+
+            <label>Branch</label>
+            <select id="expenseBranch">
+                ${(DB.branches||[]).map(b=>`
+                    <option value="${escapeHTML(b.id)}">${escapeHTML(b.name)}</option>
+                `).join("")}
+            </select>
+
+            <label>Recorded By</label>
+            <input id="expenseRecordedBy" placeholder="Staff name">
+
+            <button type="submit">Save Expense</button>
+        </form>
+
+        <h3>Expense Records</h3>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Branch</th>
+                        <th>Recorded By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${DB.expenses.map(e=>`
+                        <tr>
+                            <td>${escapeHTML(e.description)}</td>
+                            <td>${escapeHTML(e.category)}</td>
+                            <td>KES ${Number(e.amount||0).toLocaleString()}</td>
+                            <td>${escapeHTML(e.date||"")}</td>
+                            <td>${escapeHTML(getBranchName(e.branchId))}</td>
+                            <td>${escapeHTML(e.recordedBy||"")}</td>
+                            <td>
+                                <button onclick="deleteExpense('${e.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("expenseForm").onsubmit=saveExpense;
+}
+
+function saveExpense(e){
+    e.preventDefault();
+
+    const expense={
+        id:"EX"+Date.now(),
+        description:document.getElementById("expenseDescription").value.trim(),
+        category:document.getElementById("expenseCategory").value,
+        amount:Number(document.getElementById("expenseAmount").value),
+        date:document.getElementById("expenseDate").value,
+        branchId:document.getElementById("expenseBranch").value,
+        recordedBy:document.getElementById("expenseRecordedBy").value.trim()
+    };
+
+    if(!expense.description||expense.amount<=0){
+        alert("Enter a valid expense description and amount.");
+        return;
+    }
+
+    DB.expenses=DB.expenses||[];
+    DB.expenses.push(expense);
+
+    saveDB();
+    addAudit("Recorded expense: "+expense.description+" KES "+expense.amount);
+    alert("Expense recorded successfully.");
+    renderReports(document.getElementById("adminContent"));
+}
+
+function deleteExpense(id){
+    const expense=(DB.expenses||[]).find(e=>e.id===id);
+    if(!expense) return;
+
+    if(!confirm("Delete this expense record?")) return;
+
+    DB.expenses=DB.expenses.filter(e=>e.id!==id);
+    saveDB();
+    addAudit("Deleted expense: "+expense.description);
+    renderReports(document.getElementById("adminContent"));
+}
+
+function getBranchName(id){
+    const branch=(DB.branches||[]).find(b=>b.id===id);
+    return branch?branch.name:"Main Branch";
+}
+
+
+/* SHIFT AND CASH-UP MANAGEMENT */
+
+function renderCashUp(app){
+    DB.cashUps=DB.cashUps||[];
+
+    app.innerHTML=`
+        <h2>Shift Cash-Up</h2>
+
+        <form id="cashUpForm" class="admin-form">
+
+            <label>Branch</label>
+            <select id="cashBranch">
+                ${(DB.branches||[]).map(b=>`
+                    <option value="${escapeHTML(b.id)}">${escapeHTML(b.name)}</option>
+                `).join("")}
+            </select>
+
+            <label>Staff Name</label>
+            <input id="cashStaff" required placeholder="Staff member">
+
+            <label>Shift</label>
+            <select id="cashShift">
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Night</option>
+                <option>Full Day</option>
+            </select>
+
+            <label>Cash Sales (KES)</label>
+            <input id="cashSales" type="number" min="0" value="0" required>
+
+            <label>M-Pesa Sales (KES)</label>
+            <input id="mpesaSales" type="number" min="0" value="0" required>
+
+            <label>Other Payments (KES)</label>
+            <input id="otherSales" type="number" min="0" value="0" required>
+
+            <label>Actual Cash Counted (KES)</label>
+            <input id="actualCash" type="number" min="0" value="0" required>
+
+            <label>Notes</label>
+            <textarea id="cashNotes" placeholder="Explain any differences"></textarea>
+
+            <button type="submit">Submit Cash-Up</button>
+        </form>
+
+        <h3>Cash-Up History</h3>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Branch</th>
+                        <th>Staff</th>
+                        <th>Shift</th>
+                        <th>Total Sales</th>
+                        <th>Cash Counted</th>
+                        <th>Difference</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${DB.cashUps.slice().reverse().map(c=>`
+                        <tr>
+                            <td>${escapeHTML(c.date||"")}</td>
+                            <td>${escapeHTML(getBranchName(c.branchId))}</td>
+                            <td>${escapeHTML(c.staff||"")}</td>
+                            <td>${escapeHTML(c.shift||"")}</td>
+                            <td>KES ${Number(c.total||0).toLocaleString()}</td>
+                            <td>KES ${Number(c.actualCash||0).toLocaleString()}</td>
+                            <td>KES ${Number(c.difference||0).toLocaleString()}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("cashUpForm").onsubmit=saveCashUp;
+}
+
+function saveCashUp(e){
+    e.preventDefault();
+
+    const cash=Number(document.getElementById("cashSales").value);
+    const mpesa=Number(document.getElementById("mpesaSales").value);
+    const other=Number(document.getElementById("otherSales").value);
+    const actual=Number(document.getElementById("actualCash").value);
+
+    if([cash,mpesa,other,actual].some(v=>v<0)){
+        alert("Amounts cannot be negative.");
+        return;
+    }
+
+    const total=cash+mpesa+other;
+
+    const record={
+        id:"CS"+Date.now(),
+        date:new Date().toISOString(),
+        branchId:document.getElementById("cashBranch").value,
+        staff:document.getElementById("cashStaff").value.trim(),
+        shift:document.getElementById("cashShift").value,
+        cash:cash,
+        mpesa:mpesa,
+        other:other,
+        total:total,
+        actualCash:actual,
+        difference:actual-cash,
+        notes:document.getElementById("cashNotes").value.trim()
+    };
+
+    DB.cashUps=DB.cashUps||[];
+    DB.cashUps.push(record);
+
+    saveDB();
+    addAudit("Submitted cash-up by "+record.staff+" for "+record.shift);
+    alert("Cash-up submitted successfully.");
+    renderCashUp(document.getElementById("adminContent"));
+}
+
+
+/* AUDIT LOG */
+
+function addAudit(action){
+    DB.auditLog=DB.auditLog||[];
+
+    DB.auditLog.push({
+        id:"AU"+Date.now(),
+        action:action,
+        user:localStorage.getItem("adminUsername")||"Admin",
+        date:new Date().toISOString()
+    });
+
+    saveDB();
+}
+
+function renderAuditLog(app){
+    const logs=DB.auditLog||[];
+
+    app.innerHTML=`
+        <h2>System Audit Log</h2>
+        <p>Records of actions performed in the system.</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date and Time</th>
+                        <th>User</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${logs.slice().reverse().map(log=>`
+                        <tr>
+                            <td>${escapeHTML(new Date(log.date).toLocaleString())}</td>
+                            <td>${escapeHTML(log.user||"Admin")}</td>
+                            <td>${escapeHTML(log.action||"")}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+
+        <button onclick="exportAuditLog()">Export Audit Log</button>
+    `;
+}
+
+function exportAuditLog(){
+    const logs=DB.auditLog||[];
+
+    const csv=[
+        ["Date","User","Action"],
+        ...logs.map(l=>[l.date,l.user,l.action])
+    ].map(row=>row.map(value=>
+        '"'+String(value||"").replace(/"/g,'""')+'"'
+    ).join(",")).join("\n");
+
+    const blob=new Blob([csv],{type:"text/csv"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+
+    a.href=url;
+    a.download="one-stop-gas-point-audit-log.csv";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+</script><script>
+/* =========================
+   PART 8: FINAL INTEGRATION
+========================= */
+
+/* CONNECT ALL ADMIN SECTIONS */
+
+function openAdminSection(section){
+    localStorage.setItem("adminTab",section);
+
+    if(section==="cashup"){
+        renderCashUp(document.getElementById("adminContent"));
+    }else if(section==="staff"){
+        manageBranchStaff(document.getElementById("adminContent"));
+    }else if(section==="inventory"){
+        renderInventory(document.getElementById("adminContent"));
+    }else{
+        renderAdmin();
+    }
+}
+
+/* UPDATE CUSTOMER WEBSITE PHOTOS */
+
+function getWebsitePhoto(section,defaultImage){
+    const photos=(DB.websitePhotos||[])
+        .filter(p=>p.section===section);
+
+    if(photos.length){
+        return photos[photos.length-1].image;
+    }
+
+    return defaultImage;
+}
+
+function updateWebsitePhotos(){
+    const hero=document.querySelector(".hero");
+    if(hero){
+        const defaultImage=getComputedStyle(hero).backgroundImage;
+        const fallback=defaultImage.replace(/^url\(["']?/,"").replace(/["']?\)$/,"");
+
+        hero.style.backgroundImage=
+            "url('"+getWebsitePhoto("hero",fallback)+"')";
+    }
+
+    const about=document.querySelector("#about img");
+    if(about){
+        about.src=getWebsitePhoto("about",about.src);
+    }
+
+    const gallery=document.querySelector("#gallery");
+    if(gallery){
+        const photos=(DB.websitePhotos||[])
+            .filter(p=>p.section==="gallery");
+
+        photos.forEach(photo=>{
+            const img=document.createElement("img");
+            img.src=photo.image;
+            img.alt="ONE STOP GAS POINT";
+            img.style.width="100%";
+            img.style.objectFit="cover";
+            gallery.appendChild(img);
+        });
+    }
+}
+
+/* UPDATE BUSINESS CONTACT DETAILS */
+
+function updateBusinessContact(){
+    const settings=DB.settings||{};
+
+    document.querySelectorAll(".business-phone").forEach(el=>{
+        el.textContent=settings.phone||"0743268035";
+    });
+
+    document.querySelectorAll(".business-name").forEach(el=>{
+        el.textContent=settings.businessName||"ONE STOP GAS POINT";
+    });
+
+    document.querySelectorAll(".business-location").forEach(el=>{
+        el.textContent=settings.location||"Thika Town, Kenya";
+    });
+
+    document.querySelectorAll(".whatsapp-link").forEach(el=>{
+        const number=(settings.whatsapp||"254743268035").replace(/\D/g,"");
+        el.href="https://wa.me/"+number;
+    });
+}
+
+/* CUSTOMER ORDER WHATSAPP */
+
+function sendOrderWhatsApp(orderId){
+    const order=(DB.orders||[]).find(o=>o.id===orderId);
+    if(!order) return;
+
+    const settings=DB.settings||{};
+    const number=(settings.whatsapp||"254743268035").replace(/\D/g,"");
+
+    const message=
+        "Hello ONE STOP GAS POINT.%0A"+
+        "Order Number: "+encodeURIComponent(order.id)+"%0A"+
+        "Customer: "+encodeURIComponent(order.customer||"")+"%0A"+
+        "Total: KES "+Number(order.total||0)+"%0A"+
+        "Status: "+encodeURIComponent(order.status||"Pending");
+
+    window.open("https://wa.me/"+number+"?text="+message,"_blank");
+}
+
+/* ADMIN LOGOUT */
+
+function adminLogout(){
+    if(!confirm("Are you sure you want to log out?")) return;
+
+    localStorage.removeItem("adminLoggedIn");
+    localStorage.removeItem("adminUsername");
+
+    const adminPanel=document.getElementById("adminPanel");
+    if(adminPanel) adminPanel.style.display="none";
+
+    const login=document.getElementById("adminLogin");
+    if(login) login.style.display="block";
+}
+
+/* DATABASE BACKUP */
+
+function downloadDatabaseBackup(){
+    const data=JSON.stringify(DB,null,2);
+
+    const blob=new Blob([data],{
+        type:"application/json"
+    });
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+
+    link.href=url;
+    link.download="one-stop-gas-point-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    addAudit("Downloaded database backup");
+}
+
+/* RESTORE DATABASE BACKUP */
+
+function restoreDatabaseBackup(file){
+    if(!file) return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+        try{
+            const restored=JSON.parse(e.target.result);
+
+            if(!restored||typeof restored!=="object"){
+                throw new Error("Invalid backup file");
+            }
+
+            if(!confirm("Restore this backup? Current saved data will be replaced.")){
+                return;
+            }
+
+            DB=restored;
+            saveDB();
+
+            alert("Backup restored successfully.");
+            location.reload();
+
+        }catch(error){
+            alert("Unable to restore backup. Please select a valid JSON backup.");
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+/* DATABASE INITIALISATION */
+
+function initialiseSystem(){
+    DB=DB||{};
+
+    DB.products=DB.products||[];
+    DB.orders=DB.orders||[];
+    DB.customers=DB.customers||[];
+    DB.branches=DB.branches||[];
+    DB.suppliers=DB.suppliers||[];
+    DB.debts=DB.debts||[];
+    DB.expenses=DB.expenses||[];
+    DB.cashUps=DB.cashUps||[];
+    DB.auditLog=DB.auditLog||[];
+    DB.inventory=DB.inventory||[];
+    DB.branchStaff=DB.branchStaff||[];
+    DB.websitePhotos=DB.websitePhotos||[];
+    DB.settings=DB.settings||{};
+
+    if(!DB.settings.businessName){
+        DB.settings.businessName="ONE STOP GAS POINT";
+    }
+
+    if(!DB.settings.location){
+        DB.settings.location="Thika Town, Kenya";
+    }
+
+    if(!DB.settings.phone){
+        DB.settings.phone="0743268035";
+    }
+
+    if(!DB.settings.whatsapp){
+        DB.settings.whatsapp="254743268035";
+    }
+
+    saveDB();
+}
+
+/* INITIALISE WHEN PAGE LOADS */
+
+document.addEventListener("DOMContentLoaded",function(){
+    initialiseSystem();
+
+    updateWebsitePhotos();
+    updateBusinessContact();
+
+    const cashupLink=document.getElementById("cashupMenu");
+    if(cashupLink){
+        cashupLink.onclick=function(){
+            openAdminSection("cashup");
+        };
+    }
+
+    const staffLink=document.getElementById("staffMenu");
+    if(staffLink){
+        staffLink.onclick=function(){
+            openAdminSection("staff");
+        };
+    }
+
+    const inventoryLink=document.getElementById("inventoryMenu");
+    if(inventoryLink){
+        inventoryLink.onclick=function(){
+            openAdminSection("inventory");
+        };
+    }
+});
+
+/* END OF ONE STOP GAS POINT SYSTEM */
+</script></body></html>
